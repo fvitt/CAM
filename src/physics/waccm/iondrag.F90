@@ -75,6 +75,10 @@ module iondrag
   character(len=256) :: efield_hflux_file = 'coeff_hflux.dat'
   real(r8)           :: efield_potential_max = huge(1._r8) ! max cross cap potential kV
   logical            :: empirical_ion_velocities = .true.
+  ! Kp-gated taper of the ion drift in the model-top sponge (off if press <= 0)
+  real(r8)           :: iondrag_drift_taper_press = 0._r8  ! taper drift at p < this (Pa)
+  real(r8)           :: iondrag_drift_taper_floor = 0.5_r8 ! minimum taper factor
+  real(r8)           :: iondrag_drift_taper_kp    = 5._r8  ! no taper for Kp <= this, full for Kp >= this+1
 
   real(r8),parameter :: amu    = 1.6605387e-27_r8  ! atomic mass unit (kg)
 
@@ -228,7 +232,8 @@ contains
     integer :: unitn, ierr
     character(len=*), parameter :: subname = 'iondrag_readnl'
 
-    namelist /iondrag_nl/ efield_lflux_file, efield_hflux_file, efield_potential_max, empirical_ion_velocities
+    namelist /iondrag_nl/ efield_lflux_file, efield_hflux_file, efield_potential_max, empirical_ion_velocities, &
+         iondrag_drift_taper_press, iondrag_drift_taper_floor, iondrag_drift_taper_kp
 
     if (masterproc) then
        unitn = getunit()
@@ -249,6 +254,18 @@ contains
     call mpi_bcast (efield_hflux_file, len(efield_hflux_file), mpi_character, masterprocid, mpicom, ierr)
     call mpi_bcast (efield_potential_max, 1, mpi_real8, masterprocid, mpicom, ierr)
     call mpi_bcast (empirical_ion_velocities, 1, mpi_logical,  masterprocid, mpicom, ierr)
+    call mpi_bcast (iondrag_drift_taper_press, 1, mpi_real8, masterprocid, mpicom, ierr)
+    call mpi_bcast (iondrag_drift_taper_floor, 1, mpi_real8, masterprocid, mpicom, ierr)
+    call mpi_bcast (iondrag_drift_taper_kp, 1, mpi_real8, masterprocid, mpicom, ierr)
+
+    if (iondrag_drift_taper_press > 0._r8) then
+       if (waccmx_is('ionosphere') .or. waccmx_is('neutral')) then
+          call endrun(subname // ':: iondrag_drift_taper_press > 0 not allowed with WACCM-X')
+       end if
+       if (iondrag_drift_taper_floor < 0._r8 .or. iondrag_drift_taper_floor > 1._r8) then
+          call endrun(subname // ':: iondrag_drift_taper_floor must be in [0,1]')
+       end if
+    end if
 
     if (masterproc) then
        write(iulog,*) 'iondrag options:'
@@ -256,6 +273,9 @@ contains
        write(iulog,*) '  efield_hflux_file = '//trim(efield_hflux_file)
        write(iulog,*) '  efield_potential_max = ',efield_potential_max
        write(iulog,*) '  empirical_ion_velocities = ',empirical_ion_velocities
+       write(iulog,*) '  iondrag_drift_taper_press = ',iondrag_drift_taper_press
+       write(iulog,*) '  iondrag_drift_taper_floor = ',iondrag_drift_taper_floor
+       write(iulog,*) '  iondrag_drift_taper_kp = ',iondrag_drift_taper_kp
     end if
 
   end subroutine iondrag_readnl
@@ -1171,6 +1191,7 @@ contains
     real(r8) :: detr
     real(r8) :: us, vs
     real(r8) :: l11, l12, l21, l22
+    real(r8) :: kpw, tfac                  ! drift taper Kp weight and factor
     real(r8) :: dui(pcols,pver)            ! zonal ion drag tendency
     real(r8) :: dvi(pcols,pver)            ! meridional ion drag tendency
     real(r8), pointer :: ui(:,:)           ! pointer to 3d zonal ion drift from edynamo
@@ -1187,6 +1208,7 @@ contains
     call pbuf_get_field(pbuf, ui_idx, ui)
     call pbuf_get_field(pbuf, vi_idx, vi)
     call pbuf_get_field(pbuf, wi_idx, wi)
+    kpw = drift_taper_kpw()
 
     dti = 1._r8/delt
     !-------------------------------------------------------------------------------
@@ -1205,8 +1227,9 @@ contains
           ! See comments in efield module re bz < 0 (efield.F90).
           ! Ion drifts are from edynamo if use_dynamo_drifts=true, exbdrift otherwise.
           !-------------------------------------------------------------------------------
-          us = ui(i,k) - state%u(i,k)
-          vs = vi(i,k) - state%v(i,k)
+          tfac = drift_taper_fac(state%pmid(i,k), kpw)
+          us = tfac*ui(i,k) - state%u(i,k)
+          vs = tfac*vi(i,k) - state%v(i,k)
 
           !-------------------------------------------------------------------------------
           ! Exclude ue,ve drift momentum source to avoid crashes when bz < 0 and 
@@ -1293,6 +1316,7 @@ contains
     integer  :: max_ind(2)
     real(r8) :: us, vs
     real(r8) :: max_q
+    real(r8) :: kpw, tfac                  ! drift taper Kp weight and factor
     real(r8) :: qjoule(pcols,pver)         ! joule heating
     real(r8) :: qout(pcols,pver)           ! temp for outfld
     real(r8), pointer :: ui(:,:)           ! pointer to pbuf
@@ -1306,6 +1330,7 @@ contains
     !-------------------------------------------------------------------------------
     call pbuf_get_field(pbuf, ui_idx, ui     )
     call pbuf_get_field(pbuf, vi_idx, vi     )
+    kpw = drift_taper_kpw()
  
     do k = ntop_lev,nbot_lev
        !   write(iulog,"('qjoule: k=',i3,' u=',/,(6e12.4))") k,state%u(:,k)
@@ -1315,8 +1340,9 @@ contains
        !   write(iulog,"('qjoule: k=',i3,' lyx=',/,(6e12.4))") k,lyx(:,k)
        !   write(iulog,"('qjoule: k=',i3,' lyy=',/,(6e12.4))") k,lyy(:,k)
        do i = 1,ncol
-          us           = ui(i,k) - state%u(i,k)
-          vs           = vi(i,k) - state%v(i,k)
+          tfac         = drift_taper_fac(state%pmid(i,k), kpw)
+          us           = tfac*ui(i,k) - state%u(i,k)
+          vs           = tfac*vi(i,k) - state%v(i,k)
           qjoule(i,k)  = us*us*lxx(i,k) + us*vs*(lxy(i,k) - lyx(i,k)) + vs*vs*lyy(i,k)
           ptend%s(i,k) = qjoule(i,k)        ! joule heating tendency
        end do
@@ -1357,6 +1383,45 @@ contains
     call outfld ( 'QJOULE', qout, pcols, lchnk )
 
   end subroutine jouleheat_tend
+
+  !================================================================================================
+  function drift_taper_kpw() result(kpw)
+    !-------------------------------------------------------------------------------
+    ! Weight of the ion-drift taper from the prescribed Kp: 0 for Kp <= kp,
+    ! 1 for Kp >= kp+1, linear in between. Always 0 if the taper is off.
+    !-------------------------------------------------------------------------------
+    use solar_parms_data, only: solar_parms_kp, solar_parms_on
+
+    real(r8) :: kpw
+
+    kpw = 0._r8
+    if (iondrag_drift_taper_press <= 0._r8) return
+    if (.not. solar_parms_on) then
+       call endrun('drift_taper_kpw: iondrag_drift_taper_press > 0 requires Kp from solar_parms_data')
+    end if
+    kpw = min(1._r8, max(0._r8, solar_parms_kp - iondrag_drift_taper_kp))
+
+  end function drift_taper_kpw
+
+  !================================================================================================
+  pure function drift_taper_fac(pmid, kpw) result(tfac)
+    !-------------------------------------------------------------------------------
+    ! Factor applied to the ion drift in both the drag and the Joule heating.
+    ! Linear in pressure above iondrag_drift_taper_press, bounded below by
+    ! iondrag_drift_taper_floor, and weighted by kpw. Exactly 1 if kpw = 0.
+    !-------------------------------------------------------------------------------
+    real(r8), intent(in) :: pmid   ! midpoint pressure (Pa)
+    real(r8), intent(in) :: kpw    ! taper weight from drift_taper_kpw
+
+    real(r8) :: tfac
+
+    tfac = 1._r8
+    if (kpw > 0._r8) then
+       tfac = max(iondrag_drift_taper_floor, min(1._r8, pmid/iondrag_drift_taper_press))
+       tfac = 1._r8 - kpw*(1._r8 - tfac)
+    end if
+
+  end function drift_taper_fac
 
 !==============================================================================
 

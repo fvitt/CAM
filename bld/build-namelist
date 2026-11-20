@@ -3109,6 +3109,9 @@ if ($chem =~ /waccm_ma/ or $chem =~ /waccm_tsmlt/ or $chem =~ /waccm_t4ma/) {
 
     # max cross cap electric potential of 120 kV to keep WACCM stable through large geo-mag storms
     add_default($nl, 'efield_potential_max', 'val'=>'120.D0');
+
+    # Kp-gated taper of the prescribed ion drift in the model-top sponge (on for model_top=ht)
+    add_default($nl, 'iondrag_drift_taper_press');
 }
 
 # Determine the source of the prescribed GHG values.
