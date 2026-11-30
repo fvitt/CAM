@@ -1,5 +1,5 @@
 !%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%~%
-! Manages input data streams of PEMED (Medium Energy Proton and Electron Detector)
+! Manages input data streams of MEPED (Medium Energy Proton and Electron Detector)
 ! mapped fluxes and mean energies.
 !
 ! Uses CDEP's input data stream utility which handles time interpolation

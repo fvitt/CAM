@@ -74,8 +74,7 @@
       public :: aurora_inti, aurora_timestep_init, aurora
       public :: aurora_register
 
-      logical, parameter  :: use_cion = .true.
-      logical, parameter  :: use_dion = .false.
+      logical :: use_cion = .false.
 
       integer, parameter  :: isouth = 1
       integer, parameter  :: inorth = 2
@@ -182,9 +181,8 @@
 !-----------------------------------------------------------------------
       integer             :: k, m
       real(r8), parameter :: e = 1.e-10_r8
-      !real(r8), parameter :: plb = 5.e-4_r8*exp( 7._r8 ) * .1_r8             ! Pa
-      real(r8), parameter :: plb = 5500._r8             ! Pa at ~20km
 
+      real(r8) :: plb
       real(r8) :: alfa_1, alfa_2, alfa21, alfa22
       real(r8) :: e21, e22
       integer  :: op_ndx,o2p_ndx,np_ndx,n2p_ndx,e_ndx
@@ -270,6 +268,13 @@
 !-----------------------------------------------------------------------
 ! 	... set auroral lower bndy index
 !-----------------------------------------------------------------------
+      if (spe_on .or. meped_input_is_active) then
+         plb = 5500._r8                        ! Pressure (Pa) at ~20 km
+         use_cion = .true.
+      else
+         plb = 5.e-4_r8*exp( 7._r8 ) * .1_r8   ! Pressure (Pa) at ~95 km
+         use_cion = .false.
+      end if
       do k = 1,pver
 	 if( pref_mid(k) >= plb ) then
 	    lev1 = k-1
@@ -1063,15 +1068,15 @@ level_loop : &
 !-----------------------------------------------------------------------
 ! 	... auroral electrons
 !-----------------------------------------------------------------------
-          call aion( xcusp , cusp_ion, do_aurora, ncol  )
-          call aion( xdrizl, drizl_ion, do_aurora, ncol )
-          if (.not.use_cion) then
-             call aion( xalfa1, alfa1_ion, do_aurora, ncol )
-             call aion( xalfa2, alfa2_ion, do_aurora, ncol )
-          else
+          if (use_cion) then
              call cion( xalfa1, alfa1_ion, alfa1, do_aurora, ncol )
              call cion( xalfa2, alfa2_ion, alfa2, do_aurora, ncol )
-          endif
+          else
+             call aion( xalfa1, alfa1_ion, do_aurora, ncol )
+             call aion( xalfa2, alfa2_ion, do_aurora, ncol )
+          end if
+          call aion( xcusp , cusp_ion, do_aurora, ncol  )
+          call aion( xdrizl, drizl_ion, do_aurora, ncol )
 
 ! Solar Protons
           if (spe_on) then
@@ -1271,15 +1276,15 @@ level_loop : &
 !-----------------------------------------------------------------------
 ! 	... auroral electrons
 !-----------------------------------------------------------------------
-          call aion( xcusp , cusp_ion, do_aurora, ncol  )
-          call aion( xdrizl, drizl_ion, do_aurora, ncol )
-          if (.not.use_cion) then
-            call aion( xalfa1, alfa1_ion, do_aurora, ncol )
-            call aion( xalfa2, alfa2_ion, do_aurora, ncol )
-          else
+          if (use_cion) then
             call cion( xalfa1, alfa1_ion, alfa1, do_aurora, ncol )
             call cion( xalfa2, alfa2_ion, alfa2, do_aurora, ncol )
+          else
+            call aion( xalfa1, alfa1_ion, do_aurora, ncol )
+            call aion( xalfa2, alfa2_ion, do_aurora, ncol )
           endif
+          call aion( xcusp , cusp_ion, do_aurora, ncol  )
+          call aion( xdrizl, drizl_ion, do_aurora, ncol )
 
           where( do_aurora(:) )
              falfa1(:) = alfa1(:)*flux1(:)  ! s7
