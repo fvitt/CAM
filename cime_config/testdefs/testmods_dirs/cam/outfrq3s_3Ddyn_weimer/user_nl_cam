@@ -9,10 +9,19 @@ ionos_epotential_model = 'weimer'
 ionos_edyn3d_active = .true.
 ionos_edyn3d_reprod_solution = .true.
 
+fincl1 = ' '
+fincl2 = ' '
+
 fincl3 = 'sigma_ped_s1','sigma_hal_s1','sigma_ped_s2','sigma_hal_s2','un_s1','vn_s1','un_s2','vn_s2',
          'HILAT_POT', 'HILAT_FAC', 'ELECPOTEN',
          'IonU_s1', 'IonV_s1', 'IonW_s1', 'IonU_s2', 'IonV_s2', 'IonW_s2',
          'IonU_opg','IonV_opg','IonW_opg',
          'ED1s1','ED2s1','ED1s2','ED2s2','Ve1s1','Ve2s1','Ve1s2','Ve2s2'
 
-fincl7='UI','VI','WI','PHIM2D','POTEN','QIONSUM','ELECDEN','QJOULE',
+fincl4  = 'Z3', 'T', 'TIon', 'TElec', 'e', 'U', 'V', 'OMEGA', 'UI', 'VI', 'WI',
+         'ElecColDens','PS',  'O', 'O2', 'H', 'NO',
+         'CO2', 'N', 'QRS_TOT', 'QO3', 'QCO2', 'QNO', 'QO3P', 'QHC2S', 'QJOULE', 'EKGW', 'TTGW',
+fincl5 = ' '
+fincl6 = ' '
+fincl7 = ' '
+fincl8 = ' '

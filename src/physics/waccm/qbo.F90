@@ -64,7 +64,6 @@ module qbo
   integer              :: timesiz                ! size of time dimension on dataset
   integer              :: levsiz                 ! size of lev  dimension on dataset
   integer              :: qbo_mons               ! length of cyclic qbo in months
-  integer              :: delt                   ! time step in seconds
   real(r8)             :: qbo_days               ! length of cyclic qbo in days
   integer, allocatable :: date_qbo(:)            ! Date on qbo dataset (YYYYMMDD) (timesiz)
   integer, allocatable :: secd_qbo(:)            ! seconds of date (0-86399) (timesiz)
@@ -150,7 +149,6 @@ contains
 ! initialize qbo module
 !---------------------------------------------------------------------
    use physics_buffer, only: pbuf_get_index
-   use time_manager, only : get_step_size
    use ref_pres,     only : pref_mid
    use phys_control, only : phys_getopts
    use cam_history,  only : addfld, add_default
@@ -285,7 +283,6 @@ contains
           call mpibcast( timesiz, 1, mpiint, 0, mpicom )
 #endif
 
-       delt = get_step_size()
        if( qbo_cyclic ) then
           qbo_mons = timesiz 
           qbo_days = qbo_mons*qbo_dypm
@@ -559,24 +556,10 @@ master_proc : &
 !---------------------------------------------------------------------
 ! Set up cyclic qbo
 !---------------------------------------------------------------------
-! Set past and future month indexes
+! Set past and future month indexes and days
 !---------------------------------------------------------------------
-          if( cday == 0._r8 ) then
-             nm  = qbo_mons - 1
-             np  = qbo_mons
-          else
-             nm  = cday / qbo_dypm
-             np  = mod( nm,qbo_mons ) + 1
-             if( nm == 0 ) then
-                nm = qbo_mons
-             end if
-          end if
+          call qbo_cyclic_interval( cday )
           if (masterproc) write(iulog,*) 'qbo_init: nm,np = ', nm,np
-!---------------------------------------------------------------------
-! Set past and future days for data, generate day for cyclic data
-!---------------------------------------------------------------------
-          cdayp = np * qbo_dypm
-          cdaym = nm * qbo_dypm
        else
 !---------------------------------------------------------------------
 ! Set up noncyclic qbo
@@ -645,16 +628,12 @@ master_proc : &
 !-----------------------------------------------------------------------
     integer  :: k                   ! level index
     integer  :: yr, mon, day        ! components of a date
-    integer  :: yrl, monl, dayl     ! components of a date
     integer  :: ncdate              ! current date in integer format [yyyymmdd]
     integer  :: ncsec               ! current time of day [seconds]
-    integer  :: ncsecl              ! current time of day [seconds]
 
     real(r8) :: fact1, fact2        ! time interpolation factors
     real(r8) :: calday              ! day of year at end of present time step
-    real(r8) :: caldayl             ! day of year at begining of present time step
     real(r8) :: cday                ! day within qbo period at end of present time step
-    real(r8) :: cdayl               ! day within qbo period at begining of present time step
     real(r8) :: deltat              ! time difference (days) between cdaym and cdayp
 
     integer  :: n                   ! coefficient index
@@ -668,8 +647,6 @@ has_qbo_forcing : &
 !-----------------------------------------------------------------------
 ! Get current day of year and date
 !-----------------------------------------------------------------------
-       caldayl = get_curr_calday( -delt )
-       call get_curr_date( yrl, monl, dayl, ncsecl, -delt )
        calday  = get_curr_calday()
        call get_curr_date( yr, mon, day, ncsec )
        ncdate = yr*10000 + mon*100 + day
@@ -682,7 +659,6 @@ has_qbo_forcing : &
 ! Set current day in run or in qbo cycle
 !-----------------------------------------------------------------------
        cday  = calday + yr*365._r8
-       cdayl = caldayl + yrl*365._r8
 #ifdef QBO_DIAGS
        write(iulog,*) 'qbo_timestep_init: cday = ', cday
 #endif
@@ -694,13 +670,16 @@ has_qbo_forcing : &
           if( .not. qbo_cyclic ) then
              new_interval = cday > cdayp
           else
+!-----------------------------------------------------------------------
+! For cyclic data set the bracketing months directly from the current
+! day in the cycle. Do not infer an interval change by comparing with
+! the previous time step: with a perpetual calendar calday jumps back
+! at 00Z, which would spuriously advance the months (and make the
+! result depend on the restart time).
+!-----------------------------------------------------------------------
              cday  = mod( cday,qbo_days )
-             cdayl = mod( cdayl,qbo_days )
-             if( cday > cdayl ) then
-                new_interval = cday > cdayp
-             else
-                new_interval = .true.
-             end if
+             call qbo_cyclic_interval( cday )
+             new_interval = .false.
           end if
 #ifdef QBO_DIAGS
           write(iulog,*) 'qbo_timestep_init: cday = ', cday
@@ -824,6 +803,26 @@ next_interval : &
     end if has_qbo_forcing
 
   end subroutine qbo_timestep_init
+
+!================================================================================================
+
+  subroutine qbo_cyclic_interval( cday )
+!-----------------------------------------------------------------------
+! Set the indexes (nm, np) and days (cdaym, cdayp) of the cyclic qbo
+! "months" that bracket cday (day within the qbo cycle, 0 <= cday < qbo_days).
+! np == 1 denotes interpolation between the end and the beginning of the cycle.
+!-----------------------------------------------------------------------
+    real(r8), intent(in) :: cday
+
+    nm  = int( cday / qbo_dypm )
+    np  = mod( nm,qbo_mons ) + 1
+    if( nm == 0 ) then
+       nm = qbo_mons
+    end if
+    cdayp = np * qbo_dypm
+    cdaym = nm * qbo_dypm
+
+  end subroutine qbo_cyclic_interval
 
 !================================================================================================
 

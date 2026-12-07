@@ -41,11 +41,14 @@ contains
          write(iulog,"('Enter edynamo_init:')")
       endif
 
+      ! The 2D magnetic grid coordinates are still needed when the 3D dynamo
+      ! is active (get_apex, LTR inputs, geo grid decomposition checks)
       call set_maggrid ()   ! set parameter-based global magnetic grid
 
-      call edyn_solve_init
-
-      call mp_distribute_mag(nmlonp1, nmlat, nmlath, nmlev)
+      if (.not.edyn3d) then
+         call edyn_solve_init
+         call mp_distribute_mag(nmlonp1, nmlat, nmlath, nmlev)
+      end if
 
       call register_grids()
       call mp_exchange_tasks(mpicomm, 0, gmlat) ! single arg is iprint
@@ -56,7 +59,9 @@ contains
 
       call edyn_phys_grid_init()
 
-      call add_fields()      ! add fields to WACCM history master list
+      if (.not.edyn3d) then
+         call add_fields()   ! add 2D dynamo fields to WACCM history master list
+      end if
 
    end subroutine edynamo_init
 
@@ -176,6 +181,9 @@ contains
 
       endif
 
+      ! 2D dynamo magnetic grid (not used by the 3D dynamo)
+      mag_grid: if (.not.edyn3d) then
+
       allocate(grid_map(4, ((omlon1 - mlon0 + 1) * (mlat1 - mlat0 + 1))))
       ind = 0
       do i = mlat0, mlat1
@@ -214,6 +222,8 @@ contains
       call cam_grid_register('gmag_grid', mag_decomp, lat_coord, lon_coord,    &
            grid_map, unstruct=.false.)
       nullify(grid_map)
+
+      end if mag_grid
 
 
       ! for the Oplus geo grid
