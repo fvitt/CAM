@@ -387,7 +387,9 @@ contains
 
     if ( mytid<numtasks ) then
        if (.not.edynamo_3d) then
-          call calc_pfrac(sunlon, pfrac) ! returns pfrac for 2D dynamo (edyn_solve)
+          call calc_pfrac(sunlon, pfrac) ! returns pfrac for 2D dynamo (edyn_solve); also sets crit
+       else
+          call set_crit_colats() ! 3D dynamo does not call calc_pfrac, so set crit here
        end if
 
        crit_out(:) = crit(:)*rtd ! degrees
@@ -1000,7 +1002,7 @@ contains
     !
     use edyn_maggrid  ,only: nmlonp1,ylonm,ylatm
     use edyn_solve    ,only: nmlat0
-    use aurora_params ,only: offc, dskofc, theta0, aurora_params_set
+    use aurora_params ,only: offc, dskofc, aurora_params_set
 
     implicit none
     !
@@ -1014,20 +1016,9 @@ contains
     ! Local:
     integer :: j,i
     real(r8),dimension(nmlonp1,nmlat0) :: colatc
-    real(r8) :: sinlat,coslat,aslonc,ofdc,cosofc,sinofc,crit1deg
+    real(r8) :: sinlat,coslat,aslonc,ofdc,cosofc,sinofc
 
-    if (.not. crit_user_set) then
-       if (prescribed_period) then
-          crit(:) = amie_default_crit(:)*dtr
-       else
-          crit1deg = max(15._r8,0.5_r8*(theta0(1)+theta0(2))*rtd + 5._r8)
-          crit1deg = min(30._r8,crit1deg)
-          !
-          ! Critical colatitudes:
-          crit(1) = crit1deg*dtr
-          crit(2) = crit(1) + 15._r8*dtr
-       end if
-    end if
+    call set_crit_colats()
 
     if (.not.aurora_params_set) then
        offc(:)   =  1._r8*dtr
@@ -1067,6 +1058,32 @@ contains
     end do ! j=1,nmlat0
     !
   end subroutine calc_pfrac
+
+  !-----------------------------------------------------------------------
+  ! Set the critical convection colatitudes crit(2). This is needed by both
+  ! the 2D dynamo (via calc_pfrac) and the 3D dynamo (which does not call
+  ! calc_pfrac), so it is factored out here to keep the two paths consistent
+  ! and to ensure crit is always initialized before use.
+  !-----------------------------------------------------------------------
+  subroutine set_crit_colats()
+    use aurora_params, only: theta0
+
+    real(r8) :: crit1deg
+
+    if (.not. crit_user_set) then
+       if (prescribed_period) then
+          crit(:) = amie_default_crit(:)*dtr
+       else
+          crit1deg = max(15._r8,0.5_r8*(theta0(1)+theta0(2))*rtd + 5._r8)
+          crit1deg = min(30._r8,crit1deg)
+          !
+          ! Critical colatitudes:
+          crit(1) = crit1deg*dtr
+          crit(2) = crit(1) + 15._r8*dtr
+       end if
+    end if
+
+  end subroutine set_crit_colats
 
   !-----------------------------------------------------------------------
   !-----------------------------------------------------------------------
