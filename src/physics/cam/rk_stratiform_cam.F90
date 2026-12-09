@@ -13,6 +13,7 @@ use physconst,      only: gravit, latvap, latice
 use phys_control,   only: phys_getopts
 use constituents,   only: pcnst
 use spmd_utils,     only: masterproc
+use time_manager,   only: is_first_step
 
 use cam_logfile,    only: iulog
 use cam_abortutils, only: endrun
@@ -261,7 +262,7 @@ end subroutine rk_stratiform_cam_init_cnst
 
 !===============================================================================
 
-subroutine rk_stratiform_cam_init()
+subroutine rk_stratiform_cam_init(pbuf2d)
 
    !-------------------------------------------- !
    !                                             !
@@ -269,12 +270,15 @@ subroutine rk_stratiform_cam_init()
    !                                             !
    !-------------------------------------------- !
 
-   use physics_buffer,  only: physics_buffer_desc, pbuf_get_index
+   use physics_buffer,  only: physics_buffer_desc, pbuf_get_index, pbuf_set_field
    use constituents,    only: cnst_get_ind, cnst_name, cnst_longname, sflxnam, apcnst, bpcnst
    use cam_history,     only: addfld, add_default, horiz_only
    use convect_shallow, only: convect_shallow_use_shfrc
    use phys_control,    only: cam_physpkg_is
    use physconst,       only: tmelt, rhodair, rh2o
+
+   ! arguments
+   type(physics_buffer_desc), pointer :: pbuf2d(:,:)
 
    integer :: m, mm
    logical :: history_amwg         ! output the variables used by the AMWG diag package
@@ -433,6 +437,10 @@ subroutine rk_stratiform_cam_init()
 
    sh_frac_idx  = pbuf_get_index('SH_FRAC')
    dp_frac_idx  = pbuf_get_index('DP_FRAC')
+
+   if (is_first_step()) then
+      call pbuf_set_field(pbuf2d, ast_idx, 0._r8)
+   end if
 
 end subroutine rk_stratiform_cam_init
 
