@@ -7230,7 +7230,7 @@ Default: 0.5
 The ion-drift taper is off for prescribed Kp at or below iondrag_drift_taper_kp,
 at full strength for Kp at or above iondrag_drift_taper_kp + 1, and linear in
 between. Set to -1 for an always-on taper.
-Default: 5.
+Default: 4.5.
 </entry>
 
 <entry id="electron_file" type="char*256" input_pathname="abs" category="waccm"

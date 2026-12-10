@@ -78,7 +78,7 @@ module iondrag
   ! Kp-gated taper of the ion drift in the model-top sponge (off if press <= 0)
   real(r8)           :: iondrag_drift_taper_press = 0._r8  ! taper drift at p < this (Pa)
   real(r8)           :: iondrag_drift_taper_floor = 0.5_r8 ! minimum taper factor
-  real(r8)           :: iondrag_drift_taper_kp    = 5._r8  ! no taper for Kp <= this, full for Kp >= this+1
+  real(r8)           :: iondrag_drift_taper_kp    = 4.5_r8 ! no taper for Kp <= this, full for Kp >= this+1
 
   real(r8),parameter :: amu    = 1.6605387e-27_r8  ! atomic mass unit (kg)
 
