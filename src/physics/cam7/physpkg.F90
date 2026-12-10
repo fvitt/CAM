@@ -3270,7 +3270,7 @@ subroutine phys_timestep_init(phys_state, cam_in, cam_out, pbuf2d)
 
   call iondrag_timestep_init()
 
-  call carma_timestep_init()
+  call carma_timestep_init(phys_state, pbuf2d)
 
   ! age of air tracers
   call aoa_tracers_timestep_init(phys_state)

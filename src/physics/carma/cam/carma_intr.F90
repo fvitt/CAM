@@ -46,7 +46,7 @@ module carma_intr
   use constituents,   only: pcnst, cnst_add, cnst_get_ind, &
                             cnst_name, cnst_longname
   use cam_abortutils, only: endrun
-  use physics_buffer, only: physics_buffer_desc, pbuf_add_field, &
+  use physics_buffer, only: physics_buffer_desc, pbuf_add_field, pbuf_get_chunk, &
                             pbuf_get_index, pbuf_get_field, dtype_r8, pbuf_set_field
   use pio,            only: var_desc_t
   use radconstants,   only: nlwbands, nswbands
@@ -868,8 +868,17 @@ contains
   !!
   !! @author  Chuck Bardeen
   !! @version May-2009
-  subroutine carma_timestep_init
-    implicit none
+  subroutine carma_timestep_init(phys_state, pbuf2d)
+    use ppgrid, only : begchunk, endchunk
+    use time_manager, only: is_first_step
+
+    type(physics_state), intent(in):: phys_state(begchunk:endchunk)
+    type(physics_buffer_desc), pointer :: pbuf2d(:,:)
+
+    real(r8), pointer :: t_ptr(:,:)                     ! last temperature
+    real(r8), pointer :: gc_ptr(:,:)                    ! last gas mmr
+    type(physics_buffer_desc), pointer :: pbuf(:)
+    integer :: ncol, lchnk, igas
 
     if (.not. carma_flag) return
 
@@ -879,6 +888,19 @@ contains
     step_nstep        = 0._f
     step_nsubstep     = 0._f
     step_nretry       = 0._f
+
+    if (is_first_step()) then
+       do lchnk = begchunk,endchunk
+          ncol = phys_state(lchnk)%ncol
+          pbuf => pbuf_get_chunk(pbuf2d, lchnk)
+          do igas = 1, NGAS
+             call pbuf_get_field(pbuf, ipbuf4gas(igas), gc_ptr)
+             gc_ptr(:ncol,:) = phys_state(lchnk)%q(:ncol, :, icnst4gas(igas))
+          enddo
+          call pbuf_get_field(pbuf, ipbuf4t, t_ptr)
+          t_ptr(:ncol,:) = phys_state(lchnk)%t(:ncol,:)
+       end do
+    end if
 
     return
   end subroutine carma_timestep_init
@@ -1106,10 +1128,6 @@ contains
     ! Process each column.
     do icol = 1, state_loc%ncol
 
-      if (is_first_step()) then
-        t_ptr(icol,:) = state_loc%t(icol,:)
-      end if
-
       ! For particle heating, need to get the incoming radiative intensity from
       ! the radiation code.
       !
@@ -1214,7 +1232,6 @@ contains
 
         ! Handle the initial case where we don't have last values.
         if (is_first_step()) then
-          gc_ptr(icol,:) = state_loc%q(icol, :, icnst4gas(igas))
           sati_ptr(icol,:) = -1._f
           satl_ptr(icol,:) = -1._f
         end if
