@@ -3969,7 +3969,7 @@ if ($chem =~ /_mam/) {
     add_default($nl, 'sad_strat_spec_types',
        'val'=>"'sulfate','s-organic','p-organic','black-c','ammonium'");
 }
-if ($carma ne 'none' and $chem !~ /_mam/) {
+if ($carma ne 'none' and $chem !~ /_mam/ and $prescribe_aerosols !~ /$TRUE/io) {
     add_default($nl, 'sad_chem_spec_types',
        'val'=>"'sulfate','s-organic','p-organic','black-c','ammonium'");
     # b4b default matches sad_chem_spec_types; mo_sad.F90 currently assumes

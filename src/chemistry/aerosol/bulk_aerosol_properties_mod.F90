@@ -107,7 +107,11 @@ contains
     ! Read actual dispersion (sigma_logr) from physprop files
     do i = 1, naero
        call rad_aer_get_props(list_idx_loc, i, dispersion_aer=dispersion_val)
-       alogsig(i) = log(dispersion_val)
+       if (dispersion_val > 0._r8) then
+          alogsig(i) = log(dispersion_val)
+       else
+          alogsig(i) = 0._r8
+       end if
     end do
     f1(:) = 1._r8
 
@@ -186,11 +190,11 @@ contains
        call rad_aer_get_props(self%list_idx_, bin_ndx,  aername=aername)
 
        select case ( to_lower( aername(:4) ) )
-       case('dust')
+       case('dust','crdu')  ! crdu: CARMA meteor-impact dust (CRDUST*)
           spectype = 'dust'
        case('sulf','volc')
           spectype = 'sulfate'
-       case('bcar','bcph')
+       case('bcar','bcph','crso')  ! crso: CARMA meteor-impact soot (CRSOOT*)
           spectype = 'black-c'
        case('ocar','ocph')
           spectype = 'p-organic'
@@ -226,9 +230,9 @@ contains
        select case ( to_lower( aername(:4) ) )
        case('sulf','volc')
           spec_mw = 96._r8
-       case('bcar','bcph','ocar','ocph')
+       case('bcar','bcph','ocar','ocph','crso')  ! crso: CARMA meteor-impact soot (CRSOOT*)
           spec_mw = 12._r8
-       case('dust')
+       case('dust','crdu')  ! crdu: CARMA meteor-impact dust (CRDUST*)
           spec_mw = 12._r8 !!! ????
        case('sslt','seas','ssam','sscm')
           spec_mw = 57._r8
