@@ -20,22 +20,22 @@
 ! ... "independent" production for Explicit species
 !--------------------------------------------------------------------
       if( class == 1 ) then
-         prod(:,1) = (.500_r8*rxt(:,339)*y(:,79) +.600_r8*rxt(:,359)*y(:,107)) &
-                 *y(:,106) +rxt(:,358)*y(:,107)*y(:,93)
-         prod(:,2) =rxt(:,386)*y(:,106)*y(:,88) +rxt(:,389)*y(:,89)
+         prod(:,1) = (rxt(:,358)*y(:,93) +.600_r8*rxt(:,359)*y(:,106))*y(:,107) &
+                  +.200_r8*rxt(:,329)*y(:,136)*y(:,91)
+         prod(:,2) = 0._r8
 !--------------------------------------------------------------------
 ! ... "independent" production for Implicit species
 !--------------------------------------------------------------------
       else if( class == 4 ) then
          prod(:,1) = 0._r8
-         prod(:,2) = + extfrc(:,3)
+         prod(:,2) = + extfrc(:,11)
          prod(:,30) = 0._r8
          prod(:,132) = 0._r8
          prod(:,49) = 0._r8
          prod(:,144) = 0._r8
-         prod(:,79) = 0._r8
+         prod(:,81) = 0._r8
          prod(:,3) = 0._r8
-         prod(:,74) = 0._r8
+         prod(:,75) = 0._r8
          prod(:,55) = 0._r8
          prod(:,63) = 0._r8
          prod(:,61) = 0._r8
@@ -50,8 +50,8 @@
          prod(:,36) = 0._r8
          prod(:,44) = 0._r8
          prod(:,37) = 0._r8
-         prod(:,76) = 0._r8
-         prod(:,146) = 0._r8
+         prod(:,77) = 0._r8
+         prod(:,138) = 0._r8
          prod(:,87) = 0._r8
          prod(:,38) = 0._r8
          prod(:,118) = 0._r8
@@ -61,7 +61,7 @@
          prod(:,90) = 0._r8
          prod(:,85) = 0._r8
          prod(:,135) = 0._r8
-         prod(:,81) = 0._r8
+         prod(:,83) = 0._r8
          prod(:,71) = 0._r8
          prod(:,134) = 0._r8
          prod(:,72) = 0._r8
@@ -71,7 +71,7 @@
          prod(:,143) = 0._r8
          prod(:,111) = 0._r8
          prod(:,4) = 0._r8
-         prod(:,119) = + extfrc(:,1)
+         prod(:,119) = + extfrc(:,12)
          prod(:,128) = 0._r8
          prod(:,53) = 0._r8
          prod(:,51) = 0._r8
@@ -95,20 +95,20 @@
          prod(:,131) = 0._r8
          prod(:,59) = 0._r8
          prod(:,148) = 0._r8
-         prod(:,75) = 0._r8
+         prod(:,76) = 0._r8
          prod(:,95) = 0._r8
          prod(:,100) = 0._r8
          prod(:,116) = 0._r8
          prod(:,65) = 0._r8
          prod(:,104) = 0._r8
          prod(:,97) = 0._r8
-         prod(:,83) = 0._r8
+         prod(:,80) = 0._r8
          prod(:,120) = 0._r8
          prod(:,62) = 0._r8
-         prod(:,84) = 0._r8
+         prod(:,74) = 0._r8
          prod(:,125) = 0._r8
          prod(:,112) = (.800_r8*rxt(:,85) +.800_r8*rxt(:,86) +rxt(:,89) +rxt(:,90)) &
-                  + extfrc(:,19)
+                  + extfrc(:,20)
          prod(:,54) = 0._r8
          prod(:,60) = 0._r8
          prod(:,8) = 0._r8
@@ -116,37 +116,37 @@
          prod(:,10) = 0._r8
          prod(:,31) = 0._r8
          prod(:,11) = 0._r8
-         prod(:,139) = + extfrc(:,7)
-         prod(:,138) = + extfrc(:,6)
-         prod(:,136) = 0._r8
+         prod(:,139) = + extfrc(:,13)
+         prod(:,141) = + extfrc(:,14)
+         prod(:,146) = 0._r8
          prod(:,68) = 0._r8
-         prod(:,12) = + extfrc(:,8)
-         prod(:,13) = + extfrc(:,9)
+         prod(:,12) = + extfrc(:,2)
+         prod(:,13) = + extfrc(:,3)
          prod(:,14) = 0._r8
-         prod(:,15) = + extfrc(:,13)
-         prod(:,16) = + extfrc(:,12)
+         prod(:,15) = + extfrc(:,4)
+         prod(:,16) = + extfrc(:,5)
          prod(:,147) = 0._r8
          prod(:,133) = 0._r8
          prod(:,149) = 0._r8
          prod(:,17) = 0._r8
          prod(:,64) = 0._r8
          prod(:,67) = 0._r8
-         prod(:,141) = + extfrc(:,22)
+         prod(:,145) = + extfrc(:,16)
          prod(:,113) = 0._r8
-         prod(:,80) = 0._r8
-         prod(:,18) = 0._r8
-         prod(:,19) = + extfrc(:,14)
          prod(:,82) = 0._r8
+         prod(:,18) = 0._r8
+         prod(:,19) = + extfrc(:,6)
+         prod(:,84) = 0._r8
          prod(:,70) = 0._r8
          prod(:,91) = 0._r8
          prod(:,20) = 0._r8
          prod(:,130) = 0._r8
-         prod(:,110) = + extfrc(:,4)
+         prod(:,110) = + extfrc(:,7)
          prod(:,56) = 0._r8
-         prod(:,21) = + extfrc(:,10)
-         prod(:,22) = + extfrc(:,11)
+         prod(:,21) = + extfrc(:,8)
+         prod(:,22) = + extfrc(:,9)
          prod(:,23) = 0._r8
-         prod(:,24) = + extfrc(:,2)
+         prod(:,24) = + extfrc(:,10)
          prod(:,25) = 0._r8
          prod(:,26) = 0._r8
          prod(:,27) = 0._r8
@@ -157,29 +157,29 @@
          prod(:,103) = 0._r8
          prod(:,127) = 0._r8
          prod(:,108) = (rxt(:,84) +rxt(:,87) +rxt(:,88) +rxt(:,89) +rxt(:,90) + &
-                 rxt(:,91)) + extfrc(:,15)
+                 rxt(:,91)) + extfrc(:,19)
          prod(:,73) = 0._r8
          prod(:,96) = 0._r8
-         prod(:,145) = 0._r8
+         prod(:,136) = 0._r8
          prod(:,123) = 0._r8
          prod(:,124) = 0._r8
          prod(:,126) = 0._r8
          prod(:,109) = (1.200_r8*rxt(:,85) +1.200_r8*rxt(:,86) +rxt(:,87) +rxt(:,91)) &
-                  + extfrc(:,18)
-         prod(:,88) = (rxt(:,84) +rxt(:,88)) + extfrc(:,16)
+                  + extfrc(:,21)
+         prod(:,88) = (rxt(:,84) +rxt(:,88)) + extfrc(:,22)
          prod(:,93) = 0._r8
-         prod(:,101) = (rxt(:,87) +rxt(:,89) +rxt(:,90) +rxt(:,91)) + extfrc(:,17)
+         prod(:,101) = (rxt(:,87) +rxt(:,89) +rxt(:,90) +rxt(:,91)) + extfrc(:,18)
          prod(:,140) = 0._r8
          prod(:,46) = 0._r8
          prod(:,47) = 0._r8
-         prod(:,107) = + extfrc(:,20)
-         prod(:,106) = + extfrc(:,21)
+         prod(:,107) = + extfrc(:,15)
+         prod(:,106) = + extfrc(:,17)
+         prod(:,79) = 0._r8
          prod(:,78) = 0._r8
-         prod(:,77) = 0._r8
          prod(:,98) = 0._r8
          prod(:,115) = 0._r8
          prod(:,121) = 0._r8
-         prod(:,150) = + extfrc(:,5)
+         prod(:,150) = + extfrc(:,1)
       end if
       end subroutine indprd
       end module mo_indprd

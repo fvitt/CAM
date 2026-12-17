@@ -37,11 +37,11 @@
       (  1)  M               
       (  2)  O2              
       (  3)  N2              
-      (  4)  HO2             
-      (  5)  OH              
+      (  4)  HALONS          
+      (  5)  HO2             
       (  6)  NO3             
-      (  7)  O3              
-      (  8)  HALONS          
+      (  7)  OH              
+      (  8)  O3              
   
   
      Column integrals
@@ -97,7 +97,7 @@ Class List
   cfc11_loss       (  5)   CFC11 -> (No products)                                               rate = ** User defined **         (  8)
   cfc12_loss       (  6)   CFC12 -> (No products)                                               rate = ** User defined **         (  9)
   ch4_loss         (  7)   CH4 ->  2*H2O                                                        rate = ** User defined **         ( 10)
-  DMS_NO3          (  8)   DMS + NO3 ->  SO2 + {HNO3}                                           rate = 1.90E-13*exp(    520./t)   ( 11)
+  DMS_NO3          (  8)   DMS + NO3 ->  SO2 + {HNO3}                                           rate = 1.90E-13*exp(    530./t)   ( 11)
   DMS_OHa          (  9)   DMS + OH ->  SO2                                                     rate = 1.10E-11*exp(   -280./t)   ( 12)
   SO2_OH_M         ( 10)   SO2 + OH + M ->  H2SO4                                               troe : ko=2.90E-31*(300/t)**4.10  ( 13)
                                                                                                        ki=1.70E-12*(300/t)**-0.20 

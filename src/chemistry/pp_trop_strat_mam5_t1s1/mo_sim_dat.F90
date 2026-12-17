@@ -31,10 +31,10 @@
       is_scalar = .false.
       is_vector = .true.
 
-      clscnt(:) = (/      2,     0,     0,   228,     0 /)
+      clscnt(:) = (/      3,     0,     0,   227,     0 /)
 
-      cls_rxt_cnt(:,1) = (/      9,     0,     0,     2 /)
-      cls_rxt_cnt(:,4) = (/      2,   165,   375,   228 /)
+      cls_rxt_cnt(:,1) = (/      8,     1,     0,     3 /)
+      cls_rxt_cnt(:,4) = (/      2,   164,   380,   227 /)
 
       solsym(:230) = (/ 'ALKNIT          ','ALKOOH          ','bc_a1           ','bc_a4           ','BCARY           ', &
                         'BENZENE         ','BENZOOH         ','BEPOMUC         ','BIGALD          ','BIGALD1         ', &
@@ -179,82 +179,82 @@
 
       fix_mass(:  3) = (/ 0.00000000_r8, 31.9988000_r8, 28.0134800_r8 /)
 
-      clsmap(:  2,1) = (/  188, 187 /)
-      clsmap(:228,4) = (/    1,   2,   3,   4,   5,   6,   7,   8,   9,  10, &
+      clsmap(:  3,1) = (/   70, 188, 187 /)
+      clsmap(:227,4) = (/    1,   2,   3,   4,   5,   6,   7,   8,   9,  10, &
                             11,  12,  13,  14,  15,  16,  17,  18,  19,  20, &
                             21,  22,  23,  24,  25,  26,  27,  28,  29,  30, &
                             31,  32,  33,  34,  35,  36,  37,  38,  39,  40, &
                             41,  42,  43,  44,  45,  46,  47,  48,  49,  50, &
                             51,  52,  53,  54,  55,  56,  57,  58,  59,  60, &
-                            61,  62,  63,  64,  65,  66,  67,  68,  69,  70, &
-                            71,  72,  73,  74,  75,  76,  77,  78,  79,  80, &
-                            81,  82,  83,  84,  85,  86,  87,  88,  89,  90, &
-                            91,  92,  93,  94,  95,  96,  97,  98,  99, 100, &
-                           101, 102, 103, 104, 105, 106, 107, 108, 109, 110, &
-                           111, 112, 113, 114, 115, 116, 117, 118, 119, 120, &
-                           121, 122, 123, 124, 125, 126, 127, 128, 129, 130, &
-                           131, 132, 133, 134, 135, 136, 137, 138, 139, 140, &
-                           141, 142, 143, 144, 145, 146, 147, 148, 149, 150, &
-                           151, 152, 153, 154, 155, 156, 157, 158, 159, 160, &
-                           161, 162, 163, 164, 165, 166, 167, 168, 169, 170, &
-                           171, 172, 173, 174, 175, 176, 177, 178, 179, 180, &
-                           181, 182, 183, 184, 185, 186, 189, 190, 191, 192, &
-                           193, 194, 195, 196, 197, 198, 199, 200, 201, 202, &
-                           203, 204, 205, 206, 207, 208, 209, 210, 211, 212, &
-                           213, 214, 215, 216, 217, 218, 219, 220, 221, 222, &
-                           223, 224, 225, 226, 227, 228, 229, 230 /)
+                            61,  62,  63,  64,  65,  66,  67,  68,  69,  71, &
+                            72,  73,  74,  75,  76,  77,  78,  79,  80,  81, &
+                            82,  83,  84,  85,  86,  87,  88,  89,  90,  91, &
+                            92,  93,  94,  95,  96,  97,  98,  99, 100, 101, &
+                           102, 103, 104, 105, 106, 107, 108, 109, 110, 111, &
+                           112, 113, 114, 115, 116, 117, 118, 119, 120, 121, &
+                           122, 123, 124, 125, 126, 127, 128, 129, 130, 131, &
+                           132, 133, 134, 135, 136, 137, 138, 139, 140, 141, &
+                           142, 143, 144, 145, 146, 147, 148, 149, 150, 151, &
+                           152, 153, 154, 155, 156, 157, 158, 159, 160, 161, &
+                           162, 163, 164, 165, 166, 167, 168, 169, 170, 171, &
+                           172, 173, 174, 175, 176, 177, 178, 179, 180, 181, &
+                           182, 183, 184, 185, 186, 189, 190, 191, 192, 193, &
+                           194, 195, 196, 197, 198, 199, 200, 201, 202, 203, &
+                           204, 205, 206, 207, 208, 209, 210, 211, 212, 213, &
+                           214, 215, 216, 217, 218, 219, 220, 221, 222, 223, &
+                           224, 225, 226, 227, 228, 229, 230 /)
 
-      permute(:228,4) = (/  155, 152,   1,   2, 186,  71, 121,  72, 115, 128, &
-                             97, 146, 105,  84, 111, 210,  85, 225, 142,   3, &
-                             87, 108, 100, 141,  93, 109, 102, 187, 120,  58, &
-                             94,  55,  67,  68,  59,  69,  60,  70,  61, 130, &
-                            214, 147,  62, 191, 113,  56, 181, 201, 157, 149, &
-                            168, 127, 211, 116, 222,  74,  53, 217, 179,   4, &
-                            194, 169,  88,  90,  78,  98,   5,   6,   7,   8, &
-                             63, 176, 192, 185, 212, 209,  57, 148,  64, 170, &
-                             89,  91, 101, 224,  75, 182,  99, 213, 122, 166, &
-                            171, 197,  83, 196, 110,  65, 173, 145, 139, 199, &
-                            119, 162,  49, 200, 103, 135, 104, 144, 183, 206, &
-                            133,  76,  96, 114, 190,   9,  10,  11,  54,  12, &
-                             13,  14, 220, 221, 218, 175, 117,  15,  16,  17, &
-                             18,  19, 226, 227,  20, 106, 112,  86, 138,  66, &
-                            129,  73, 107,  21,  22, 140, 118, 136,  23, 202, &
-                            174,  92,  24,  25,  26,  27,  28,  29,  30,  31, &
+      permute(:227,4) = (/  167, 151,   1,   2, 184,  71, 121,  72, 114, 127, &
+                             96, 146, 104,  83, 110, 209,  84, 217, 143,   3, &
+                             86, 107,  98, 141,  92, 108, 100, 185, 118,  57, &
+                             93,  54,  66,  67,  58,  68,  59,  69,  60, 131, &
+                            213, 147,  61, 189, 112,  55, 181, 201, 154, 148, &
+                            166, 119, 210, 120, 222,  70,  52, 216, 178,   4, &
+                            192, 170,  87,  89,  77, 101,   5,   6,   7,  62, &
+                            174, 190, 179, 212, 208,  56, 145,  63, 168,  88, &
+                             90,  99, 220,  74, 180,  97, 211, 122, 164, 169, &
+                            193,  82, 194, 109,  64, 173, 144, 140, 198, 117, &
+                            155,  48, 199, 102, 135, 103, 130, 182, 205, 128, &
+                             75,  95, 113, 188,   8,   9,  10,  53,  11,  12, &
+                             13, 223, 221, 219, 172, 115,  14,  15,  16,  17, &
+                             18, 225, 224,  19, 105, 111,  85, 138,  65, 129, &
+                             73, 106,  20,  21, 139, 116, 136,  22, 200, 171, &
+                             91,  23,  24,  25,  26,  27,  28,  29,  30,  31, &
                              32,  33,  34,  35,  36,  37,  38,  39,  40,  41, &
-                             42,  43,  44,  79, 153, 150, 131, 184, 189, 154, &
-                             77,  80,  81, 158,  82, 123, 137, 178,  45, 132, &
-                             46, 124, 172, 167, 151, 208, 219, 164, 143,  95, &
-                            159, 223, 125, 203, 204,  47,  48, 205, 160, 207, &
-                            177, 156,  50, 188, 215, 216, 126, 165, 195, 193, &
-                            180, 161,  51, 198, 163,  52, 134, 228 /)
+                             42,  43,  78, 152, 149, 132, 183, 187, 153,  76, &
+                             79,  80, 156,  81, 123, 137, 176,  44, 133,  45, &
+                            124, 195, 165, 150, 207, 218, 162, 142,  94, 157, &
+                            226, 125, 202, 203,  46,  47, 204, 158, 206, 175, &
+                            160,  49, 186, 214, 215, 126, 163, 196, 191, 177, &
+                            159,  50, 197, 161,  51, 134, 227 /)
 
-      diag_map(:228) = (/    1,   2,   3,   4,   5,   6,   7,   8,   9,  10, &
+      diag_map(:227) = (/    1,   2,   3,   4,   5,   6,   7,   8,   9,  10, &
                             11,  12,  13,  14,  15,  16,  17,  18,  19,  20, &
                             21,  22,  23,  24,  25,  26,  27,  28,  29,  30, &
                             31,  32,  33,  34,  35,  36,  37,  38,  39,  40, &
-                            41,  42,  43,  49,  55,  61,  67,  73,  75,  81, &
-                            87,  93,  94,  97, 100, 103, 106, 110, 114, 118, &
-                           122, 126, 130, 133, 136, 139, 142, 147, 152, 157, &
-                           163, 169, 173, 178, 180, 184, 188, 195, 200, 204, &
-                           209, 217, 222, 227, 230, 233, 236, 239, 242, 247, &
-                           252, 258, 262, 266, 270, 274, 280, 283, 289, 292, &
-                           299, 305, 311, 316, 321, 326, 331, 337, 342, 347, &
-                           350, 358, 366, 374, 380, 386, 392, 398, 404, 410, &
-                           416, 422, 428, 436, 442, 449, 455, 461, 464, 468, &
-                           475, 484, 492, 500, 507, 512, 519, 525, 533, 541, &
-                           549, 557, 565, 573, 582, 591, 595, 604, 611, 618, &
-                           626, 633, 643, 656, 667, 678, 685, 694, 707, 714, &
-                           725, 736, 749, 760, 769, 779, 788, 798, 802, 805, &
-                           814, 824, 835, 852, 858, 865, 874, 888, 900, 913, &
-                           923, 930, 949, 970, 980,1000,1025,1046,1060,1074, &
-                          1086,1097,1110,1124,1130,1141,1154,1174,1194,1210, &
-                          1222,1233,1257,1289,1312,1333,1355,1387,1402,1416, &
-                          1431,1446,1464,1486,1527,1692,1719,1777,1830,1923, &
-                          1968,2008,2116,2140,2165,2197,2259,2286 /)
+                            41,  42,  48,  54,  60,  66,  72,  74,  80,  86, &
+                            92,  93,  96,  99, 102, 105, 109, 113, 117, 121, &
+                           125, 129, 132, 135, 138, 141, 146, 151, 156, 161, &
+                           164, 170, 174, 179, 183, 187, 194, 199, 203, 208, &
+                           216, 221, 226, 229, 232, 235, 238, 241, 246, 251, &
+                           257, 261, 265, 269, 273, 279, 282, 285, 292, 298, &
+                           304, 310, 315, 320, 325, 330, 336, 341, 346, 349, &
+                           357, 365, 373, 379, 385, 391, 397, 403, 409, 415, &
+                           421, 427, 433, 441, 447, 454, 460, 464, 471, 475, &
+                           482, 489, 498, 506, 513, 518, 525, 531, 539, 547, &
+                           555, 563, 571, 579, 588, 595, 599, 608, 615, 623, &
+                           630, 640, 653, 663, 669, 680, 693, 700, 711, 722, &
+                           735, 746, 755, 765, 774, 784, 790, 800, 809, 816, &
+                           820, 826, 835, 852, 861, 874, 887, 899, 911, 917, &
+                           923, 943, 964, 987,1013,1034,1048,1062,1074,1085, &
+                          1098,1112,1121,1134,1147,1163,1180,1200,1216,1230, &
+                          1244,1264,1297,1321,1342,1364,1396,1411,1425,1440, &
+                          1457,1473,1495,1536,1701,1728,1753,1806,1866,1890, &
+                          1935,1976,2069,2132,2164,2272,2299 /)
 
-      extfrc_lst(: 13) = (/ 'num_a4          ','pom_a4          ','bc_a4           ','SVOC            ','SO2             ', &
-                            'NO2             ','CO              ','num_a1          ','num_a2          ','so4_a1          ', &
-                            'so4_a2          ','H2O             ','NO              ' /)
+      extfrc_lst(: 13) = (/ 'H2O             ','CO              ','bc_a4           ','NO2             ','num_a1          ', &
+                            'num_a2          ','num_a4          ','pom_a4          ','so4_a1          ','so4_a2          ', &
+                            'SO2             ','SVOC            ','NO              ' /)
 
       frc_from_dataset(: 13) = (/ .true., .true., .true., .true., .true., &
                                   .true., .true., .true., .true., .true., &
@@ -303,11 +303,11 @@
                                       'jbigald2                        ', 'jbigald3                        ', &
                                       'jbigald4                        ', 'jbzooh                          ', &
                                       'jc2h5ooh                        ', 'jc3h7ooh                        ', &
-                                      'jc6h5ooh                        ', 'jch2o_b                         ', &
-                                      'jch2o_a                         ', 'jch3cho                         ', &
+                                      'jc6h5ooh                        ', 'jch2o_a                         ', &
+                                      'jch2o_b                         ', 'jch3cho                         ', &
                                       'jacet                           ', 'jmgly                           ', &
                                       'jch3co3h                        ', 'jch3ooh                         ', &
-                                      'jch4_b                          ', 'jch4_a                          ', &
+                                      'jch4_a                          ', 'jch4_b                          ', &
                                       'jco2                            ', 'jeooh                           ', &
                                       'jglyald                         ', 'jglyoxal                        ', &
                                       'jhonitr                         ', 'jhpald                          ', &
@@ -419,7 +419,8 @@
                                       'CH2O_NO3                        ', 'CH2O_O                          ', &
                                       'CH2O_OH                         ', 'CH3O2_CH3O2a                    ', &
                                       'CH3O2_CH3O2b                    ', 'CH3O2_HO2                       ', &
-                                      'CH3O2_NO                        ', 'CH3OH_OH                        ', &
+                                      'CH3O2_NO                        ', 'CH3O2_NO3                       ', &
+                                      'CH3O2_OH                        ', 'CH3OH_OH                        ', &
                                       'CH3OOH_OH                       ', 'CH4_OH                          ', &
                                       'HCN_OH                          ', 'HCOOH_OH                        ', &
                                       'HOCH2OO_HO2                     ', 'HOCH2OO_M                       ', &
@@ -429,136 +430,138 @@
                                       'C2H2_CL_M                       ', 'C2H2_OH_M                       ', &
                                       'C2H4_CL_M                       ', 'C2H4_O3                         ', &
                                       'C2H5O2_C2H5O2                   ', 'C2H5O2_CH3O2                    ', &
-                                      'C2H5O2_HO2                      ', 'C2H5O2_NO                       ', &
+                                      'C2H5O2_HO2                      ', 'C2H5O2_NO3                      ', &
                                       'C2H5OH_OH                       ', 'C2H5OOH_OH                      ', &
                                       'C2H6_CL                         ', 'C2H6_OH                         ', &
                                       'CH3CHO_NO3                      ', 'CH3CHO_OH                       ', &
                                       'CH3CN_OH                        ', 'CH3CO3_CH3CO3                   ', &
                                       'CH3CO3_CH3O2                    ', 'CH3CO3_HO2                      ', &
-                                      'CH3CO3_NO                       ', 'CH3COOH_OH                      ', &
-                                      'CH3COOOH_OH                     ', 'EO2_HO2                         ', &
-                                      'EO2_NO                          ', 'EO_M                            ', &
-                                      'EO_O2                           ', 'GLYALD_OH                       ', &
-                                      'GLYOXAL_OH                      ', 'PAN_OH                          ', &
-                                      'tag_C2H4_OH                     ', 'tag_CH3CO3_NO2                  ', &
-                                      'usr_PAN_M                       ', 'C3H6_NO3                        ', &
-                                      'C3H6_O3                         ', 'C3H7O2_CH3O2                    ', &
-                                      'C3H7O2_HO2                      ', 'C3H7O2_NO                       ', &
-                                      'C3H7OOH_OH                      ', 'C3H8_OH                         ', &
-                                      'CH3COCHO_NO3                    ', 'CH3COCHO_OH                     ', &
-                                      'HYAC_OH                         ', 'NOA_OH                          ', &
-                                      'PO2_HO2                         ', 'PO2_NO                          ', &
-                                      'POOH_OH                         ', 'RO2_CH3O2                       ', &
-                                      'RO2_HO2                         ', 'RO2_NO                          ', &
-                                      'ROOH_OH                         ', 'tag_C3H6_OH                     ', &
-                                      'usr_CH3COCH3_OH                 ', 'BIGENE_NO3                      ', &
-                                      'BIGENE_OH                       ', 'ENEO2_NO                        ', &
-                                      'ENEO2_NOb                       ', 'HONITR_OH                       ', &
-                                      'MACRO2_CH3CO3                   ', 'MACRO2_CH3O2                    ', &
-                                      'MACRO2_HO2                      ', 'MACRO2_NO3                      ', &
-                                      'MACRO2_NOa                      ', 'MACRO2_NOb                      ', &
-                                      'MACR_O3                         ', 'MACR_OH                         ', &
-                                      'MACROOH_OH                      ', 'MCO3_CH3CO3                     ', &
-                                      'MCO3_CH3O2                      ', 'MCO3_HO2                        ', &
-                                      'MCO3_MCO3                       ', 'MCO3_NO                         ', &
-                                      'MCO3_NO3                        ', 'MEKO2_HO2                       ', &
-                                      'MEKO2_NO                        ', 'MEK_OH                          ', &
-                                      'MEKOOH_OH                       ', 'MPAN_OH_M                       ', &
-                                      'MVK_O3                          ', 'MVK_OH                          ', &
-                                      'tag_MCO3_NO2                    ', 'usr_MPAN_M                      ', &
-                                      'ALKNIT_OH                       ', 'ALKO2_HO2                       ', &
-                                      'ALKO2_NO                        ', 'ALKO2_NOb                       ', &
-                                      'ALKOOH_OH                       ', 'BIGALK_OH                       ', &
-                                      'HPALD_OH                        ', 'HYDRALD_OH                      ', &
-                                      'IEPOX_OH                        ', 'ISOPAO2_CH3CO3                  ', &
-                                      'ISOPAO2_CH3O2                   ', 'ISOPAO2_HO2                     ', &
-                                      'ISOPAO2_NO                      ', 'ISOPAO2_NO3                     ', &
-                                      'ISOPBO2_CH3CO3                  ', 'ISOPBO2_CH3O2                   ', &
-                                      'ISOPBO2_HO2                     ', 'ISOPBO2_M                       ', &
-                                      'ISOPBO2_NO                      ', 'ISOPBO2_NO3                     ', &
-                                      'ISOPNITA_OH                     ', 'ISOPNITB_OH                     ', &
-                                      'ISOP_NO3                        ', 'ISOPNO3_CH3CO3                  ', &
-                                      'ISOPNO3_CH3O2                   ', 'ISOPNO3_HO2                     ', &
-                                      'ISOPNO3_NO                      ', 'ISOPNO3_NO3                     ', &
-                                      'ISOPNOOH_OH                     ', 'ISOP_O3                         ', &
-                                      'ISOP_OH                         ', 'ISOPOOH_OH                      ', &
-                                      'NC4CH2OH_OH                     ', 'NC4CHO_OH                       ', &
-                                      'XO2_CH3CO3                      ', 'XO2_CH3O2                       ', &
-                                      'XO2_HO2                         ', 'XO2_NO                          ', &
-                                      'XO2_NO3                         ', 'XOOH_OH                         ', &
-                                      'ACBZO2_HO2                      ', 'ACBZO2_NO                       ', &
-                                      'BENZENE_OH                      ', 'BENZO2_HO2                      ' /)
-      rxt_tag_lst(   401:   542) = (/ 'BENZO2_NO                       ', 'BENZOOH_OH                      ', &
-                                      'BZALD_OH                        ', 'BZOO_HO2                        ', &
-                                      'BZOOH_OH                        ', 'BZOO_NO                         ', &
-                                      'C6H5O2_HO2                      ', 'C6H5O2_NO                       ', &
-                                      'C6H5OOH_OH                      ', 'CRESOL_OH                       ', &
-                                      'DICARBO2_HO2                    ', 'DICARBO2_NO                     ', &
-                                      'DICARBO2_NO2                    ', 'MALO2_HO2                       ', &
-                                      'MALO2_NO                        ', 'MALO2_NO2                       ', &
-                                      'MDIALO2_HO2                     ', 'MDIALO2_NO                      ', &
-                                      'MDIALO2_NO2                     ', 'PHENO2_HO2                      ', &
-                                      'PHENO2_NO                       ', 'PHENOL_OH                       ', &
-                                      'PHENO_NO2                       ', 'PHENO_O3                        ', &
-                                      'PHENOOH_OH                      ', 'tag_ACBZO2_NO2                  ', &
-                                      'TOLO2_HO2                       ', 'TOLO2_NO                        ', &
-                                      'TOLOOH_OH                       ', 'TOLUENE_OH                      ', &
-                                      'usr_PBZNIT_M                    ', 'XYLENES_OH                      ', &
-                                      'XYLENO2_HO2                     ', 'XYLENO2_NO                      ', &
-                                      'XYLENOOH_OH                     ', 'XYLOLO2_HO2                     ', &
-                                      'XYLOLO2_NO                      ', 'XYLOL_OH                        ', &
-                                      'XYLOLOOH_OH                     ', 'BCARY_NO3                       ', &
-                                      'BCARY_O3                        ', 'BCARY_OH                        ', &
-                                      'MTERP_NO3                       ', 'MTERP_O3                        ', &
-                                      'MTERP_OH                        ', 'NTERPO2_CH3O2                   ', &
-                                      'NTERPO2_HO2                     ', 'NTERPO2_NO                      ', &
-                                      'NTERPO2_NO3                     ', 'NTERPOOH_OH                     ', &
-                                      'TERP2O2_CH3O2                   ', 'TERP2O2_HO2                     ', &
-                                      'TERP2O2_NO                      ', 'TERP2OOH_OH                     ', &
-                                      'TERPNIT_OH                      ', 'TERPO2_CH3O2                    ', &
-                                      'TERPO2_HO2                      ', 'TERPO2_NO                       ', &
-                                      'TERPOOH_OH                      ', 'TERPROD1_NO3                    ', &
-                                      'TERPROD1_OH                     ', 'TERPROD2_OH                     ', &
-                                      'DMS_NO3                         ', 'DMS_OHa                         ', &
-                                      'OCS_O                           ', 'OCS_OH                          ', &
-                                      'S_O2                            ', 'SO2_OH_M                        ', &
-                                      'S_O3                            ', 'SO_BRO                          ', &
-                                      'SO_CLO                          ', 'S_OH                            ', &
-                                      'SO_NO2                          ', 'SO_O2                           ', &
-                                      'SO_O3                           ', 'SO_OCLO                         ', &
-                                      'SO_OH                           ', 'usr_DMS_OH                      ', &
-                                      'usr_SO3_H2O                     ', 'NH3_OH                          ', &
-                                      'usr_HO2_aer                     ', 'usr_HONITR_aer                  ', &
-                                      'usr_ISOPNITA_aer                ', 'usr_ISOPNITB_aer                ', &
-                                      'usr_N2O5_aer                    ', 'usr_NC4CH2OH_aer                ', &
-                                      'usr_NC4CHO_aer                  ', 'usr_NH4_strat_tau               ', &
-                                      'usr_NO2_aer                     ', 'usr_NO3_aer                     ', &
-                                      'usr_NTERPOOH_aer                ', 'usr_ONITR_aer                   ', &
-                                      'usr_TERPNIT_aer                 ', 'BCARY_NO3_vbs                   ', &
-                                      'BCARYO2_HO2_vbs                 ', 'BCARYO2_NO_vbs                  ', &
-                                      'BCARY_O3_vbs                    ', 'BCARY_OH_vbs                    ', &
-                                      'BENZENE_OH_vbs                  ', 'BENZO2_HO2_vbs                  ', &
-                                      'BENZO2_NO_vbs                   ', 'ISOP_NO3_vbs                    ', &
-                                      'ISOPO2_HO2_vbs                  ', 'ISOPO2_NO_vbs                   ', &
-                                      'ISOP_O3_vbs                     ', 'ISOP_OH_vbs                     ', &
-                                      'IVOCO2_HO2_vbs                  ', 'IVOCO2_NO_vbs                   ', &
-                                      'IVOC_OH_vbs                     ', 'MTERP_NO3_vbs                   ', &
-                                      'MTERPO2_HO2_vbs                 ', 'MTERPO2_NO_vbs                  ', &
-                                      'MTERP_O3_vbs                    ', 'MTERP_OH_vbs                    ', &
-                                      'SVOC_OH                         ', 'TOLUENE_OH_vbs                  ', &
-                                      'TOLUO2_HO2_vbs                  ', 'TOLUO2_NO_vbs                   ', &
-                                      'usr_GLYOXAL_aer                 ', 'XYLENES_OH_vbs                  ', &
-                                      'XYLEO2_HO2_vbs                  ', 'XYLEO2_NO_vbs                   ', &
-                                      'het1                            ', 'het10                           ', &
-                                      'het11                           ', 'het12                           ', &
-                                      'het13                           ', 'het14                           ', &
-                                      'het15                           ', 'het16                           ', &
-                                      'het17                           ', 'het2                            ', &
-                                      'het3                            ', 'het4                            ', &
-                                      'het5                            ', 'het6                            ', &
-                                      'het7                            ', 'het8                            ', &
-                                      'het9                            ', 'NH_50_tau                       ', &
-                                      'NH_5_tau                        ', 'ST80_25_tau                     ' /)
+                                      'CH3CO3_NO                       ', 'CH3CO3_NO3                      ', &
+                                      'CH3COOH_OH                      ', 'CH3COOOH_OH                     ', &
+                                      'EO2_HO2                         ', 'EO2_NO                          ', &
+                                      'EO_M                            ', 'EO_O2                           ', &
+                                      'GLYALD_OH                       ', 'GLYOXAL_OH                      ', &
+                                      'PAN_OH                          ', 'tag_C2H4_OH                     ', &
+                                      'tag_CH3CO3_NO2                  ', 'usr_C2H5O2_NOa                  ', &
+                                      'usr_C2H5O2_NOn                  ', 'usr_PAN_M                       ', &
+                                      'C3H6_NO3                        ', 'C3H6_O3                         ', &
+                                      'C3H7O2_CH3O2                    ', 'C3H7O2_HO2                      ', &
+                                      'C3H7O2_NO                       ', 'C3H7OOH_OH                      ', &
+                                      'C3H8_OH                         ', 'CH3COCHO_NO3                    ', &
+                                      'CH3COCHO_OH                     ', 'HYAC_OH                         ', &
+                                      'NOA_OH                          ', 'PO2_HO2                         ', &
+                                      'PO2_NO                          ', 'POOH_OH                         ', &
+                                      'RO2_CH3O2                       ', 'RO2_HO2                         ', &
+                                      'RO2_NO                          ', 'ROOH_OH                         ', &
+                                      'tag_C3H6_OH                     ', 'usr_CH3COCH3_OH                 ', &
+                                      'BIGENE_NO3                      ', 'BIGENE_OH                       ', &
+                                      'ENEO2_NO                        ', 'ENEO2_NOb                       ', &
+                                      'HONITR_OH                       ', 'MACRO2_CH3CO3                   ', &
+                                      'MACRO2_CH3O2                    ', 'MACRO2_HO2                      ', &
+                                      'MACRO2_NO3                      ', 'MACRO2_NOa                      ', &
+                                      'MACRO2_NOb                      ', 'MACR_O3                         ', &
+                                      'MACR_OH                         ', 'MACROOH_OH                      ', &
+                                      'MCO3_CH3CO3                     ', 'MCO3_CH3O2                      ', &
+                                      'MCO3_HO2                        ', 'MCO3_MCO3                       ', &
+                                      'MCO3_NO                         ', 'MCO3_NO3                        ', &
+                                      'MEKO2_HO2                       ', 'MEKO2_NO                        ', &
+                                      'MEK_OH                          ', 'MEKOOH_OH                       ', &
+                                      'MPAN_OH_M                       ', 'MVK_O3                          ', &
+                                      'MVK_OH                          ', 'tag_MCO3_NO2                    ', &
+                                      'usr_MPAN_M                      ', 'ALKNIT_OH                       ', &
+                                      'ALKO2_HO2                       ', 'ALKO2_NO                        ', &
+                                      'ALKO2_NOb                       ', 'ALKOOH_OH                       ', &
+                                      'BIGALK_OH                       ', 'HPALD_OH                        ', &
+                                      'HYDRALD_OH                      ', 'IEPOX_OH                        ', &
+                                      'ISOPAO2_CH3CO3                  ', 'ISOPAO2_CH3O2                   ', &
+                                      'ISOPAO2_HO2                     ', 'ISOPAO2_NO                      ', &
+                                      'ISOPAO2_NO3                     ', 'ISOPBO2_CH3CO3                  ', &
+                                      'ISOPBO2_CH3O2                   ', 'ISOPBO2_HO2                     ', &
+                                      'ISOPBO2_M                       ', 'ISOPBO2_NO                      ', &
+                                      'ISOPBO2_NO3                     ', 'ISOPNITA_OH                     ', &
+                                      'ISOPNITB_OH                     ', 'ISOP_NO3                        ', &
+                                      'ISOPNO3_CH3CO3                  ', 'ISOPNO3_CH3O2                   ', &
+                                      'ISOPNO3_HO2                     ', 'ISOPNO3_NO                      ', &
+                                      'ISOPNO3_NO3                     ', 'ISOPNOOH_OH                     ', &
+                                      'ISOP_O3                         ', 'ISOP_OH                         ', &
+                                      'ISOPOOH_OH                      ', 'NC4CH2OH_OH                     ', &
+                                      'NC4CHO_OH                       ', 'XO2_CH3CO3                      ', &
+                                      'XO2_CH3O2                       ', 'XO2_HO2                         ', &
+                                      'XO2_NO                          ', 'XO2_NO3                         ' /)
+      rxt_tag_lst(   401:   547) = (/ 'XOOH_OH                         ', 'ACBZO2_HO2                      ', &
+                                      'ACBZO2_NO                       ', 'BENZENE_OH                      ', &
+                                      'BENZO2_HO2                      ', 'BENZO2_NO                       ', &
+                                      'BENZOOH_OH                      ', 'BZALD_OH                        ', &
+                                      'BZOO_HO2                        ', 'BZOOH_OH                        ', &
+                                      'BZOO_NO                         ', 'C6H5O2_HO2                      ', &
+                                      'C6H5O2_NO                       ', 'C6H5OOH_OH                      ', &
+                                      'CRESOL_OH                       ', 'DICARBO2_HO2                    ', &
+                                      'DICARBO2_NO                     ', 'DICARBO2_NO2                    ', &
+                                      'MALO2_HO2                       ', 'MALO2_NO                        ', &
+                                      'MALO2_NO2                       ', 'MDIALO2_HO2                     ', &
+                                      'MDIALO2_NO                      ', 'MDIALO2_NO2                     ', &
+                                      'PHENO2_HO2                      ', 'PHENO2_NO                       ', &
+                                      'PHENOL_OH                       ', 'PHENO_NO2                       ', &
+                                      'PHENO_O3                        ', 'PHENOOH_OH                      ', &
+                                      'tag_ACBZO2_NO2                  ', 'TOLO2_HO2                       ', &
+                                      'TOLO2_NO                        ', 'TOLOOH_OH                       ', &
+                                      'TOLUENE_OH                      ', 'usr_PBZNIT_M                    ', &
+                                      'XYLENES_OH                      ', 'XYLENO2_HO2                     ', &
+                                      'XYLENO2_NO                      ', 'XYLENOOH_OH                     ', &
+                                      'XYLOLO2_HO2                     ', 'XYLOLO2_NO                      ', &
+                                      'XYLOL_OH                        ', 'XYLOLOOH_OH                     ', &
+                                      'BCARY_NO3                       ', 'BCARY_O3                        ', &
+                                      'BCARY_OH                        ', 'MTERP_NO3                       ', &
+                                      'MTERP_O3                        ', 'MTERP_OH                        ', &
+                                      'NTERPO2_CH3O2                   ', 'NTERPO2_HO2                     ', &
+                                      'NTERPO2_NO                      ', 'NTERPO2_NO3                     ', &
+                                      'NTERPOOH_OH                     ', 'TERP2O2_CH3O2                   ', &
+                                      'TERP2O2_HO2                     ', 'TERP2O2_NO                      ', &
+                                      'TERP2OOH_OH                     ', 'TERPNIT_OH                      ', &
+                                      'TERPO2_CH3O2                    ', 'TERPO2_HO2                      ', &
+                                      'TERPO2_NO                       ', 'TERPOOH_OH                      ', &
+                                      'TERPROD1_NO3                    ', 'TERPROD1_OH                     ', &
+                                      'TERPROD2_OH                     ', 'DMS_NO3                         ', &
+                                      'DMS_OHa                         ', 'OCS_O                           ', &
+                                      'OCS_OH                          ', 'S_O2                            ', &
+                                      'SO2_OH_M                        ', 'S_O3                            ', &
+                                      'SO_BRO                          ', 'SO_CLO                          ', &
+                                      'S_OH                            ', 'SO_NO2                          ', &
+                                      'SO_O2                           ', 'SO_O3                           ', &
+                                      'SO_OCLO                         ', 'SO_OH                           ', &
+                                      'usr_DMS_OH                      ', 'usr_SO3_H2O                     ', &
+                                      'NH3_OH                          ', 'usr_HO2_aer                     ', &
+                                      'usr_HONITR_aer                  ', 'usr_ISOPNITA_aer                ', &
+                                      'usr_ISOPNITB_aer                ', 'usr_N2O5_aer                    ', &
+                                      'usr_NC4CH2OH_aer                ', 'usr_NC4CHO_aer                  ', &
+                                      'usr_NH4_strat_tau               ', 'usr_NO2_aer                     ', &
+                                      'usr_NO3_aer                     ', 'usr_NTERPOOH_aer                ', &
+                                      'usr_ONITR_aer                   ', 'usr_TERPNIT_aer                 ', &
+                                      'BCARY_NO3_vbs                   ', 'BCARYO2_HO2_vbs                 ', &
+                                      'BCARYO2_NO_vbs                  ', 'BCARY_O3_vbs                    ', &
+                                      'BCARY_OH_vbs                    ', 'BENZENE_OH_vbs                  ', &
+                                      'BENZO2_HO2_vbs                  ', 'BENZO2_NO_vbs                   ', &
+                                      'ISOP_NO3_vbs                    ', 'ISOPO2_HO2_vbs                  ', &
+                                      'ISOPO2_NO_vbs                   ', 'ISOP_O3_vbs                     ', &
+                                      'ISOP_OH_vbs                     ', 'IVOCO2_HO2_vbs                  ', &
+                                      'IVOCO2_NO_vbs                   ', 'IVOC_OH_vbs                     ', &
+                                      'MTERP_NO3_vbs                   ', 'MTERPO2_HO2_vbs                 ', &
+                                      'MTERPO2_NO_vbs                  ', 'MTERP_O3_vbs                    ', &
+                                      'MTERP_OH_vbs                    ', 'SVOC_OH                         ', &
+                                      'TOLUENE_OH_vbs                  ', 'TOLUO2_HO2_vbs                  ', &
+                                      'TOLUO2_NO_vbs                   ', 'usr_GLYOXAL_aer                 ', &
+                                      'XYLENES_OH_vbs                  ', 'XYLEO2_HO2_vbs                  ', &
+                                      'XYLEO2_NO_vbs                   ', 'het1                            ', &
+                                      'het10                           ', 'het11                           ', &
+                                      'het12                           ', 'het13                           ', &
+                                      'het14                           ', 'het15                           ', &
+                                      'het16                           ', 'het17                           ', &
+                                      'het2                            ', 'het3                            ', &
+                                      'het4                            ', 'het5                            ', &
+                                      'het6                            ', 'het7                            ', &
+                                      'het8                            ', 'het9                            ', &
+                                      'NH_50_tau                       ', 'NH_5_tau                        ', &
+                                      'ST80_25_tau                     ' /)
       rxt_tag_map(:rxt_tag_cnt) = (/    1,   2,   3,   4,   5,   6,   7,   8,   9,  10, &
                                        11,  12,  13,  14,  15,  16,  17,  18,  19,  20, &
                                        21,  22,  23,  24,  25,  26,  27,  28,  29,  30, &
@@ -613,7 +616,7 @@
                                       511, 512, 513, 514, 515, 516, 517, 518, 519, 520, &
                                       521, 522, 523, 524, 525, 526, 527, 528, 529, 530, &
                                       531, 532, 533, 534, 535, 536, 537, 538, 539, 540, &
-                                      541, 542 /)
+                                      541, 542, 543, 544, 545, 546, 547 /)
       if( allocated( pht_alias_lst ) ) then
          deallocate( pht_alias_lst )
       end if
@@ -727,7 +730,7 @@
                           1._r8, 0.28_r8, 1._r8, 1._r8, 1._r8, &
                           1._r8, 1._r8, 1._r8, 1._r8, 1._r8, &
                           .006_r8, 1._r8, 1._r8, 1._r8, 1._r8, &
-                          1._r8, 1._r8, 1._r8, 1._r8, 1._r8, &
+                          1._r8, 5.0_r8, 1._r8, 1._r8, 1._r8, &
                           1._r8, 1._r8, 1._r8, 1._r8, 1._r8, &
                           1._r8, 1._r8, 1._r8, .10_r8, 1._r8, &
                           1._r8, 1._r8, 1._r8, 1._r8, 1._r8, &
@@ -779,34 +782,35 @@
                             2,     2,     2,     2,     2,     2,     2,     2,     2,     2, &
                             2,     2,     2,     2,     2,     2,     2,     2,     2,     2, &
                             2,     2,     2,     2,     2,     2,     2,     2,     2,     2, &
-                            2,     2,     2,     3,     2,     2,     1,     2,     2,     2, &
-                            2,     2,     2,     3,     3,     3,     2,     2,     2,     2, &
+                            2,     2,     2,     2,     2,     3,     2,     2,     1,     2, &
+                            2,     2,     2,     2,     2,     3,     3,     3,     2,     2, &
                             2,     2,     2,     2,     2,     2,     2,     2,     2,     2, &
-                            2,     2,     2,     2,     2,     2,     1,     2,     2,     2, &
-                            2,     3,     3,     2,     2,     2,     2,     2,     2,     2, &
+                            2,     2,     2,     2,     2,     2,     2,     2,     2,     1, &
+                            2,     2,     2,     2,     3,     3,     2,     2,     2,     2, &
                             2,     2,     2,     2,     2,     2,     2,     2,     2,     2, &
-                            2,     2,     3,     2,     2,     2,     2,     2,     2,     2, &
+                            2,     2,     2,     2,     2,     2,     2,     3,     2,     2, &
                             2,     2,     2,     2,     2,     2,     2,     2,     2,     2, &
-                            2,     2,     2,     2,     2,     2,     2,     2,     3,     2, &
-                            2,     3,     2,     2,     2,     2,     2,     2,     2,     2, &
                             2,     2,     2,     2,     2,     2,     2,     2,     2,     2, &
-                            1,     2,     2,     2,     2,     2,     2,     2,     2,     2, &
+                            2,     2,     2,     3,     2,     2,     3,     2,     2,     2, &
+                            2,     2,     2,     2,     2,     2,     2,     2,     2,     2, &
+                            2,     2,     2,     2,     2,     1,     2,     2,     2,     2, &
+                            2,     2,     2,     2,     2,     2,     2,     2,     2,     2, &
+                            2,     2,     2,     2,     2,     2,     2,     2,     2,     2, &
+                            2,     2,     2,     2,     2,     2,     2,     2,     2,     2, &
+                            2,     2,     2,     2,     3,     2,     2,     3,     2,     2, &
+                            3,     2,     2,     2,     2,     2,     2,     3,     2,     2, &
+                            2,     2,     2,     2,     2,     2,     2,     2,     2,     2, &
                             2,     2,     2,     2,     2,     2,     2,     2,     2,     2, &
                             2,     2,     2,     2,     2,     2,     2,     2,     2,     2, &
                             2,     2,     2,     2,     2,     2,     2,     2,     2,     3, &
-                            2,     2,     3,     2,     2,     3,     2,     2,     2,     2, &
-                            2,     2,     3,     2,     2,     2,     2,     2,     2,     2, &
+                            2,     2,     2,     2,     2,     2,     2,     2,     2,     2, &
+                            2,     2,     1,     1,     1,     1,     1,     1,     1,     1, &
+                            1,     1,     1,     1,     1,     2,     2,     2,     2,     2, &
                             2,     2,     2,     2,     2,     2,     2,     2,     2,     2, &
                             2,     2,     2,     2,     2,     2,     2,     2,     2,     2, &
-                            2,     2,     2,     2,     2,     2,     2,     2,     2,     2, &
-                            2,     2,     2,     2,     3,     2,     2,     2,     2,     2, &
-                            2,     2,     2,     2,     2,     2,     2,     1,     1,     1, &
-                            1,     1,     1,     1,     1,     1,     1,     1,     1,     1, &
-                            2,     2,     2,     2,     2,     2,     2,     2,     2,     2, &
-                            2,     2,     2,     2,     2,     2,     2,     2,     2,     2, &
-                            2,     2,     2,     2,     2,     1,     2,     2,     2,     1, &
-                            2,     1,     1,     1,     1,     2,     2,     2,     1,     1, &
-                            2,     2,     2,     1,     1,     2,     1,     1,     1 /)
+                            1,     2,     2,     2,     1,     2,     1,     1,     1,     1, &
+                            2,     2,     2,     1,     1,     2,     2,     2,     1,     1, &
+                            2,     1,     1,     1 /)
 
       end subroutine set_sim_dat
 

@@ -2323,7 +2323,7 @@
 <ubc_specifier ver="camchem">
   'Q:H2O->UBC_FILE', 'O3->UBC_FILE', 'N2O->UBC_FILE', 'CH4->UBC_FILE', 'CFC11->UBC_FILE', 'CFC12->UBC_FILE'
 </ubc_specifier>
-<ubc_file_path model_top="lt">atm/cam/chem/ubc/GHGloss_rates_1979_2021_month_1zm_Transient_c20261118.nc</ubc_file_path>
+<ubc_file_path model_top="lt">atm/cam/chem/ubc/UBC_GHGloss_rates_1979_2021_month_1zm_Transient_c20261216.nc</ubc_file_path>
 
 <!-- Boundary data for Tropopheric Chemistry -->
 <fstrat_file    >atm/cam/chem/trop_mozart/ub/ubvals_b40.20th.track1_1996-2005_c110315.nc</fstrat_file>

@@ -445,7 +445,7 @@ Class List
   ag1              (  1)   O2_1D ->  O2                                                         rate = 2.58E-04                   (115)
   ag2              (  2)   O2_1S ->  O2                                                         rate = 8.50E-02                   (116)
   O1D_H2           (  3)   O1D + H2 ->  H + OH                                                  rate = 1.20E-10                   (117)
-  O1D_H2O          (  4)   O1D + H2O ->  2*OH                                                   rate = 1.63E-10*exp(     60./t)   (118)
+  O1D_H2O          (  4)   O1D + H2O ->  2*OH                                                   rate = 1.74E-10*exp(     45./t)   (118)
   O1D_N2           (  5)   O1D + N2 ->  O + N2                                                  rate = 2.15E-11*exp(    110./t)   (119)
   O1D_O2           (  6)   O1D + O2 ->  O + O2_1S                                               rate = 2.64E-11*exp(     55./t)   (120)
   O1D_O2b          (  7)   O1D + O2 ->  O + O2                                                  rate = 6.60E-12*exp(     55./t)   (121)
@@ -487,23 +487,23 @@ Class List
   HO2NO2_OH        ( 39)   HO2NO2 + OH ->  H2O + NO2 + O2                                       rate = 4.50E-13*exp(    610./t)   (153)
   N2D_NO           ( 40)   N2D + NO ->  N2 + O                                                  rate = 7.00E-11                   (154)
   N2D_O            ( 41)   N2D + O ->  N + O                                                    rate = 7.00E-13                   (155)
-  N_NO             ( 42)   N + NO ->  N2 + O                                                    rate = 2.10E-11*exp(    100./t)   (156)
+  N_NO             ( 42)   N + NO ->  N2 + O                                                    rate = 2.00E-11*exp(    165./t)   (156)
   N_NO2a           ( 43)   N + NO2 ->  N2O + O                                                  rate = 2.90E-12*exp(    220./t)   (157)
   N_NO2b           ( 44)   N + NO2 ->  2*NO                                                     rate = 1.45E-12*exp(    220./t)   (158)
   N_NO2c           ( 45)   N + NO2 ->  N2 + O2                                                  rate = 1.45E-12*exp(    220./t)   (159)
-  NO2_O            ( 46)   NO2 + O ->  NO + O2                                                  rate = 5.10E-12*exp(    210./t)   (160)
+  NO2_O            ( 46)   NO2 + O ->  NO + O2                                                  rate = 5.30E-12*exp(    200./t)   (160)
   NO2_O3           ( 47)   NO2 + O3 ->  NO3 + O2                                                rate = 1.20E-13*exp(  -2450./t)   (161)
-  NO2_O_M          ( 48)   NO2 + O + M ->  NO3 + M                                              troe : ko=2.50E-31*(300/t)**1.80  (162)
-                                                                                                       ki=2.20E-11*(300/t)**0.70  
+  NO2_O_M          ( 48)   NO2 + O + M ->  NO3 + M                                              troe : ko=3.40E-31*(300/t)**1.60  (162)
+                                                                                                       ki=2.30E-11*(300/t)**0.20  
                                                                                                         f=0.60                    
   NO3_HO2          ( 49)   NO3 + HO2 ->  OH + NO2 + O2                                          rate = 3.50E-12                   (163)
   NO3_NO           ( 50)   NO3 + NO ->  2*NO2                                                   rate = 1.70E-11*exp(    125./t)   (164)
   NO3_O            ( 51)   NO3 + O ->  NO2 + O2                                                 rate = 1.30E-11                   (165)
-  NO3_OH           ( 52)   NO3 + OH ->  HO2 + NO2                                               rate = 2.20E-11                   (166)
+  NO3_OH           ( 52)   NO3 + OH ->  HO2 + NO2                                               rate = 2.00E-11                   (166)
   N_OH             ( 53)   N + OH ->  NO + H                                                    rate = 5.00E-11                   (167)
   NO_HO2           ( 54)   NO + HO2 ->  NO2 + OH                                                rate = 3.44E-12*exp(    260./t)   (168)
   NO_O3            ( 55)   NO + O3 ->  NO2 + O2                                                 rate = 3.00E-12*exp(  -1500./t)   (169)
-  NO_O_M           ( 56)   NO + O + M ->  NO2 + M                                               troe : ko=9.00E-32*(300/t)**1.50  (170)
+  NO_O_M           ( 56)   NO + O + M ->  NO2 + M                                               troe : ko=9.10E-32*(300/t)**1.50  (170)
                                                                                                        ki=3.00E-11                
                                                                                                         f=0.60                    
   O1D_N2Oa         ( 57)   O1D + N2O ->  2*NO                                                   rate = 7.26E-11*exp(     20./t)   (171)
@@ -530,7 +530,7 @@ Class List
   CL_HO2a          ( 72)   CL + HO2 ->  HCL + O2                                                rate = 1.40E-11*exp(    270./t)   (186)
   CL_HO2b          ( 73)   CL + HO2 ->  OH + CLO                                                rate = 3.60E-11*exp(   -375./t)   (187)
   CL_O3            ( 74)   CL + O3 ->  CLO + O2                                                 rate = 2.30E-11*exp(   -200./t)   (188)
-  CLO_CH3O2        ( 75)   CLO + CH3O2 ->  CL + HO2 + CH2O                                      rate = 3.30E-12*exp(   -115./t)   (189)
+  CLO_CH3O2        ( 75)   CLO + CH3O2 ->  CL + HO2 + CH2O                                      rate = 1.80E-11*exp(   -600./t)   (189)
   CLO_CLOa         ( 76)   CLO + CLO ->  2*CL + O2                                              rate = 3.00E-11*exp(  -2450./t)   (190)
   CLO_CLOb         ( 77)   CLO + CLO ->  CL2 + O2                                               rate = 1.00E-12*exp(  -1590./t)   (191)
   CLO_CLOc         ( 78)   CLO + CLO ->  CL + OCLO                                              rate = 3.50E-13*exp(  -1370./t)   (192)
@@ -554,11 +554,11 @@ Class List
   O1D_CF2CLBR      ( 94)   O1D + CF2CLBR ->  CL + BR + COF2                                     rate = 9.75E-11                   (208)
   O1D_CFC11        ( 95)   O1D + CFC11 ->  2*CL + COFCL                                         rate = 2.07E-10                   (209)
   O1D_CFC113       ( 96)   O1D + CFC113 ->  2*CL + COFCL + COF2                                 rate = 2.09E-10                   (210)
-  O1D_CFC114       ( 97)   O1D + CFC114 ->  2*CL + 2*COF2                                       rate = 1.17E-10                   (211)
-  O1D_CFC115       ( 98)   O1D + CFC115 ->  CL + F + 2*COF2                                     rate = 4.64E-11                   (212)
-  O1D_CFC12        ( 99)   O1D + CFC12 ->  2*CL + COF2                                          rate = 1.20E-10                   (213)
-  O1D_HCLa         (100)   O1D + HCL ->  CL + OH                                                rate = 9.90E-11                   (214)
-  O1D_HCLb         (101)   O1D + HCL ->  CLO + H                                                rate = 3.30E-12                   (215)
+  O1D_CFC114       ( 97)   O1D + CFC114 ->  2*CL + 2*COF2                                       rate = 1.17E-10*exp(     25./t)   (211)
+  O1D_CFC115       ( 98)   O1D + CFC115 ->  CL + F + 2*COF2                                     rate = 4.64E-11*exp(     30./t)   (212)
+  O1D_CFC12        ( 99)   O1D + CFC12 ->  2*CL + COF2                                          rate = 1.06E-10*exp(     25./t)   (213)
+  O1D_HCLa         (100)   O1D + HCL ->  CL + OH                                                rate = 1.02E-10                   (214)
+  O1D_HCLb         (101)   O1D + HCL ->  CLO + H                                                rate = 3.00E-11                   (215)
   tag_CLO_CLO_M    (102)   CLO + CLO + M ->  CL2O2 + M                                          troe : ko=1.90E-32*(300/t)**3.60  (216)
                                                                                                        ki=3.70E-12*(300/t)**1.60  
                                                                                                         f=0.60                    
@@ -572,14 +572,14 @@ Class List
   BRO_CLOc         (110)   BRO + CLO ->  BRCL + O2                                              rate = 4.10E-13*exp(    290./t)   (224)
   BRO_HO2          (111)   BRO + HO2 ->  HOBR + O2                                              rate = 4.50E-12*exp(    460./t)   (225)
   BRO_NO           (112)   BRO + NO ->  BR + NO2                                                rate = 8.80E-12*exp(    260./t)   (226)
-  BRO_NO2_M        (113)   BRO + NO2 + M ->  BRONO2 + M                                         troe : ko=5.20E-31*(300/t)**3.20  (227)
-                                                                                                       ki=6.90E-12*(300/t)**2.90  
+  BRO_NO2_M        (113)   BRO + NO2 + M ->  BRONO2 + M                                         troe : ko=5.50E-31*(300/t)**3.10  (227)
+                                                                                                       ki=6.60E-12*(300/t)**2.90  
                                                                                                         f=0.60                    
   BRONO2_O         (114)   BRONO2 + O ->  BRO + NO3                                             rate = 1.90E-11*exp(    215./t)   (228)
   BRO_O            (115)   BRO + O ->  BR + O2                                                  rate = 1.90E-11*exp(    230./t)   (229)
   BRO_OH           (116)   BRO + OH ->  BR + HO2                                                rate = 1.70E-11*exp(    250./t)   (230)
   HBR_O            (117)   HBR + O ->  BR + OH                                                  rate = 5.80E-12*exp(  -1500./t)   (231)
-  HBR_OH           (118)   HBR + OH ->  BR + H2O                                                rate = 5.50E-12*exp(    200./t)   (232)
+  HBR_OH           (118)   HBR + OH ->  BR + H2O                                                rate = 6.20E-12*exp(    170./t)   (232)
   HOBR_O           (119)   HOBR + O ->  BRO + OH                                                rate = 1.20E-10*exp(   -430./t)   (233)
   O1D_CF3BR        (120)   O1D + CF3BR ->  BR + F + COF2                                        rate = 4.50E-11                   (234)
   O1D_CHBR3        (121)   O1D + CHBR3 ->  3*BR                                                 rate = 4.62E-10                   (235)
@@ -590,9 +590,9 @@ Class List
   F_H2             (126)   F + H2 ->  HF + H                                                    rate = 1.40E-10*exp(   -500./t)   (240)
   F_H2O            (127)   F + H2O ->  HF + OH                                                  rate = 1.40E-11                   (241)
   F_HNO3           (128)   F + HNO3 ->  HF + NO3                                                rate = 6.00E-12*exp(    400./t)   (242)
-  O1D_COF2         (129)   O1D + COF2 ->  2*F                                                   rate = 2.14E-11                   (243)
-  O1D_COFCL        (130)   O1D + COFCL ->  F + CL                                               rate = 1.90E-10                   (244)
-  CH2BR2_CL        (131)   CH2BR2 + CL ->  2*BR + HCL                                           rate = 6.30E-12*exp(   -800./t)   (245)
+  O1D_COF2         (129)   O1D + COF2 ->  2*F                                                   rate = 4.80E-11                   (243)
+  O1D_COFCL        (130)   O1D + COFCL ->  F + CL                                               rate = 1.52E-10                   (244)
+  CH2BR2_CL        (131)   CH2BR2 + CL ->  2*BR + HCL                                           rate = 6.80E-12*exp(   -830./t)   (245)
   CH2BR2_OH        (132)   CH2BR2 + OH ->  2*BR + H2O                                           rate = 2.00E-12*exp(   -840./t)   (246)
   CH3BR_CL         (133)   CH3BR + CL ->  HCL + HO2 + BR                                        rate = 1.46E-11*exp(  -1040./t)   (247)
   CH3BR_OH         (134)   CH3BR + OH ->  BR + H2O + HO2                                        rate = 1.42E-12*exp(  -1150./t)   (248)
@@ -632,17 +632,17 @@ Class List
                                               + 0.2*C2H5OH                                                                        
   C2H5O2_HO2       (166)   C2H5O2 + HO2 ->  C2H5OOH + O2                                        rate = 7.50E-13*exp(    700./t)   (280)
   C2H5O2_NO        (167)   C2H5O2 + NO ->  CH3CHO + HO2 + NO2                                   rate = 2.60E-12*exp(    365./t)   (281)
-  C2H5OH_OH        (168)   C2H5OH + OH ->  HO2 + CH3CHO                                         rate = 6.90E-12*exp(   -230./t)   (282)
+  C2H5OH_OH        (168)   C2H5OH + OH ->  HO2 + CH3CHO                                         rate = 3.35E-12                   (282)
   C2H5OOH_OH       (169)   C2H5OOH + OH ->  0.5*C2H5O2 + 0.5*CH3CHO + 0.5*OH                    rate = 3.80E-12*exp(    200./t)   (283)
   C2H6_CL          (170)   C2H6 + CL ->  HCL + C2H5O2                                           rate = 7.20E-11*exp(    -70./t)   (284)
   C2H6_OH          (171)   C2H6 + OH ->  C2H5O2 + H2O                                           rate = 7.66E-12*exp(  -1020./t)   (285)
   CH3CHO_NO3       (172)   CH3CHO + NO3 ->  CH3CO3 + HNO3                                       rate = 1.40E-12*exp(  -1900./t)   (286)
   CH3CHO_OH        (173)   CH3CHO + OH ->  CH3CO3 + H2O                                         rate = 4.63E-12*exp(    350./t)   (287)
-  CH3CO3_CH3CO3    (174)   CH3CO3 + CH3CO3 ->  2*CH3O2 + 2*CO2                                  rate = 2.90E-12*exp(    500./t)   (288)
+  CH3CO3_CH3CO3    (174)   CH3CO3 + CH3CO3 ->  2*CH3O2 + 2*CO2                                  rate = 2.55E-12*exp(    535./t)   (288)
   CH3CO3_CH3O2     (175)   CH3CO3 + CH3O2 ->  0.9*CH3O2 + CH2O + 0.9*HO2 + 0.9*CO2              rate = 2.00E-12*exp(    500./t)   (289)
                                               + 0.1*CH3COOH                                                                       
-  CH3CO3_HO2       (176)   CH3CO3 + HO2 ->  0.4*CH3COOOH + 0.15*CH3COOH + 0.15*O3 + 0.45*OH     rate = 4.30E-13*exp(   1040./t)   (290)
-                                            + 0.45*CH3O2                                                                          
+  CH3CO3_HO2       (176)   CH3CO3 + HO2 ->  0.36*CH3COOOH + 0.15*CH3COOH + 0.15*O3 + 0.49*OH    rate = 4.30E-13*exp(   1040./t)   (290)
+                                            + 0.49*CH3O2 + 0.49*CO2                                                               
   CH3CO3_NO        (177)   CH3CO3 + NO ->  CH3O2 + CO2 + NO2                                    rate = 8.10E-12*exp(    270./t)   (291)
   CH3COOH_OH       (178)   CH3COOH + OH ->  CH3O2 + CO2 + H2O                                   rate = 3.15E-14*exp(    920./t)   (292)
   CH3COOOH_OH      (179)   CH3COOOH + OH ->  0.5*CH3CO3 + 0.5*CH2O + 0.5*CO2 + H2O              rate = 1.00E-12                   (293)
@@ -650,12 +650,12 @@ Class List
   EO2_NO           (181)   EO2 + NO ->  0.5*CH2O + 0.25*HO2 + 0.75*EO + NO2                     rate = 4.20E-12*exp(    180./t)   (295)
   EO_M             (182)   EO ->  2*CH2O + HO2                                                  rate = 1.60E+11*exp(  -4150./t)   (296)
   EO_O2            (183)   EO + O2 ->  GLYALD + HO2                                             rate = 1.00E-14                   (297)
-  GLYALD_OH        (184)   GLYALD + OH ->  HO2 + 0.2*GLYOXAL + 0.8*CH2O + 0.8*CO2               rate = 1.00E-11                   (298)
+  GLYALD_OH        (184)   GLYALD + OH ->  HO2 + 0.2*GLYOXAL + 0.8*CH2O + 0.8*CO2               rate = 9.90E-12                   (298)
   GLYOXAL_OH       (185)   GLYOXAL + OH ->  HO2 + CO + CO2                                      rate = 1.15E-11                   (299)
   PAN_OH           (186)   PAN + OH ->  CH2O + NO3                                              rate = 4.00E-14                   (300)
-  tag_C2H4_OH      (187)   C2H4 + OH + M ->  EO2 + M                                            troe : ko=8.60E-29*(300/t)**3.10  (301)
-                                                                                                       ki=9.00E-12*(300/t)**0.85  
-                                                                                                        f=0.48                    
+  tag_C2H4_OH      (187)   C2H4 + OH + M ->  EO2 + M                                            troe : ko=1.10E-28*(300/t)**3.50  (301)
+                                                                                                       ki=8.50E-12*(300/t)**1.75  
+                                                                                                        f=0.60                    
   tag_CH3CO3_NO2   (188)   CH3CO3 + NO2 + M ->  PAN + M                                         troe : ko=7.30E-29*(300/t)**4.10  (302)
                                                                                                        ki=9.50E-12*(300/t)**1.60  
                                                                                                         f=0.60                    
@@ -681,9 +681,9 @@ Class List
   RO2_HO2          (205)   RO2 + HO2 ->  0.85*ROOH + 0.15*OH + 0.15*CH2O + 0.15*CH3CO3          rate = 8.60E-13*exp(    700./t)   (319)
   RO2_NO           (206)   RO2 + NO ->  CH3CO3 + CH2O + NO2                                     rate = 2.90E-12*exp(    300./t)   (320)
   ROOH_OH          (207)   ROOH + OH ->  RO2 + H2O                                              rate = 3.80E-12*exp(    200./t)   (321)
-  tag_C3H6_OH      (208)   C3H6 + OH + M ->  PO2 + M                                            troe : ko=8.00E-27*(300/t)**3.50  (322)
-                                                                                                       ki=3.00E-11                
-                                                                                                        f=0.50                    
+  tag_C3H6_OH      (208)   C3H6 + OH + M ->  PO2 + M                                            troe : ko=4.70E-27*(300/t)**4.00  (322)
+                                                                                                       ki=2.60E-11*(300/t)**1.30  
+                                                                                                        f=0.60                    
   usr_CH3COCH3_OH  (209)   CH3COCH3 + OH ->  RO2 + H2O                                          rate = ** User defined **         (323)
   MACRO2_CH3CO3    (210)   MACRO2 + CH3CO3 ->  0.25*CH3COCHO + CH3O2 + 0.22*CO + 0.47*HO2       rate = 1.40E-11                   (324)
                                                + 0.53*GLYALD + 0.22*HYAC + 0.25*CH2O                                              
@@ -696,8 +696,8 @@ Class List
                                             + 0.22*CO + 0.53*GLYALD + 0.22*HYAC + 0.53*CH3CO3                                     
   MACRO2_NOa       (214)   MACRO2 + NO ->  NO2 + 0.47*HO2 + 0.25*CH2O + 0.53*GLYALD             rate = 2.70E-12*exp(    360./t)   (328)
                                            + 0.25*CH3COCHO + 0.53*CH3CO3 + 0.22*HYAC + 0.22*CO                                    
-  MACRO2_NOb       (215)   MACRO2 + NO ->  0.8*ONITR                                            rate = 1.30E-13*exp(    360./t)   (329)
-  MACR_O3          (216)   MACR + O3 ->  0.12*CH2O + 0.24*OH + 0.65*CO + 0.1*CH3CO3             rate = 1.50E-15*exp(  -2100./t)   (330)
+  MACRO2_NOb       (215)   MACRO2 + NO ->  0.8*ONITR + 0.2*NDEP                                 rate = 1.30E-13*exp(    360./t)   (329)
+  MACR_O3          (216)   MACR + O3 ->  0.12*CH2O + 0.24*OH + 0.65*CO + 0.1*CH3CO3             rate = 1.50E-15*exp(  -2110./t)   (330)
                                          + 0.88*CH3COCHO + 0.33*{HCOOH} + 0.14*HO2                                                
   MACR_OH          (217)   MACR + OH ->  0.5*MACRO2 + 0.5*H2O + 0.5*MCO3                        rate = 9.60E-12*exp(    360./t)   (331)
   MACROOH_OH       (218)   MACROOH + OH ->  0.5*MCO3 + 0.2*MACRO2 + 0.1*OH + 0.2*HO2            rate = 2.30E-11*exp(    200./t)   (332)
@@ -708,12 +708,12 @@ Class List
   MCO3_MCO3        (222)   MCO3 + MCO3 ->  2*CO2 + 2*CH2O + 2*CH3CO3                            rate = 2.30E-12*exp(    530./t)   (336)
   MCO3_NO          (223)   MCO3 + NO ->  NO2 + CH2O + CH3CO3                                    rate = 5.30E-12*exp(    360./t)   (337)
   MCO3_NO3         (224)   MCO3 + NO3 ->  NO2 + CH2O + CH3CO3                                   rate = 5.00E-12                   (338)
-  MPAN_OH_M        (225)   MPAN + OH + M ->  0.5*HYAC + 0.5*NO3 + 0.5*CH2O + 0.5*HO2 + 0.5*CO2  troe : ko=8.00E-27*(300/t)**3.50  (339)
-                                             + 0.5*NDEP + M                                            ki=3.00E-11                
-                                                                                                        f=0.50                    
+  MPAN_OH_M        (225)   MPAN + OH + M ->  0.25*HYAC + NO3 + 0.25*CO + M                      troe : ko=8.00E-27*(300/t)**3.50  (339)
+                                                                                                       ki=3.00E-11                
+                                                                                                        f=0.60                    
   MVK_O3           (226)   MVK + O3 ->  0.6*CH2O + 0.56*CO + 0.1*CH3CHO + 0.1*CO2 + 0.28*CH3CO3 rate = 8.50E-16*exp(  -1520./t)   (340)
                                         + 0.5*CH3COCHO + 0.28*HO2 + 0.36*OH + 0.12*{HCOOH}                                        
-  MVK_OH           (227)   MVK + OH ->  MACRO2                                                  rate = 4.13E-12*exp(    452./t)   (341)
+  MVK_OH           (227)   MVK + OH ->  MACRO2                                                  rate = 2.70E-12*exp(    580./t)   (341)
   tag_MCO3_NO2     (228)   MCO3 + NO2 + M ->  MPAN + M                                          troe : ko=9.70E-29*(300/t)**5.60  (342)
                                                                                                        ki=9.30E-12*(300/t)**1.50  
                                                                                                         f=0.60                    
@@ -737,10 +737,10 @@ Class List
                                            + 0.02*CH3COCHO + 0.02*HYAC + 0.55*CH2O + 0.92*HO2                                     
   ISOPO2_NO3       (240)   ISOPO2 + NO3 ->  HO2 + NO2 + 0.6*CH2O + 0.25*MACR + 0.35*MVK         rate = 2.40E-12                   (354)
                                             + 0.4*HYDRALD                                                                         
-  ISOP_O3          (241)   ISOP + O3 ->  0.3*MACR + 0.2*MVK + 0.11*{HCOOH} + 0.62*CO + 0.32*OH  rate = 1.05E-14*exp(  -2000./t)   (355)
+  ISOP_O3          (241)   ISOP + O3 ->  0.3*MACR + 0.2*MVK + 0.11*{HCOOH} + 0.62*CO + 0.32*OH  rate = 1.10E-14*exp(  -2000./t)   (355)
                                          + 0.37*HO2 + 0.91*CH2O + 0.08*CH3CO3 + 0.13*C3H6                                         
                                          + 0.05*CH3O2                                                                             
-  ISOP_OH          (242)   ISOP + OH ->  ISOPO2                                                 rate = 2.54E-11*exp(    410./t)   (356)
+  ISOP_OH          (242)   ISOP + OH ->  ISOPO2                                                 rate = 3.00E-11*exp(    360./t)   (356)
   ISOPOOH_OH       (243)   ISOPOOH + OH ->  0.8*XO2 + 0.2*ISOPO2                                rate = 1.52E-11*exp(    200./t)   (357)
   ONITR_NO3        (244)   ONITR + NO3 ->  HO2 + NO2 + HYDRALD + NDEP                           rate = 1.40E-12*exp(  -1860./t)   (358)
   ONITR_OH         (245)   ONITR + OH ->  HYDRALD + 0.4*NO2 + HO2 + 0.6*NDEP                    rate = 4.50E-11                   (359)
@@ -757,11 +757,11 @@ Class List
   TERP_NO3         (252)   TERP + NO3 ->  1.7*ISOPO2 + NO2                                      rate = 1.20E-12*exp(    490./t)   (366)
   TERP_O3          (253)   TERP + O3 ->  1.122*MACR + 0.442*MVK + 0.765*O + 1.156*OH            rate = 6.30E-16*exp(   -580./t)   (367)
   TERP_OH          (254)   TERP + OH ->  1.64*ISOPO2 + 0.1*CH3COCH3                             rate = 1.20E-11*exp(    440./t)   (368)
-  DMS_NO3          (255)   DMS + NO3 ->  SO2 + HNO3                                             rate = 1.90E-13*exp(    520./t)   (369)
+  DMS_NO3          (255)   DMS + NO3 ->  SO2 + HNO3                                             rate = 1.90E-13*exp(    530./t)   (369)
   DMS_OHa          (256)   DMS + OH ->  SO2                                                     rate = 1.10E-11*exp(   -280./t)   (370)
   OCS_O            (257)   OCS + O ->  SO + CO                                                  rate = 2.10E-11*exp(  -2200./t)   (371)
   OCS_OH           (258)   OCS + OH ->  SO2 + CO + H                                            rate = 7.20E-14*exp(  -1070./t)   (372)
-  S_O2             (259)   S + O2 ->  SO + O                                                    rate = 2.30E-12                   (373)
+  S_O2             (259)   S + O2 ->  SO + O                                                    rate = 1.60E-12*exp(    100./t)   (373)
   SO2_OH_M         (260)   SO2 + OH + M ->  SO3 + HO2                                           troe : ko=2.90E-31*(300/t)**4.10  (374)
                                                                                                        ki=1.70E-12*(300/t)**-0.20 
                                                                                                         f=0.60                    
@@ -776,10 +776,10 @@ Class List
   SO_OH            (269)   SO + OH ->  SO2 + H                                                  rate = 2.60E-11*exp(    330./t)   (383)
   usr_DMS_OH       (270)   DMS + OH ->  0.5*SO2 + 0.5*HO2                                       rate = ** User defined **         (384)
   usr_SO3_H2O      (271)   SO3 + H2O ->  H2SO4                                                  rate = ** User defined **         (385)
-  NH3_OH           (272)   NH3 + OH ->  H2O + NHDEP                                             rate = 1.70E-12*exp(   -710./t)   (386)
+  NH3_OH           (272)   NH3 + OH ->  H2O                                                     rate = 1.70E-12*exp(   -710./t)   (386)
   usr_HO2_aer      (273)   HO2 ->  H2O                                                          rate = ** User defined **         (387)
   usr_N2O5_aer     (274)   N2O5 ->  2*HNO3                                                      rate = ** User defined **         (388)
-  usr_NH4_strat_ta (275)   NH4 ->  NHDEP                                                        rate = 6.34E-08                   (389)
+  usr_NH4_strat_ta (275)   NH4 -> (No products)                                                 rate = 6.34E-08                   (389)
   usr_NO2_aer      (276)   NO2 ->  0.5*OH + 0.5*NO + 0.5*HNO3                                   rate = ** User defined **         (390)
   usr_NO3_aer      (277)   NO3 ->  HNO3                                                         rate = ** User defined **         (391)
   usr_ONITR_aer    (278)   ONITR ->  HNO3                                                       rate = ** User defined **         (392)
@@ -831,28 +831,28 @@ Class List
   Op2P_O           (324)   Op2P + O ->  Op + O                                                  rate = 4.00E-10                   (438)
   
 Extraneous prod/loss species
- ( 1)   CO   (dataset)
- ( 2)   so4_a5   (dataset)
- ( 3)   bc_a4   (dataset)
- ( 4)   SO2   (dataset)
- ( 5)   H2O   (dataset)
- ( 6)   NO2   (dataset)
- ( 7)   NO   (dataset)
- ( 8)   num_a1   (dataset)
- ( 9)   num_a2   (dataset)
- (10)   so4_a1   (dataset)
- (11)   so4_a2   (dataset)
- (12)   num_a5   (dataset)
- (13)   num_a4   (dataset)
- (14)   pom_a4   (dataset)
- (15)   e
- (16)   N2p
- (17)   Np
- (18)   N2D
- (19)   N
- (20)   O2p
- (21)   Op
- (22)   OH
+ ( 1)   H2O   (dataset)
+ ( 2)   num_a1   (dataset)
+ ( 3)   num_a2   (dataset)
+ ( 4)   num_a4   (dataset)
+ ( 5)   num_a5   (dataset)
+ ( 6)   pom_a4   (dataset)
+ ( 7)   SO2   (dataset)
+ ( 8)   so4_a1   (dataset)
+ ( 9)   so4_a2   (dataset)
+ (10)   so4_a5   (dataset)
+ (11)   bc_a4   (dataset)
+ (12)   CO   (dataset)
+ (13)   NO   (dataset)
+ (14)   NO2   (dataset)
+ (15)   O2p
+ (16)   OH
+ (17)   Op
+ (18)   Np
+ (19)   e
+ (20)   N
+ (21)   N2D
+ (22)   N2p
   
   
  Equation Report
@@ -903,10 +903,10 @@ Extraneous prod/loss species
                   + r202*PO2*NO  + .8*r204*RO2*CH3O2  + .15*r205*RO2*HO2  + r206*RO2*NO  + .25*r210*MACRO2*CH3CO3       
                   + .88*r211*MACRO2*CH3O2  + .25*r213*MACRO2*NO3  + .25*r214*MACRO2*NO  + .12*r216*MACR*O3              
                   + r219*MCO3*CH3CO3  + 2*r220*MCO3*CH3O2  + .45*r221*MCO3*HO2  + 2*r222*MCO3*MCO3  + r223*MCO3*NO      
-                  + r224*MCO3*NO3  + .5*r225*M*MPAN*OH  + .6*r226*MVK*O3  + .206*r233*ISOPNO3*HO2                       
-                  + .072*r234*ISOPNO3*NO  + .072*r235*ISOPNO3*NO3  + .6*r236*ISOPO2*CH3CO3  + 1.2*r237*ISOPO2*CH3O2     
-                  + .55*r239*ISOPO2*NO  + .6*r240*ISOPO2*NO3  + .91*r241*ISOP*O3  + .25*r246*XO2*CH3CO3                 
-                  + .8*r247*XO2*CH3O2  + .25*r249*XO2*NO                                                                
+                  + r224*MCO3*NO3  + .6*r226*MVK*O3  + .206*r233*ISOPNO3*HO2  + .072*r234*ISOPNO3*NO                    
+                  + .072*r235*ISOPNO3*NO3  + .6*r236*ISOPO2*CH3CO3  + 1.2*r237*ISOPO2*CH3O2  + .55*r239*ISOPO2*NO       
+                  + .6*r240*ISOPO2*NO3  + .91*r241*ISOP*O3  + .25*r246*XO2*CH3CO3  + .8*r247*XO2*CH3O2                  
+                  + .25*r249*XO2*NO                                                                                     
                   - j22*CH2O  - j23*CH2O  - r68*CL*CH2O  - r104*BR*CH2O  - r148*NO3*CH2O  - r149*O*CH2O                 
                   - r150*OH*CH2O                                                                                        
     d(CH3BR)/dt =  - j60*CH3BR  - r133*CL*CH3BR  - r134*OH*CH3BR  - r144*O1D*CH3BR                                      
@@ -925,11 +925,11 @@ Extraneous prod/loss species
                       - j26*CH3COCHO  - r197*NO3*CH3COCHO  - r198*OH*CH3COCHO                                           
     d(CH3COOH)/dt = .1*r175*CH3CO3*CH3O2  + .15*r176*CH3CO3*HO2  + .12*r191*C3H6*O3  + .15*r221*MCO3*HO2                
                      - r178*OH*CH3COOH                                                                                  
-    d(CH3COOOH)/dt = .4*r176*CH3CO3*HO2  + .4*r221*MCO3*HO2                                                             
+    d(CH3COOOH)/dt = .36*r176*CH3CO3*HO2  + .4*r221*MCO3*HO2                                                            
                       - j27*CH3COOOH  - r179*OH*CH3COOOH                                                                
     d(CH3O2)/dt = j24*CH3CHO  + j25*CH3COCH3  + j27*CH3COOOH  + j30*CH4  + .3*j40*MVK  + .4*j43*PAN  + j60*CH3BR        
                    + j62*CH3CL  + r69*CL*CH4  + r125*F*CH4  + .7*r156*CH3OOH*OH  + r157*CH4*OH  + r158*O1D*CH4          
-                   + 2*r174*CH3CO3*CH3CO3  + .9*r175*CH3CO3*CH3O2  + .45*r176*CH3CO3*HO2  + r177*CH3CO3*NO              
+                   + 2*r174*CH3CO3*CH3CO3  + .9*r175*CH3CO3*CH3O2  + .49*r176*CH3CO3*HO2  + r177*CH3CO3*NO              
                    + r178*CH3COOH*OH  + .28*r191*C3H6*O3  + r210*MACRO2*CH3CO3  + r219*MCO3*CH3CO3                      
                    + r236*ISOPO2*CH3CO3  + .05*r241*ISOP*O3  + r246*XO2*CH3CO3                                          
                    - r75*CLO*CH3O2  - 2*r151*CH3O2*CH3O2  - 2*r152*CH3O2*CH3O2  - r153*HO2*CH3O2  - r154*NO*CH3O2       
@@ -974,13 +974,14 @@ Extraneous prod/loss species
                 + r104*BR*CH2O  + r136*CH3CL*CL  + r148*CH2O*NO3  + r149*CH2O*O  + r150*CH2O*OH  + .63*r163*C2H4*O3     
                 + r185*GLYOXAL*OH  + .56*r191*C3H6*O3  + r197*CH3COCHO*NO3  + r198*CH3COCHO*OH                          
                 + .22*r210*MACRO2*CH3CO3  + .11*r211*MACRO2*CH3O2  + .22*r213*MACRO2*NO3  + .22*r214*MACRO2*NO          
-                + .65*r216*MACR*O3  + .56*r226*MVK*O3  + .62*r241*ISOP*O3  + .25*r246*XO2*CH3CO3  + .2*r247*XO2*CH3O2   
-                + .25*r249*XO2*NO  + .5*r250*XO2*NO3  + r257*OCS*O  + r258*OCS*OH  + r312*Op*CO2                        
+                + .65*r216*MACR*O3  + .25*r225*M*MPAN*OH  + .56*r226*MVK*O3  + .62*r241*ISOP*O3  + .25*r246*XO2*CH3CO3  
+                + .2*r247*XO2*CH3O2  + .25*r249*XO2*NO  + .5*r250*XO2*NO3  + r257*OCS*O  + r258*OCS*OH  + r312*Op*CO2   
                 - r161*OH*CO                                                                                            
     d(CO2)/dt = j27*CH3COOOH  + .44*j29*CH4  + .4*j43*PAN  + r161*CO*OH  + 2*r174*CH3CO3*CH3CO3                         
-                 + .9*r175*CH3CO3*CH3O2  + r177*CH3CO3*NO  + r178*CH3COOH*OH  + .5*r179*CH3COOOH*OH                     
-                 + .8*r184*GLYALD*OH  + r185*GLYOXAL*OH  + .2*r191*C3H6*O3  + 2*r219*MCO3*CH3CO3  + r220*MCO3*CH3O2     
-                 + .45*r221*MCO3*HO2  + 2*r222*MCO3*MCO3  + .5*r225*M*MPAN*OH  + .1*r226*MVK*O3  + r246*XO2*CH3CO3      
+                 + .9*r175*CH3CO3*CH3O2  + .49*r176*CH3CO3*HO2  + r177*CH3CO3*NO  + r178*CH3COOH*OH                     
+                 + .5*r179*CH3COOOH*OH  + .8*r184*GLYALD*OH  + r185*GLYOXAL*OH  + .2*r191*C3H6*O3                       
+                 + 2*r219*MCO3*CH3CO3  + r220*MCO3*CH3O2  + .45*r221*MCO3*HO2  + 2*r222*MCO3*MCO3  + .1*r226*MVK*O3     
+                 + r246*XO2*CH3CO3                                                                                      
                  - j31*CO2  - j82*CO2  - r312*Op*CO2                                                                    
     d(COF2)/dt = j52*CF2CLBR  + j53*CF3BR  + j55*CFC113  + 2*j56*CFC114  + 2*j57*CFC115  + j58*CFC12  + 2*j71*H2402     
                   + j74*HCFC142B  + j75*HCFC22  + r94*O1D*CF2CLBR  + r96*O1D*CFC113  + 2*r97*O1D*CFC114                 
@@ -1042,7 +1043,7 @@ Extraneous prod/loss species
                   - j79*HOCL  - r90*CL*HOCL  - r91*O*HOCL  - r92*OH*HOCL  - r281*HCL*HOCL  - r287*HCL*HOCL              
                   - r292*HCL*HOCL                                                                                       
     d(HYAC)/dt = .5*r203*POOH*OH  + .2*r204*RO2*CH3O2  + .22*r210*MACRO2*CH3CO3  + .23*r211*MACRO2*CH3O2                
-                  + .22*r213*MACRO2*NO3  + .22*r214*MACRO2*NO  + .5*r225*M*MPAN*OH  + .02*r239*ISOPO2*NO                
+                  + .22*r213*MACRO2*NO3  + .22*r214*MACRO2*NO  + .25*r225*M*MPAN*OH  + .02*r239*ISOPO2*NO               
                   + .25*r246*XO2*CH3CO3  + .1*r247*XO2*CH3O2  + .25*r249*XO2*NO  + .25*r250*XO2*NO3                     
                   - j35*HYAC  - r199*OH*HYAC                                                                            
     d(HYDRALD)/dt = .4*r236*ISOPO2*CH3CO3  + .3*r237*ISOPO2*CH3O2  + .33*r239*ISOPO2*NO  + .4*r240*ISOPO2*NO3           
@@ -1075,10 +1076,10 @@ Extraneous prod/loss species
     d(ncl_a1)/dt = 0                                                                                                    
     d(ncl_a2)/dt = 0                                                                                                    
     d(ncl_a3)/dt = 0                                                                                                    
-    d(NDEP)/dt = .5*r225*M*MPAN*OH  + r244*ONITR*NO3  + .6*r245*ONITR*OH                                                
+    d(NDEP)/dt = .2*r215*MACRO2*NO  + r244*ONITR*NO3  + .6*r245*ONITR*OH                                                
     d(NH3)/dt =  - r272*OH*NH3                                                                                          
     d(NH4)/dt =  - r275*NH4                                                                                             
-    d(NHDEP)/dt = r275*NH4  + r272*NH3*OH                                                                               
+    d(NHDEP)/dt = 0                                                                                                     
     d(NO)/dt = j14*N2O5  + j17*NO2  + j19*NO3  + .5*r276*NO2  + r310*N2*O2p  + r323*N2*Op2P  + 2*r44*N*NO2              
                 + r46*NO2*O  + r53*N*OH  + 2*r57*O1D*N2O  + r65*N2D*O2  + r67*N*O2  + r265*SO*NO2                       
                 - j15*NO  - j16*NO  - r40*N2D*NO  - r42*N*NO  - r50*NO3*NO  - r54*HO2*NO  - r55*O3*NO  - r56*M*O*NO     
@@ -1098,7 +1099,7 @@ Extraneous prod/loss species
                  - r188*M*CH3CO3*NO2  - r228*M*MCO3*NO2  - r265*SO*NO2                                                  
     d(NO3)/dt = j10*HO2NO2  + j13*N2O5  + j14*N2O5  + .4*j43*PAN  + j50*BRONO2  + j67*CLONO2  + r66*M*N2O5              
                  + r47*NO2*O3  + r48*M*NO2*O  + r62*HNO3*OH  + r81*CLONO2*CL  + r83*CLONO2*O  + r84*CLONO2*OH           
-                 + r114*BRONO2*O  + r128*F*HNO3  + r186*PAN*OH  + .5*r225*M*MPAN*OH                                     
+                 + r114*BRONO2*O  + r128*F*HNO3  + r186*PAN*OH  + r225*M*MPAN*OH                                        
                  - j18*NO3  - j19*NO3  - r277*NO3  - r49*HO2*NO3  - r50*NO*NO3  - r51*O*NO3  - r52*OH*NO3               
                  - r60*M*NO2*NO3  - r148*CH2O*NO3  - r172*CH3CHO*NO3  - r190*C3H6*NO3  - r197*CH3COCHO*NO3              
                  - r213*MACRO2*NO3  - r224*MCO3*NO3  - r232*ISOP*NO3  - r235*ISOPNO3*NO3  - r240*ISOPO2*NO3             
@@ -1146,7 +1147,7 @@ Extraneous prod/loss species
                 + j79*HOCL  + .5*r276*NO2  + r3*O1D*H2  + 2*r4*O1D*H2O  + r21*H2*O  + r22*H2O2*O  + 2*r24*H*HO2         
                 + r27*HO2*O  + r28*HO2*O3  + r29*H*O3  + r49*NO3*HO2  + r54*NO*HO2  + r73*CL*HO2  + r88*HCL*O           
                 + r91*HOCL*O  + r100*O1D*HCL  + r117*HBR*O  + r119*HOBR*O  + r123*O1D*HBR  + r127*F*H2O  + r149*CH2O*O  
-                + .3*r156*CH3OOH*OH  + r158*O1D*CH4  + .13*r163*C2H4*O3  + .5*r169*C2H5OOH*OH  + .45*r176*CH3CO3*HO2    
+                + .3*r156*CH3OOH*OH  + r158*O1D*CH4  + .13*r163*C2H4*O3  + .5*r169*C2H5OOH*OH  + .49*r176*CH3CO3*HO2    
                 + .36*r191*C3H6*O3  + .5*r203*POOH*OH  + .15*r205*RO2*HO2  + .24*r216*MACR*O3  + .1*r218*MACROOH*OH     
                 + .45*r221*MCO3*HO2  + .36*r226*MVK*O3  + .206*r233*ISOPNO3*HO2  + .32*r241*ISOP*O3  + .5*r251*XOOH*OH  
                 + 1.156*r253*TERP*O3                                                                                    
@@ -1225,11 +1226,11 @@ Extraneous prod/loss species
                  + .9*r175*CH3CO3*CH3O2  + .25*r181*EO2*NO  + r183*EO*O2  + r184*GLYALD*OH  + r185*GLYOXAL*OH           
                  + .28*r191*C3H6*O3  + r192*C3H7O2*CH3O2  + r194*C3H7O2*NO  + r199*HYAC*OH  + r202*PO2*NO               
                  + .3*r204*RO2*CH3O2  + .47*r210*MACRO2*CH3CO3  + .73*r211*MACRO2*CH3O2  + .47*r213*MACRO2*NO3          
-                 + .47*r214*MACRO2*NO  + .14*r216*MACR*O3  + .2*r218*MACROOH*OH  + r220*MCO3*CH3O2                      
-                 + .5*r225*M*MPAN*OH  + .28*r226*MVK*O3  + .794*r234*ISOPNO3*NO  + .794*r235*ISOPNO3*NO3                
-                 + r236*ISOPO2*CH3CO3  + r237*ISOPO2*CH3O2  + .92*r239*ISOPO2*NO  + r240*ISOPO2*NO3                     
-                 + .37*r241*ISOP*O3  + r244*ONITR*NO3  + r245*ONITR*OH  + r246*XO2*CH3CO3  + .8*r247*XO2*CH3O2          
-                 + r249*XO2*NO  + r250*XO2*NO3  + r260*M*SO2*OH  + .5*r270*DMS*OH                                       
+                 + .47*r214*MACRO2*NO  + .14*r216*MACR*O3  + .2*r218*MACROOH*OH  + r220*MCO3*CH3O2  + .28*r226*MVK*O3   
+                 + .794*r234*ISOPNO3*NO  + .794*r235*ISOPNO3*NO3  + r236*ISOPO2*CH3CO3  + r237*ISOPO2*CH3O2             
+                 + .92*r239*ISOPO2*NO  + r240*ISOPO2*NO3  + .37*r241*ISOP*O3  + r244*ONITR*NO3  + r245*ONITR*OH         
+                 + r246*XO2*CH3CO3  + .8*r247*XO2*CH3O2  + r249*XO2*NO  + r250*XO2*NO3  + r260*M*SO2*OH                 
+                 + .5*r270*DMS*OH                                                                                       
                  - r273*HO2  - r23*H*HO2  - r24*H*HO2  - r25*H*HO2  - r27*O*HO2  - r28*O3*HO2  - r32*OH*HO2             
                  - 2*r37*HO2*HO2  - r49*NO3*HO2  - r54*NO*HO2  - r59*M*NO2*HO2  - r72*CL*HO2  - r73*CL*HO2              
                  - r79*CLO*HO2  - r105*BR*HO2  - r111*BRO*HO2  - r153*CH3O2*HO2  - r166*C2H5O2*HO2  - r176*CH3CO3*HO2   

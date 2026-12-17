@@ -13,7 +13,7 @@
                             nfs = 2, & ! number of "fixed" species
                             relcnt = 0, & ! number of relationship species
                             grpcnt = 0, & ! number of group members
-                            nzcnt = 1584, & ! number of non-zero matrix entries
+                            nzcnt = 1583, & ! number of non-zero matrix entries
                             extcnt = 22, & ! number of species with external forcing
                             clscnt1 = 2, & ! number of species in explicit class
                             clscnt2 = 0, & ! number of species in hov class

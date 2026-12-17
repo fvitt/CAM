@@ -24,7 +24,7 @@
                             indexh2o = 0, & ! index of water vapor density
                             clsze = 1, & ! loop length for implicit chemistry
                             rxt_tag_cnt = 15, &
-                            enthalpy_cnt = 0, &
+                            enthalpy_cnt = 1, &
                             nslvd = 0
       integer :: clscnt(5) = 0
       integer :: cls_rxt_cnt(4,5) = 0
@@ -47,4 +47,5 @@
       logical :: is_vector
       logical :: is_scalar
       character(len=16) :: slvd_lst(max(1,nslvd))
+      integer, parameter :: veclen = 32
       end module chem_mods

@@ -6,24 +6,24 @@
       implicit none
       save
       integer, parameter :: phtcnt = 84, & ! number of photolysis reactions
-                            rxntot = 373, & ! number of total reactions
-                            gascnt = 289, & ! number of gas phase reactions
+                            rxntot = 377, & ! number of total reactions
+                            gascnt = 293, & ! number of gas phase reactions
                             nabscol = 2, & ! number of absorbing column densities
                             gas_pcnst = 143, & ! number of "gas phase" species
                             nfs = 2, & ! number of "fixed" species
                             relcnt = 0, & ! number of relationship species
                             grpcnt = 0, & ! number of group members
-                            nzcnt = 1379, & ! number of non-zero matrix entries
-                            extcnt = 11, & ! number of species with external forcing
-                            clscnt1 = 2, & ! number of species in explicit class
+                            nzcnt = 1378, & ! number of non-zero matrix entries
+                            extcnt = 12, & ! number of species with external forcing
+                            clscnt1 = 3, & ! number of species in explicit class
                             clscnt2 = 0, & ! number of species in hov class
                             clscnt3 = 0, & ! number of species in ebi class
-                            clscnt4 = 141, & ! number of species in implicit class
+                            clscnt4 = 140, & ! number of species in implicit class
                             clscnt5 = 0, & ! number of species in rodas class
                             indexm = 1, & ! index of total atm density in invariant array
                             indexh2o = 0, & ! index of water vapor density
                             clsze = 1, & ! loop length for implicit chemistry
-                            rxt_tag_cnt = 373, &
+                            rxt_tag_cnt = 377, &
                             enthalpy_cnt = 27, &
                             nslvd = 15
       integer :: clscnt(5) = 0

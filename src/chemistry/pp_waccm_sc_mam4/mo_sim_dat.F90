@@ -28,8 +28,8 @@
 !--------------------------------------------------------------
       integer :: ios
 
-      is_scalar = .true.
-      is_vector = .false.
+      is_scalar = .false.
+      is_vector = .true.
 
       clscnt(:) = (/      0,     0,     0,    30,     0 /)
 
@@ -56,8 +56,8 @@
                              12.011000_r8,     0.000000_r8,     0.000000_r8,     0.000000_r8,     0.000000_r8, &
                              12.011000_r8,    12.011000_r8,    12.011000_r8,    12.011000_r8,     0.000000_r8 /)
 
-      fix_mass(:  8) = (/ 0.00000000_r8, 31.9988000_r8, 28.0134800_r8, 33.0062000_r8, 17.0068000_r8, &
-                          62.0049400_r8, 47.9982000_r8, 137.367503_r8 /)
+      fix_mass(:  8) = (/ 0.00000000_r8, 31.9988000_r8, 28.0134800_r8, 63.0795400_r8, 33.0062000_r8, &
+                          62.0049400_r8, 17.0068000_r8, 47.9982000_r8 /)
 
       clsmap(: 30,4) = (/    1,   2,   3,   4,   5,   6,   7,   8,   9,  10, &
                             11,  12,  13,  14,  15,  16,  17,  18,  19,  20, &
@@ -79,8 +79,8 @@
                                   .true., .true., .true., .true., .true., &
                                   .true. /)
 
-      inv_lst(:  8) = (/ 'M               ', 'O2              ', 'N2              ', 'HO2             ', 'OH              ', &
-                         'NO3             ', 'O3              ', 'HALONS          ' /)
+      inv_lst(:  8) = (/ 'M               ', 'O2              ', 'N2              ', 'HALONS          ', 'HO2             ', &
+                         'NO3             ', 'OH              ', 'O3              ' /)
 
       if( allocated( rxt_tag_lst ) ) then
          deallocate( rxt_tag_lst )
@@ -128,6 +128,18 @@
       pht_alias_lst(:,2) = (/ '                ', 'jno2            ', 'jno2            ' /)
       pht_alias_mult(:,1) = (/ 1._r8, 1._r8, 1._r8 /)
       pht_alias_mult(:,2) = (/ 1._r8, .0004_r8, .0004_r8 /)
+      allocate( cph_enthalpy(enthalpy_cnt),stat=ios )
+      if( ios /= 0 ) then
+         write(iulog,*) 'set_sim_dat: failed to allocate cph_enthalpy; error = ',ios
+         call endrun
+      end if
+      allocate( cph_rid(enthalpy_cnt),stat=ios )
+      if( ios /= 0 ) then
+         write(iulog,*) 'set_sim_dat: failed to allocate cph_rid; error = ',ios
+         call endrun
+      end if
+      cph_rid(:)      = (/               6 /)
+      cph_enthalpy(:) = (/   165.510000_r8 /)
       allocate( num_rnts(rxntot-phtcnt),stat=ios )
       if( ios /= 0 ) then
          write(iulog,*) 'set_sim_dat: failed to allocate num_rnts; error = ',ios

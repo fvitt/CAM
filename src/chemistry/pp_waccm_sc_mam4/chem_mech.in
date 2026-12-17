@@ -1,11 +1,12 @@
 * Comments
-* User-given Tag Description: WACCM_SC_MAM4
-* Tag database identifier : MZ312_WACCM_SC_MAM4_20221214
+* User-given Tag Description: WACCM_SC_MAM4_JPL20
+* Tag database identifier : MZ413_WACCM_SC_MAM4_20261210
 * Tag created by : lke
 * Tag created from branch : WACCM_SC_MAM4
-* Tag created on : 2022-12-14 15:17:17.723566-07
+* Tag created on : 2026-12-10 15:24:21.986179-07
 * Comments for this tag follow:
-*     lke : 2022-12-14 : Specified chemistry (SC) WACCM mechanism, with updated simple SOA.
+*     lke : 2026-12-10 : Updated DMS+NO3 from JPL20
+*     lke : 2026-12-16 : Have to manually add H2SO4 as species (only produced)
 
       SPECIES
 
@@ -45,7 +46,7 @@
 
 
       Fixed
- M, O2, N2, HO2, OH, NO3, O3, HALONS->CFCl3
+ M, O2, N2, HALONS, HO2, NO3, OH, O3
       End Fixed
 
       Col-int
@@ -106,73 +107,73 @@
 *********************************
 *** odd-oxygen
 *********************************
-[jh2o2]                       H2O2 + hv -> 2*OH
+[jh2o2]                       H2O2 + hv -> 2*OH 
 *********************************
 *** soa
 *********************************
-[jsoa_a1->,.0004*jno2]        soa_a1 + hv ->
-[jsoa_a2->,.0004*jno2]        soa_a2 + hv ->
+[jsoa_a1->,.0004*jno2]        soa_a1 + hv ->  
+[jsoa_a2->,.0004*jno2]        soa_a2 + hv ->  
       End Photolysis
 
       Reactions
 *********************************
 *** odd-hydrogen
 *********************************
-[lyman_alpha]          H2O  ->
-[OH_H2O2]              OH + H2O2  -> H2O + HO2                                  ; 1.8e-12
-[usr_HO2_HO2] HO2 + HO2  -> H2O2 + O2
+[lyman_alpha]          H2O  ->                                                   
+[OH_H2O2]              OH + H2O2  -> H2O + HO2                                  ; 1.8e-12 
+[usr_HO2_HO2,cph=165.51] HO2 + HO2  -> H2O2 + O2                                 
 *********************************
 *** odd-nitrogen
 *********************************
-[n2o_loss]             N2O  ->
+[n2o_loss]             N2O  ->                                                   
 *********************************
 *** odd-chlorine
 *********************************
-[cfc11_loss]           CFC11  ->
-[cfc12_loss]           CFC12  ->
+[cfc11_loss]           CFC11  ->                                                 
+[cfc12_loss]           CFC12  ->                                                 
 *********************************
 *** C1
 *********************************
-[ch4_loss]             CH4  -> 2*H2O
+[ch4_loss]             CH4  -> 2*H2O                                             
 *********************************
 *** Sulfur
 *********************************
-[DMS_NO3]              DMS + NO3  -> SO2 + HNO3                                 ; 1.9e-13, 520
-[DMS_OHa]              DMS + OH  -> SO2                                         ; 1.1e-11, -280
-[SO2_OH_M]             SO2 + OH + M  -> H2SO4                                   ; 2.9e-31, 4.1, 1.7e-12, -0.2, 0.6
-[usr_DMS_OH]           DMS + OH  -> 0.5*SO2 + 0.5*HO2
+[DMS_NO3]              DMS + NO3  -> SO2 + HNO3                                 ; 1.9e-13, 530 
+[DMS_OHa]              DMS + OH  -> SO2                                         ; 1.1e-11, -280 
+[SO2_OH_M]             SO2 + OH + M  -> H2SO4                                   ; 2.9e-31, 4.1, 1.7e-12, -0.2, 0.6 
+[usr_DMS_OH]           DMS + OH  -> 0.5*SO2 + 0.5*HO2                            
 *********************************
 *** SOA
 *********************************
-[SOAE_tau]             SOAE  -> SOAG                                            ; 1.157e-05
+[SOAE_tau]             SOAE  -> SOAG                                            ; 1.157e-05 
       End Reactions
 
       Ext Forcing
- bc_a1 <- dataset
- bc_a4 <- dataset
- H2O <- dataset
- num_a1 <- dataset
- num_a2 <- dataset
- num_a4 <- dataset
- pom_a1 <- dataset
- pom_a4 <- dataset
- SO2 <- dataset
- so4_a1 <- dataset
- so4_a2 <- dataset
+ bc_a1 <- dataset 
+ bc_a4 <- dataset 
+ H2O <- dataset 
+ num_a1 <- dataset 
+ num_a2 <- dataset 
+ num_a4 <- dataset 
+ pom_a1 <- dataset 
+ pom_a4 <- dataset 
+ SO2 <- dataset 
+ so4_a1 <- dataset 
+ so4_a2 <- dataset 
       End Ext Forcing
 
       End Chemistry
 
-SIMULATION PARAMETERS
+      SIMULATION PARAMETERS
 
       Version Options
+        machine = nec
         model   = cam
-        machine = intel
+        model_architecture = VECTOR
+        vector_length = 32
         architecture = hybrid
-        vec_ftns  = on
-        multitask = on
         namemod = on
-        modules = on
       End Version Options
 
-End Simulation Parameters
+
+      End Simulation Parameters

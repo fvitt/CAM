@@ -1,87 +1,97 @@
       module mo_lu_solve
+      use chem_mods, only: veclen
       private
       public :: lu_slv
       contains
-      subroutine lu_slv01( lu, b )
+      subroutine lu_slv01( avec_len, lu, b )
       use shr_kind_mod, only : r8 => shr_kind_r8
       use chem_mods, only : clscnt4, nzcnt
       implicit none
 !-----------------------------------------------------------------------
 ! ... Dummy args
 !-----------------------------------------------------------------------
-      real(r8), intent(in) :: lu(:)
-      real(r8), intent(inout) :: b(:)
+      integer, intent(in) :: avec_len
+      real(r8), intent(in) :: lu(veclen,max(1,nzcnt))
+      real(r8), intent(inout) :: b(veclen,clscnt4)
 !-----------------------------------------------------------------------
 ! ... Local variables
 !-----------------------------------------------------------------------
+      integer :: k
 !-----------------------------------------------------------------------
 ! ... solve L * y = b
 !-----------------------------------------------------------------------
-         b(30) = b(30) - lu(6) * b(5)
-         b(22) = b(22) - lu(8) * b(6)
-         b(30) = b(30) - lu(13) * b(10)
-         b(29) = b(29) - lu(33) * b(28)
+      do k = 1,avec_len
+         b(k,30) = b(k,30) - lu(k,6) * b(k,5)
+         b(k,22) = b(k,22) - lu(k,8) * b(k,6)
+         b(k,30) = b(k,30) - lu(k,13) * b(k,10)
+         b(k,29) = b(k,29) - lu(k,33) * b(k,28)
+      end do
       end subroutine lu_slv01
-      subroutine lu_slv02( lu, b )
+      subroutine lu_slv02( avec_len, lu, b )
       use shr_kind_mod, only : r8 => shr_kind_r8
       use chem_mods, only : clscnt4, nzcnt
       implicit none
 !-----------------------------------------------------------------------
 ! ... Dummy args
 !-----------------------------------------------------------------------
-      real(r8), intent(in) :: lu(:)
-      real(r8), intent(inout) :: b(:)
+      integer, intent(in) :: avec_len
+      real(r8), intent(in) :: lu(veclen,max(1,nzcnt))
+      real(r8), intent(inout) :: b(veclen,clscnt4)
 !-----------------------------------------------------------------------
 ! ... Local variables
 !-----------------------------------------------------------------------
+      integer :: k
 !-----------------------------------------------------------------------
 ! ... solve L * y = b
 !-----------------------------------------------------------------------
+      do k = 1,avec_len
 !-----------------------------------------------------------------------
 ! ... Solve U * x = y
 !-----------------------------------------------------------------------
-         b(30) = b(30) * lu(35)
-         b(29) = b(29) * lu(34)
-         b(28) = b(28) * lu(32)
-         b(27) = b(27) * lu(31)
-         b(26) = b(26) * lu(30)
-         b(25) = b(25) * lu(29)
-         b(24) = b(24) * lu(28)
-         b(23) = b(23) * lu(27)
-         b(22) = b(22) * lu(26)
-         b(11) = b(11) - lu(25) * b(22)
-         b(21) = b(21) * lu(24)
-         b(20) = b(20) * lu(23)
-         b(19) = b(19) * lu(22)
-         b(18) = b(18) * lu(21)
-         b(17) = b(17) * lu(20)
-         b(16) = b(16) * lu(19)
-         b(15) = b(15) * lu(18)
-         b(14) = b(14) * lu(17)
-         b(13) = b(13) * lu(16)
-         b(12) = b(12) * lu(15)
-         b(11) = b(11) * lu(14)
-         b(10) = b(10) * lu(12)
-         b(9) = b(9) * lu(11)
-         b(8) = b(8) * lu(10)
-         b(7) = b(7) * lu(9)
-         b(6) = b(6) * lu(7)
-         b(5) = b(5) * lu(5)
-         b(4) = b(4) * lu(4)
-         b(3) = b(3) * lu(3)
-         b(2) = b(2) * lu(2)
-         b(1) = b(1) * lu(1)
+         b(k,30) = b(k,30) * lu(k,35)
+         b(k,29) = b(k,29) * lu(k,34)
+         b(k,28) = b(k,28) * lu(k,32)
+         b(k,27) = b(k,27) * lu(k,31)
+         b(k,26) = b(k,26) * lu(k,30)
+         b(k,25) = b(k,25) * lu(k,29)
+         b(k,24) = b(k,24) * lu(k,28)
+         b(k,23) = b(k,23) * lu(k,27)
+         b(k,22) = b(k,22) * lu(k,26)
+         b(k,11) = b(k,11) - lu(k,25) * b(k,22)
+         b(k,21) = b(k,21) * lu(k,24)
+         b(k,20) = b(k,20) * lu(k,23)
+         b(k,19) = b(k,19) * lu(k,22)
+         b(k,18) = b(k,18) * lu(k,21)
+         b(k,17) = b(k,17) * lu(k,20)
+         b(k,16) = b(k,16) * lu(k,19)
+         b(k,15) = b(k,15) * lu(k,18)
+         b(k,14) = b(k,14) * lu(k,17)
+         b(k,13) = b(k,13) * lu(k,16)
+         b(k,12) = b(k,12) * lu(k,15)
+         b(k,11) = b(k,11) * lu(k,14)
+         b(k,10) = b(k,10) * lu(k,12)
+         b(k,9) = b(k,9) * lu(k,11)
+         b(k,8) = b(k,8) * lu(k,10)
+         b(k,7) = b(k,7) * lu(k,9)
+         b(k,6) = b(k,6) * lu(k,7)
+         b(k,5) = b(k,5) * lu(k,5)
+         b(k,4) = b(k,4) * lu(k,4)
+         b(k,3) = b(k,3) * lu(k,3)
+         b(k,2) = b(k,2) * lu(k,2)
+         b(k,1) = b(k,1) * lu(k,1)
+      end do
       end subroutine lu_slv02
-      subroutine lu_slv( lu, b )
+      subroutine lu_slv( avec_len, lu, b )
       use shr_kind_mod, only : r8 => shr_kind_r8
       use chem_mods, only : clscnt4, nzcnt
       implicit none
 !-----------------------------------------------------------------------
 ! ... Dummy args
 !-----------------------------------------------------------------------
-      real(r8), intent(in) :: lu(:)
-      real(r8), intent(inout) :: b(:)
-      call lu_slv01( lu, b )
-      call lu_slv02( lu, b )
+      integer, intent(in) :: avec_len
+      real(r8), intent(in) :: lu(veclen,max(1,nzcnt))
+      real(r8), intent(inout) :: b(veclen,clscnt4)
+      call lu_slv01( avec_len, lu, b )
+      call lu_slv02( avec_len, lu, b )
       end subroutine lu_slv
       end module mo_lu_solve

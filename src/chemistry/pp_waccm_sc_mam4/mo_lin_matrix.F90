@@ -1,8 +1,9 @@
       module mo_lin_matrix
+      use chem_mods, only: veclen
       private
       public :: linmat
       contains
-      subroutine linmat01( mat, y, rxt, het_rates )
+      subroutine linmat01( avec_len, mat, y, rxt, het_rates )
 !----------------------------------------------
 ! ... linear matrix entries for implicit species
 !----------------------------------------------
@@ -12,47 +13,54 @@
 !----------------------------------------------
 ! ... dummy arguments
 !----------------------------------------------
-      real(r8), intent(in) :: y(gas_pcnst)
-      real(r8), intent(in) :: rxt(rxntot)
-      real(r8), intent(in) :: het_rates(max(1,gas_pcnst))
-      real(r8), intent(inout) :: mat(nzcnt)
-         mat(1) = -( het_rates(1) )
-         mat(2) = -( het_rates(2) )
-         mat(3) = -( rxt(8) + het_rates(3) )
-         mat(4) = -( rxt(9) + het_rates(4) )
-         mat(5) = -( rxt(10) + het_rates(5) )
-         mat(7) = -( rxt(11) + rxt(12) + rxt(14) + het_rates(6) )
-         mat(9) = -( het_rates(7) )
-         mat(10) = -( het_rates(8) )
-         mat(11) = -( het_rates(9) )
-         mat(12) = -( rxt(1) + rxt(5) + het_rates(10) )
-         mat(14) = -( het_rates(11) )
-         mat(25) = rxt(13)
-         mat(15) = -( rxt(7) + het_rates(12) )
-         mat(16) = -( het_rates(13) )
-         mat(17) = -( het_rates(14) )
-         mat(18) = -( het_rates(15) )
-         mat(19) = -( het_rates(16) )
-         mat(20) = -( het_rates(17) )
-         mat(21) = -( het_rates(18) )
-         mat(22) = -( het_rates(19) )
-         mat(23) = -( het_rates(20) )
-         mat(24) = -( het_rates(21) )
-         mat(26) = -( rxt(13) + het_rates(22) )
-         mat(8) = rxt(11) + rxt(12) + .500_r8*rxt(14)
-         mat(27) = -( het_rates(23) )
-         mat(28) = -( het_rates(24) )
-         mat(29) = -( het_rates(25) )
-         mat(30) = -( rxt(2) + het_rates(26) )
-         mat(31) = -( rxt(3) + het_rates(27) )
-         mat(32) = -( rxt(15) + het_rates(28) )
-         mat(34) = -( het_rates(29) )
-         mat(33) = rxt(15)
-         mat(35) = -( rxt(4) + het_rates(30) )
-         mat(13) = rxt(5)
-         mat(6) = 2.000_r8*rxt(10)
+      integer, intent(in) :: avec_len
+      real(r8), intent(in) :: y(veclen,gas_pcnst)
+      real(r8), intent(in) :: rxt(veclen,rxntot)
+      real(r8), intent(in) :: het_rates(veclen,gas_pcnst)
+      real(r8), intent(inout) :: mat(veclen,nzcnt)
+!----------------------------------------------
+! ... local variables
+!----------------------------------------------
+      integer :: k
+      do k = 1,avec_len
+         mat(k,1) = -( het_rates(k,1) )
+         mat(k,2) = -( het_rates(k,2) )
+         mat(k,3) = -( rxt(k,8) + het_rates(k,3) )
+         mat(k,4) = -( rxt(k,9) + het_rates(k,4) )
+         mat(k,5) = -( rxt(k,10) + het_rates(k,5) )
+         mat(k,7) = -( rxt(k,11) + rxt(k,12) + rxt(k,14) + het_rates(k,6) )
+         mat(k,9) = -( het_rates(k,7) )
+         mat(k,10) = -( het_rates(k,8) )
+         mat(k,11) = -( het_rates(k,9) )
+         mat(k,12) = -( rxt(k,1) + rxt(k,5) + het_rates(k,10) )
+         mat(k,14) = -( het_rates(k,11) )
+         mat(k,25) = rxt(k,13)
+         mat(k,15) = -( rxt(k,7) + het_rates(k,12) )
+         mat(k,16) = -( het_rates(k,13) )
+         mat(k,17) = -( het_rates(k,14) )
+         mat(k,18) = -( het_rates(k,15) )
+         mat(k,19) = -( het_rates(k,16) )
+         mat(k,20) = -( het_rates(k,17) )
+         mat(k,21) = -( het_rates(k,18) )
+         mat(k,22) = -( het_rates(k,19) )
+         mat(k,23) = -( het_rates(k,20) )
+         mat(k,24) = -( het_rates(k,21) )
+         mat(k,26) = -( rxt(k,13) + het_rates(k,22) )
+         mat(k,8) = rxt(k,11) + rxt(k,12) + .500_r8*rxt(k,14)
+         mat(k,27) = -( het_rates(k,23) )
+         mat(k,28) = -( het_rates(k,24) )
+         mat(k,29) = -( het_rates(k,25) )
+         mat(k,30) = -( rxt(k,2) + het_rates(k,26) )
+         mat(k,31) = -( rxt(k,3) + het_rates(k,27) )
+         mat(k,32) = -( rxt(k,15) + het_rates(k,28) )
+         mat(k,34) = -( het_rates(k,29) )
+         mat(k,33) = rxt(k,15)
+         mat(k,35) = -( rxt(k,4) + het_rates(k,30) )
+         mat(k,13) = rxt(k,5)
+         mat(k,6) = 2.000_r8*rxt(k,10)
+      end do
       end subroutine linmat01
-      subroutine linmat( mat, y, rxt, het_rates )
+      subroutine linmat( avec_len, mat, y, rxt, het_rates )
 !----------------------------------------------
 ! ... linear matrix entries for implicit species
 !----------------------------------------------
@@ -62,10 +70,11 @@
 !----------------------------------------------
 ! ... dummy arguments
 !----------------------------------------------
-      real(r8), intent(in) :: y(gas_pcnst)
-      real(r8), intent(in) :: rxt(rxntot)
-      real(r8), intent(in) :: het_rates(max(1,gas_pcnst))
-      real(r8), intent(inout) :: mat(nzcnt)
-      call linmat01( mat, y, rxt, het_rates )
+      integer, intent(in) :: avec_len
+      real(r8), intent(in) :: y(veclen,gas_pcnst)
+      real(r8), intent(in) :: rxt(veclen,rxntot)
+      real(r8), intent(in) :: het_rates(veclen,gas_pcnst)
+      real(r8), intent(inout) :: mat(veclen,nzcnt)
+      call linmat01( avec_len, mat, y, rxt, het_rates )
       end subroutine linmat
       end module mo_lin_matrix

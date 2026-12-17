@@ -1,11 +1,11 @@
 * Comments
-* User-given Tag Description: T4S2_midtop_mam5
-* Tag database identifier : MZ390_T4S2_20260129
+* User-given Tag Description: T4S2_MAM5_JPL20
+* Tag database identifier : MZ423_T4S2_20261210
 * Tag created by : lke
 * Tag created from branch : T4S2
-* Tag created on : 2026-01-29 13:31:39.754816-07
+* Tag created on : 2026-12-10 16:22:29.986242-07
 * Comments for this tag follow:
-*     lke : 2026-01-29 : T4 with S2 (adding O2_1S, O2_1D), for mid-top CESM3; MAM5; MAM-SOA; prognostic O2.
+*     lke : 2026-12-10 : MOZART-T4S2 for mid-top CESM3 with MAM5, VBS-SOA; Updates to JPL20.
 
       SPECIES
 
@@ -189,6 +189,7 @@
 
    Solution classes
       Explicit
+ E90
  NDEP
  NHDEP
       End Explicit
@@ -243,7 +244,6 @@
  dst_a1
  dst_a2
  dst_a3
- E90
  EOOH
  GLYALD
  GLYOXAL
@@ -448,12 +448,16 @@
 
       Reactions
 *********************************
+*** Not Assigned to a Section
+*********************************
+[E90_tau]              E90  ->                                                  ; 1.29e-07 
+*********************************
 *** odd-oxygen
 *********************************
 [ag1]                  O2_1D  -> O2                                             ; 0.000258 
 [ag2]                  O2_1S  -> O2                                             ; 0.085 
 [O1D_H2]               O1D + H2  -> H + OH                                      ; 1.2e-10 
-[O1D_H2O]              O1D + H2O  -> 2*OH                                       ; 1.63e-10, 60 
+[O1D_H2O]              O1D + H2O  -> 2*OH                                       ; 1.74e-10, 45 
 [O1D_N2,cph=189.81]    O1D + N2  -> O + N2                                      ; 2.15e-11, 110 
 [O1D_O2,cph=32.91]     O1D + O2  -> O + O2_1S                                   ; 2.64e-11, 55 
 [O1D_O2b,cph=189.81]   O1D + O2  -> O + O2                                      ; 6.6e-12, 55 
@@ -494,22 +498,22 @@
 *** odd-nitrogen
 *********************************
 [HO2NO2_OH]            HO2NO2 + OH  -> H2O + NO2 + O2                           ; 4.5e-13, 610 
-[N_NO,cph=313.75]      N + NO  -> N2 + O                                        ; 2.1e-11, 100 
+[N_NO,cph=313.75]      N + NO  -> N2 + O                                        ; 2e-11, 165 
 [N_NO2a]               N + NO2  -> N2O + O                                      ; 2.9e-12, 220 
 [N_NO2b]               N + NO2  -> 2*NO                                         ; 1.45e-12, 220 
 [N_NO2c]               N + NO2  -> N2 + O2                                      ; 1.45e-12, 220 
 [N_O2,cph=133.75]      N + O2  -> NO + O                                        ; 3.3e-12, -3150 
-[NO2_O,cph=193.02]     NO2 + O  -> NO + O2                                      ; 5.1e-12, 210 
+[NO2_O,cph=193.02]     NO2 + O  -> NO + O2                                      ; 5.3e-12, 200 
 [NO2_O3]               NO2 + O3  -> NO3 + O2                                    ; 1.2e-13, -2450 
-[NO2_O_M]              NO2 + O + M  -> NO3 + M                                  ; 2.5e-31, 1.8, 2.2e-11, 0.7, 0.6 
+[NO2_O_M]              NO2 + O + M  -> NO3 + M                                  ; 3.4e-31, 1.6, 2.3e-11, 0.2, 0.6 
 [NO3_HO2]              NO3 + HO2  -> OH + NO2 + O2                              ; 3.5e-12 
 [NO3_NO]               NO3 + NO  -> 2*NO2                                       ; 1.7e-11, 125 
 [NO3_O]                NO3 + O  -> NO2 + O2                                     ; 1.3e-11 
-[NO3_OH]               NO3 + OH  -> HO2 + NO2                                   ; 2.2e-11 
+[NO3_OH]               NO3 + OH  -> HO2 + NO2                                   ; 2e-11 
 [N_OH]                 N + OH  -> NO + H                                        ; 5e-11 
 [NO_HO2,cph=34.47]     NO + HO2  -> NO2 + OH                                    ; 3.44e-12, 260 
 [NO_O3,cph=199.17]     NO + O3  -> NO2 + O2                                     ; 3e-12, -1500 
-[NO_O_M]               NO + O + M  -> NO2 + M                                   ; 9e-32, 1.5, 3e-11, 0, 0.6 
+[NO_O_M]               NO + O + M  -> NO2 + M                                   ; 9.1e-32, 1.5, 3e-11, 0, 0.6 
 [O1D_N2Oa]             O1D + N2O  -> 2*NO                                       ; 7.26e-11, 20 
 [O1D_N2Ob]             O1D + N2O  -> N2 + O2                                    ; 4.64e-11, 20 
 [tag_NO2_HO2]          NO2 + HO2 + M  -> HO2NO2 + M                             ; 1.9e-31, 3.4, 4e-12, 0.3, 0.6 
@@ -528,7 +532,7 @@
 [CL_HO2a]              CL + HO2  -> HCL + O2                                    ; 1.4e-11, 270 
 [CL_HO2b]              CL + HO2  -> OH + CLO                                    ; 3.6e-11, -375 
 [CL_O3]                CL + O3  -> CLO + O2                                     ; 2.3e-11, -200 
-[CLO_CH3O2]            CLO + CH3O2  -> CL + HO2 + CH2O                          ; 3.3e-12, -115 
+[CLO_CH3O2]            CLO + CH3O2  -> CL + HO2 + CH2O                          ; 1.8e-11, -600 
 [CLO_CLOa]             CLO + CLO  -> 2*CL + O2                                  ; 3e-11, -2450 
 [CLO_CLOb]             CLO + CLO  -> CL2 + O2                                   ; 1e-12, -1590 
 [CLO_CLOc]             CLO + CLO  -> CL + OCLO                                  ; 3.5e-13, -1370 
@@ -550,11 +554,11 @@
 [O1D_CF2CLBR]          O1D + CF2CLBR  -> CL + BR + COF2                         ; 9.75e-11 
 [O1D_CFC11]            O1D + CFC11  -> 3*CL                                     ; 2.07e-10 
 [O1D_CFC113]           O1D + CFC113  -> 3*CL                                    ; 2.088e-10 
-[O1D_CFC114]           O1D + CFC114  -> 2*CL + 2*COF2                           ; 1.17e-10 
-[O1D_CFC115]           O1D + CFC115  -> CL + F + 2*COF2                         ; 4.644e-11 
-[O1D_CFC12]            O1D + CFC12  -> 2*CL + COF2                              ; 1.204e-10 
-[O1D_HCLa]             O1D + HCL  -> CL + OH                                    ; 9.9e-11 
-[O1D_HCLb]             O1D + HCL  -> CLO + H                                    ; 3.3e-12 
+[O1D_CFC114]           O1D + CFC114  -> 2*CL + 2*COF2                           ; 1.17e-10, 25 
+[O1D_CFC115]           O1D + CFC115  -> CL + F + 2*COF2                         ; 4.644e-11, 30 
+[O1D_CFC12]            O1D + CFC12  -> 2*CL + COF2                              ; 1.064e-10, 25 
+[O1D_HCLa]             O1D + HCL  -> CL + OH                                    ; 1.02e-10 
+[O1D_HCLb]             O1D + HCL  -> CLO + H                                    ; 3e-11 
 [tag_CLO_CLO_M]        CLO + CLO + M  -> CL2O2 + M                              ; 1.9e-32, 3.6, 3.7e-12, 1.6, 0.6 
 [usr_CL2O2_M]          CL2O2 + M  -> CLO + CLO + M                               
 *********************************
@@ -569,12 +573,12 @@
 [BRO_CLOc]             BRO + CLO  -> BRCL + O2                                  ; 4.1e-13, 290 
 [BRO_HO2]              BRO + HO2  -> HOBR + O2                                  ; 4.5e-12, 460 
 [BRO_NO]               BRO + NO  -> BR + NO2                                    ; 8.8e-12, 260 
-[BRO_NO2_M]            BRO + NO2 + M  -> BRONO2 + M                             ; 5.2e-31, 3.2, 6.9e-12, 2.9, 0.6 
+[BRO_NO2_M]            BRO + NO2 + M  -> BRONO2 + M                             ; 5.5e-31, 3.1, 6.6e-12, 2.9, 0.6 
 [BRONO2_O]             BRONO2 + O  -> BRO + NO3                                 ; 1.9e-11, 215 
 [BRO_O]                BRO + O  -> BR + O2                                      ; 1.9e-11, 230 
 [BRO_OH]               BRO + OH  -> BR + HO2                                    ; 1.7e-11, 250 
 [HBR_O]                HBR + O  -> BR + OH                                      ; 5.8e-12, -1500 
-[HBR_OH]               HBR + OH  -> BR + H2O                                    ; 5.5e-12, 200 
+[HBR_OH]               HBR + OH  -> BR + H2O                                    ; 6.2e-12, 170 
 [HOBR_O]               HOBR + O  -> BRO + OH                                    ; 1.2e-10, -430 
 [O1D_CF3BR]            O1D + CF3BR  -> BR + F + COF2                            ; 4.5e-11 
 [O1D_CHBR3]            O1D + CHBR3  -> 3*BR                                     ; 4.62e-10 
@@ -584,12 +588,12 @@
 *********************************
 *** organic-halogens
 *********************************
-[CH2BR2_CL]            CH2BR2 + CL  -> 2*BR + HCL                               ; 6.3e-12, -800 
+[CH2BR2_CL]            CH2BR2 + CL  -> 2*BR + HCL                               ; 6.8e-12, -830 
 [CH2BR2_OH]            CH2BR2 + OH  -> 2*BR + H2O                               ; 2e-12, -840 
 [CH3BR_CL]             CH3BR + CL  -> HCL + HO2 + BR                            ; 1.46e-11, -1040 
 [CH3BR_OH]             CH3BR + OH  -> BR + H2O + HO2                            ; 1.42e-12, -1150 
 [CH3CCL3_OH]           CH3CCL3 + OH  -> H2O + 3*CL                              ; 1.64e-12, -1520 
-[CH3CL_CL]             CH3CL + CL  -> HO2 + CO + 2*HCL                          ; 2.03e-11, -1100 
+[CH3CL_CL]             CH3CL + CL  -> HO2 + CO + 2*HCL                          ; 2.03e-11, -1110 
 [CH3CL_OH]             CH3CL + OH  -> CL + H2O + HO2                            ; 1.96e-12, -1200 
 [CHBR3_CL]             CHBR3 + CL  -> 3*BR + HCL                                ; 4.85e-12, -850 
 [CHBR3_OH]             CHBR3 + OH  -> 3*BR                                      ; 9e-13, -360 
@@ -611,6 +615,8 @@
 [CH3O2_CH3O2b]         CH3O2 + CH3O2  -> CH2O + CH3OH                           ; 1.9e-14, 706 
 [CH3O2_HO2]            CH3O2 + HO2  -> CH3OOH + O2                              ; 4.1e-13, 750 
 [CH3O2_NO]             CH3O2 + NO  -> CH2O + NO2 + HO2                          ; 2.8e-12, 300 
+[CH3O2_NO3]            CH3O2 + NO3  -> CH2O + NO2 + HO2                         ; 8.9e-12, -600 
+[CH3O2_OH]             CH3O2 + OH  -> 0.11*CH3OH + 1.78*HO2 + 0.89*CH2O + 0.11*O2 ; 1.2e-10 
 [CH3OH_OH]             CH3OH + OH  -> HO2 + CH2O                                ; 2.9e-12, -345 
 [CH3OOH_OH]            CH3OOH + OH  -> 0.7*CH3O2 + 0.3*OH + 0.3*CH2O + H2O      ; 3.8e-12, 200 
 [CH4_OH]               CH4 + OH  -> CH3O2 + H2O                                 ; 2.45e-12, -1775 
@@ -627,26 +633,28 @@
 [C2H5O2_CH3O2]         C2H5O2 + CH3O2  -> 0.7*CH2O + 0.8*CH3CHO + HO2 + 0.3*CH3OH + 0.2*C2H5OH ; 2e-13 
 [C2H5O2_HO2]           C2H5O2 + HO2  -> C2H5OOH + O2                            ; 7.5e-13, 700 
 [C2H5O2_NO]            C2H5O2 + NO  -> CH3CHO + HO2 + NO2                       ; 2.6e-12, 365 
-[C2H5OH_OH]            C2H5OH + OH  -> HO2 + CH3CHO                             ; 6.9e-12, -230 
+[C2H5O2_NO3]           C2H5O2 + NO3  -> CH3CHO + NO2 + HO2                      ; 8.9e-12, -390 
+[C2H5OH_OH]            C2H5OH + OH  -> HO2 + CH3CHO                             ; 3.35e-12 
 [C2H5OOH_OH]           C2H5OOH + OH  -> 0.5*C2H5O2 + 0.5*CH3CHO + 0.5*OH        ; 3.8e-12, 200 
 [C2H6_CL]              C2H6 + CL  -> HCL + C2H5O2                               ; 7.2e-11, -70 
 [C2H6_OH]              C2H6 + OH  -> C2H5O2 + H2O                               ; 7.66e-12, -1020 
 [CH3CHO_NO3]           CH3CHO + NO3  -> CH3CO3 + HNO3                           ; 1.4e-12, -1900 
 [CH3CHO_OH]            CH3CHO + OH  -> CH3CO3 + H2O                             ; 4.63e-12, 350 
-[CH3CO3_CH3CO3]        CH3CO3 + CH3CO3  -> 2*CH3O2 + 2*CO2                      ; 2.9e-12, 500 
+[CH3CO3_CH3CO3]        CH3CO3 + CH3CO3  -> 2*CH3O2 + 2*CO2                      ; 2.55e-12, 535 
 [CH3CO3_CH3O2]         CH3CO3 + CH3O2  -> 0.9*CH3O2 + CH2O + 0.9*HO2 + 0.9*CO2 + 0.1*CH3COOH ; 2e-12, 500 
-[CH3CO3_HO2]           CH3CO3 + HO2  -> 0.4*CH3COOOH + 0.15*CH3COOH + 0.15*O3 + 0.45*OH + 0.45*CH3O2 ; 4.3e-13, 1040 
+[CH3CO3_HO2]           CH3CO3 + HO2  -> 0.36*CH3COOOH + 0.15*CH3COOH + 0.15*O3 + 0.49*OH + 0.49*CH3O2 + 0.49*CO2 ; 4.3e-13, 1040 
 [CH3CO3_NO]            CH3CO3 + NO  -> CH3O2 + CO2 + NO2                        ; 8.1e-12, 270 
+[CH3CO3_NO3]           CH3CO3 + NO3  -> CH3O2 + CO2 + NO2                       ; 8.9e-12, -305 
 [CH3COOH_OH]           CH3COOH + OH  -> CH3O2 + CO2 + H2O                       ; 3.15e-14, 920 
 [CH3COOOH_OH]          CH3COOOH + OH  -> 0.5*CH3CO3 + 0.5*CH2O + 0.5*CO2 + H2O  ; 1e-12 
 [EO2_HO2]              EO2 + HO2  -> EOOH                                       ; 7.5e-13, 700 
 [EO2_NO]               EO2 + NO  -> 0.5*CH2O + 0.25*HO2 + 0.75*EO + NO2         ; 4.2e-12, 180 
 [EO_M]                 EO  -> 2*CH2O + HO2                                      ; 1.6e+11, -4150 
 [EO_O2]                EO + O2  -> GLYALD + HO2                                 ; 1e-14 
-[GLYALD_OH]            GLYALD + OH  -> HO2 + 0.2*GLYOXAL + 0.8*CH2O + 0.8*CO2   ; 1e-11 
+[GLYALD_OH]            GLYALD + OH  -> HO2 + 0.2*GLYOXAL + 0.8*CH2O + 0.8*CO2   ; 9.9e-12 
 [GLYOXAL_OH]           GLYOXAL + OH  -> HO2 + CO + CO2                          ; 1.15e-11 
 [PAN_OH]               PAN + OH  -> CH2O + NO3                                  ; 4e-14 
-[tag_C2H4_OH]          C2H4 + OH + M  -> EO2 + M                                ; 8.6e-29, 3.1, 9e-12, 0.85, 0.48 
+[tag_C2H4_OH]          C2H4 + OH + M  -> EO2 + M                                ; 1.1e-28, 3.5, 8.5e-12, 1.75, 0.6 
 [tag_CH3CO3_NO2]       CH3CO3 + NO2 + M  -> PAN + M                             ; 7.3e-29, 4.1, 9.5e-12, 1.6, 0.6 
 [usr_PAN_M]            PAN + M  -> CH3CO3 + NO2 + M                              
 *********************************
@@ -670,7 +678,7 @@
 [RO2_HO2]              RO2 + HO2  -> 0.85*ROOH + 0.15*OH + 0.15*CH2O + 0.15*CH3CO3 ; 8.6e-13, 700 
 [RO2_NO]               RO2 + NO  -> CH3CO3 + CH2O + NO2                         ; 2.9e-12, 300 
 [ROOH_OH]              ROOH + OH  -> RO2 + H2O                                  ; 3.8e-12, 200 
-[tag_C3H6_OH]          C3H6 + OH + M  -> PO2 + M                                ; 8e-27, 3.5, 3e-11, 0, 0.5 
+[tag_C3H6_OH]          C3H6 + OH + M  -> PO2 + M                                ; 4.7e-27, 4, 2.6e-11, 1.3, 0.6 
 [usr_CH3COCH3_OH]      CH3COCH3 + OH  -> RO2 + H2O                               
 *********************************
 *** C4
@@ -680,8 +688,8 @@
 [MACRO2_HO2]           MACRO2 + HO2  -> MACROOH                                 ; 8e-13, 700 
 [MACRO2_NO3]           MACRO2 + NO3  -> NO2 + 0.47*HO2 + 0.25*CH2O + 0.25*CH3COCHO + 0.22*CO + 0.53*GLYALD + 0.22*HYAC + 0.53*CH3CO3 ; 2.4e-12 
 [MACRO2_NOa]           MACRO2 + NO  -> NO2 + 0.47*HO2 + 0.25*CH2O + 0.53*GLYALD + 0.25*CH3COCHO + 0.53*CH3CO3 + 0.22*HYAC + 0.22*CO ; 2.7e-12, 360 
-[MACRO2_NOb]           MACRO2 + NO  -> 0.8*ONITR                                ; 1.3e-13, 360 
-[MACR_O3]              MACR + O3  -> 0.12*CH2O + 0.24*OH + 0.65*CO + 0.1*CH3CO3 + 0.88*CH3COCHO + 0.33*HCOOH + 0.14*HO2 ; 1.5e-15, -2100 
+[MACRO2_NOb]           MACRO2 + NO  -> 0.8*ONITR + 0.2*NDEP                     ; 1.3e-13, 360 
+[MACR_O3]              MACR + O3  -> 0.12*CH2O + 0.24*OH + 0.65*CO + 0.1*CH3CO3 + 0.88*CH3COCHO + 0.33*HCOOH + 0.14*HO2 ; 1.5e-15, -2110 
 [MACR_OH]              MACR + OH  -> 0.5*MACRO2 + 0.5*H2O + 0.5*MCO3            ; 9.6e-12, 360 
 [MACROOH_OH]           MACROOH + OH  -> 0.5*MCO3 + 0.2*MACRO2 + 0.1*OH + 0.2*HO2 ; 2.3e-11, 200 
 [MCO3_CH3CO3]          MCO3 + CH3CO3  -> 2*CO2 + CH3O2 + CH2O + CH3CO3          ; 4.6e-12, 530 
@@ -690,9 +698,9 @@
 [MCO3_MCO3]            MCO3 + MCO3  -> 2*CO2 + 2*CH2O + 2*CH3CO3                ; 2.3e-12, 530 
 [MCO3_NO]              MCO3 + NO  -> NO2 + CH2O + CH3CO3                        ; 5.3e-12, 360 
 [MCO3_NO3]             MCO3 + NO3  -> NO2 + CH2O + CH3CO3                       ; 5e-12 
-[MPAN_OH_M]            MPAN + OH + M  -> 0.5*HYAC + 0.5*NO3 + 0.5*CH2O + 0.5*HO2 + 0.5*CO2 + 0.5*NDEP + M ; 8e-27, 3.5, 3e-11, 0, 0.5 
+[MPAN_OH_M]            MPAN + OH + M  -> 0.25*HYAC + NO3 + 0.25*CO + M          ; 8e-27, 3.5, 3e-11, 0, 0.6 
 [MVK_O3]               MVK + O3  -> 0.6*CH2O + 0.56*CO + 0.1*CH3CHO + 0.1*CO2 + 0.28*CH3CO3 + 0.5*CH3COCHO + 0.28*HO2 + 0.36*OH + 0.12*HCOOH ; 8.5e-16, -1520 
-[MVK_OH]               MVK + OH  -> MACRO2                                      ; 4.13e-12, 452 
+[MVK_OH]               MVK + OH  -> MACRO2                                      ; 2.7e-12, 580 
 [tag_MCO3_NO2]         MCO3 + NO2 + M  -> MPAN + M                              ; 9.7e-29, 5.6, 9.3e-12, 1.5, 0.6 
 [usr_MPAN_M]           MPAN + M  -> MCO3 + NO2 + M                               
 *********************************
@@ -709,8 +717,8 @@
 [ISOPO2_HO2]           ISOPO2 + HO2  -> ISOPOOH                                 ; 8e-13, 700 
 [ISOPO2_NO]            ISOPO2 + NO  -> 0.08*ONITR + 0.92*NO2 + 0.23*MACR + 0.32*MVK + 0.33*HYDRALD + 0.02*GLYOXAL + 0.02*GLYALD + 0.02*CH3COCHO + 0.02*HYAC + 0.55*CH2O + 0.92*HO2 ; 4.4e-12, 180 
 [ISOPO2_NO3]           ISOPO2 + NO3  -> HO2 + NO2 + 0.6*CH2O + 0.25*MACR + 0.35*MVK + 0.4*HYDRALD ; 2.4e-12 
-[ISOP_O3]              ISOP + O3  -> 0.3*MACR + 0.2*MVK + 0.11*HCOOH + 0.62*CO + 0.32*OH + 0.37*HO2 + 0.91*CH2O + 0.08*CH3CO3 + 0.13*C3H6 + 0.05*CH3O2 ; 1.05e-14, -2000 
-[ISOP_OH]              ISOP + OH  -> ISOPO2                                     ; 2.54e-11, 410 
+[ISOP_O3]              ISOP + O3  -> 0.3*MACR + 0.2*MVK + 0.11*HCOOH + 0.62*CO + 0.32*OH + 0.37*HO2 + 0.91*CH2O + 0.08*CH3CO3 + 0.13*C3H6 + 0.05*CH3O2 ; 1.1e-14, -2000 
+[ISOP_OH]              ISOP + OH  -> ISOPO2                                     ; 3e-11, 360 
 [ISOPOOH_OH]           ISOPOOH + OH  -> 0.8*XO2 + 0.2*ISOPO2                    ; 1.52e-11, 200 
 [ONITR_NO3]            ONITR + NO3  -> HO2 + NO2 + HYDRALD + NDEP               ; 1.4e-12, -1860 
 [ONITR_OH]             ONITR + OH  -> HYDRALD + 0.4*NO2 + HO2 + 0.6*NDEP        ; 4.5e-11 
@@ -729,11 +737,11 @@
 *********************************
 *** Sulfur
 *********************************
-[DMS_NO3]              DMS + NO3  -> SO2 + HNO3                                 ; 1.9e-13, 520 
+[DMS_NO3]              DMS + NO3  -> SO2 + HNO3                                 ; 1.9e-13, 530 
 [DMS_OHa]              DMS + OH  -> SO2                                         ; 1.1e-11, -280 
 [OCS_O]                OCS + O  -> SO + CO                                      ; 2.1e-11, -2200 
 [OCS_OH]               OCS + OH  -> SO2 + CO + H                                ; 7.2e-14, -1070 
-[S_O2]                 S + O2  -> SO + O                                        ; 2.3e-12 
+[S_O2]                 S + O2  -> SO + O                                        ; 1.6e-12, 100 
 [SO2_OH_M]             SO2 + OH + M  -> SO3 + HO2                               ; 2.9e-31, 4.1, 1.7e-12, -0.2, 0.6 
 [S_O3]                 S + O3  -> SO + O2                                       ; 1.2e-11 
 [SO_BRO]               SO + BRO  -> SO2 + BR                                    ; 5.7e-11 
@@ -783,14 +791,13 @@
 *********************************
 *** Tracers
 *********************************
-[E90_tau]              E90  -> sink                                             ; 1.29e-07 
 [NH_50_tau]            NH_50  ->                                                ; 2.31e-07 
 [NH_5_tau]             NH_5  ->                                                 ; 2.31e-06 
 [ST80_25_tau]          ST80_25  ->                                              ; 4.63e-07 
       End Reactions
 
       Ext Forcing
- H2O <- dataset 
+ pom_a4 <- dataset 
  CO <- dataset 
  bc_a4 <- dataset 
  NO2 <- dataset 
@@ -800,6 +807,7 @@
  SO2 <- dataset 
  so4_a1 <- dataset 
  so4_a2 <- dataset 
+ H2O <- dataset 
  NO 
       End Ext Forcing
 

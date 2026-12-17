@@ -57,25 +57,22 @@
       rate(:,155) = 7e-13_r8
       rate(:,163) = 3.5e-12_r8
       rate(:,165) = 1.3e-11_r8
-      rate(:,166) = 2.2e-11_r8
+      rate(:,166) = 2e-11_r8
       rate(:,167) = 5e-11_r8
       rate(:,205) = 1.7e-13_r8
       rate(:,207) = 2.607e-10_r8
       rate(:,208) = 9.75e-11_r8
       rate(:,209) = 2.07e-10_r8
       rate(:,210) = 2.088e-10_r8
-      rate(:,211) = 1.17e-10_r8
-      rate(:,212) = 4.644e-11_r8
-      rate(:,213) = 1.204e-10_r8
-      rate(:,214) = 9.9e-11_r8
-      rate(:,215) = 3.3e-12_r8
+      rate(:,214) = 1.02e-10_r8
+      rate(:,215) = 3e-11_r8
       rate(:,234) = 4.5e-11_r8
       rate(:,235) = 4.62e-10_r8
       rate(:,236) = 1.2e-10_r8
       rate(:,237) = 9e-11_r8
       rate(:,238) = 3e-11_r8
-      rate(:,243) = 2.14e-11_r8
-      rate(:,244) = 1.9e-10_r8
+      rate(:,243) = 4.8e-11_r8
+      rate(:,244) = 1.52e-10_r8
       rate(:,257) = 2.57e-10_r8
       rate(:,258) = 1.8e-10_r8
       rate(:,259) = 1.794e-10_r8
@@ -86,9 +83,10 @@
       rate(:,274) = 9e-12_r8
       rate(:,278) = 6.8e-14_r8
       rate(:,279) = 2e-13_r8
+      rate(:,282) = 3.35e-12_r8
       rate(:,293) = 1e-12_r8
       rate(:,297) = 1e-14_r8
-      rate(:,298) = 1e-11_r8
+      rate(:,298) = 9.9e-12_r8
       rate(:,299) = 1.15e-11_r8
       rate(:,300) = 4e-14_r8
       rate(:,313) = 3e-12_r8
@@ -102,7 +100,6 @@
       rate(:,354) = 2.4e-12_r8
       rate(:,359) = 4.5e-11_r8
       rate(:,364) = 2.4e-12_r8
-      rate(:,373) = 2.3e-12_r8
       rate(:,375) = 1.2e-11_r8
       rate(:,376) = 5.7e-11_r8
       rate(:,377) = 2.8e-11_r8
@@ -135,22 +132,23 @@
         itemp(offset+1:offset+ncol) = 1._r8 / temp(:ncol,n)
       end do
 
-      rate(:,118) = 1.63e-10_r8 * exp( 60._r8 * itemp(:) )
+      exp_fac(:) = exp( 45._r8 * itemp(:) )
+      rate(:,118) = 1.74e-10_r8 * exp_fac(:)
+      rate(:,128) = 1.8e-15_r8 * exp_fac(:)
       rate(:,119) = 2.15e-11_r8 * exp( 110._r8 * itemp(:) )
       exp_fac(:) = exp( 55._r8 * itemp(:) )
       rate(:,120) = 2.64e-11_r8 * exp_fac(:)
       rate(:,121) = 6.6e-12_r8 * exp_fac(:)
       rate(:,126) = 3.6e-18_r8 * exp( -220._r8 * itemp(:) )
-      rate(:,128) = 1.8e-15_r8 * exp( 45._r8 * itemp(:) )
       rate(:,131) = 3.5e-11_r8 * exp( -135._r8 * itemp(:) )
       rate(:,132) = 8e-12_r8 * exp( -2060._r8 * itemp(:) )
       rate(:,135) = 1.6e-11_r8 * exp( -4570._r8 * itemp(:) )
       exp_fac(:) = exp( -2000._r8 * itemp(:) )
       rate(:,136) = 1.4e-12_r8 * exp_fac(:)
-      rate(:,355) = 1.05e-14_r8 * exp_fac(:)
+      rate(:,355) = 1.1e-14_r8 * exp_fac(:)
       exp_fac(:) = exp( 200._r8 * itemp(:) )
       rate(:,141) = 3e-11_r8 * exp_fac(:)
-      rate(:,232) = 5.5e-12_r8 * exp_fac(:)
+      rate(:,160) = 5.3e-12_r8 * exp_fac(:)
       rate(:,270) = 3.8e-12_r8 * exp_fac(:)
       rate(:,283) = 3.8e-12_r8 * exp_fac(:)
       rate(:,309) = 3.8e-12_r8 * exp_fac(:)
@@ -172,12 +170,11 @@
       rate(:,353) = 4.4e-12_r8 * exp_fac(:)
       rate(:,148) = 1.7e-12_r8 * exp( -940._r8 * itemp(:) )
       rate(:,153) = 4.5e-13_r8 * exp( 610._r8 * itemp(:) )
-      rate(:,156) = 2.1e-11_r8 * exp( 100._r8 * itemp(:) )
+      rate(:,156) = 2e-11_r8 * exp( 165._r8 * itemp(:) )
       exp_fac(:) = exp( 220._r8 * itemp(:) )
       rate(:,157) = 2.9e-12_r8 * exp_fac(:)
       rate(:,158) = 1.45e-12_r8 * exp_fac(:)
       rate(:,159) = 1.45e-12_r8 * exp_fac(:)
-      rate(:,160) = 5.1e-12_r8 * exp( 210._r8 * itemp(:) )
       exp_fac(:) = exp( -2450._r8 * itemp(:) )
       rate(:,161) = 1.2e-13_r8 * exp_fac(:)
       rate(:,190) = 3e-11_r8 * exp_fac(:)
@@ -204,7 +201,7 @@
       rate(:,291) = 8.1e-12_r8 * exp_fac(:)
       rate(:,187) = 3.6e-11_r8 * exp( -375._r8 * itemp(:) )
       rate(:,188) = 2.3e-11_r8 * exp( -200._r8 * itemp(:) )
-      rate(:,189) = 3.3e-12_r8 * exp( -115._r8 * itemp(:) )
+      rate(:,189) = 1.8e-11_r8 * exp( -600._r8 * itemp(:) )
       rate(:,191) = 1e-12_r8 * exp( -1590._r8 * itemp(:) )
       rate(:,192) = 3.5e-13_r8 * exp( -1370._r8 * itemp(:) )
       exp_fac(:) = exp( 290._r8 * itemp(:) )
@@ -227,20 +224,23 @@
       exp_fac(:) = exp( -500._r8 * itemp(:) )
       rate(:,206) = 3e-12_r8 * exp_fac(:)
       rate(:,240) = 1.4e-10_r8 * exp_fac(:)
-      exp_fac(:) = exp( -800._r8 * itemp(:) )
-      rate(:,218) = 1.7e-11_r8 * exp_fac(:)
-      rate(:,245) = 6.3e-12_r8 * exp_fac(:)
+      exp_fac(:) = exp( 25._r8 * itemp(:) )
+      rate(:,211) = 1.17e-10_r8 * exp_fac(:)
+      rate(:,213) = 1.064e-10_r8 * exp_fac(:)
+      rate(:,212) = 4.644e-11_r8 * exp( 30._r8 * itemp(:) )
+      rate(:,218) = 1.7e-11_r8 * exp( -800._r8 * itemp(:) )
       rate(:,219) = 4.8e-12_r8 * exp( -310._r8 * itemp(:) )
       rate(:,220) = 1.6e-11_r8 * exp( -780._r8 * itemp(:) )
       rate(:,222) = 9.5e-13_r8 * exp( 550._r8 * itemp(:) )
       rate(:,225) = 4.5e-12_r8 * exp( 460._r8 * itemp(:) )
       rate(:,228) = 1.9e-11_r8 * exp( 215._r8 * itemp(:) )
+      rate(:,232) = 6.2e-12_r8 * exp( 170._r8 * itemp(:) )
       rate(:,233) = 1.2e-10_r8 * exp( -430._r8 * itemp(:) )
       rate(:,239) = 1.6e-10_r8 * exp( -260._r8 * itemp(:) )
       exp_fac(:) = exp( 0._r8 * itemp(:) )
       rate(:,241) = 1.4e-11_r8 * exp_fac(:)
-      rate(:,243) = 2.14e-11_r8 * exp_fac(:)
-      rate(:,244) = 1.9e-10_r8 * exp_fac(:)
+      rate(:,243) = 4.8e-11_r8 * exp_fac(:)
+      rate(:,244) = 1.52e-10_r8 * exp_fac(:)
       rate(:,257) = 2.57e-10_r8 * exp_fac(:)
       rate(:,258) = 1.8e-10_r8 * exp_fac(:)
       rate(:,259) = 1.794e-10_r8 * exp_fac(:)
@@ -251,9 +251,10 @@
       rate(:,274) = 9e-12_r8 * exp_fac(:)
       rate(:,278) = 6.8e-14_r8 * exp_fac(:)
       rate(:,279) = 2e-13_r8 * exp_fac(:)
+      rate(:,282) = 3.35e-12_r8 * exp_fac(:)
       rate(:,293) = 1e-12_r8 * exp_fac(:)
       rate(:,297) = 1e-14_r8 * exp_fac(:)
-      rate(:,298) = 1e-11_r8 * exp_fac(:)
+      rate(:,298) = 9.9e-12_r8 * exp_fac(:)
       rate(:,299) = 1.15e-11_r8 * exp_fac(:)
       rate(:,300) = 4e-14_r8 * exp_fac(:)
       rate(:,313) = 3e-12_r8 * exp_fac(:)
@@ -267,7 +268,6 @@
       rate(:,354) = 2.4e-12_r8 * exp_fac(:)
       rate(:,359) = 4.5e-11_r8 * exp_fac(:)
       rate(:,364) = 2.4e-12_r8 * exp_fac(:)
-      rate(:,373) = 2.3e-12_r8 * exp_fac(:)
       rate(:,375) = 1.2e-11_r8 * exp_fac(:)
       rate(:,376) = 5.7e-11_r8 * exp_fac(:)
       rate(:,377) = 2.8e-11_r8 * exp_fac(:)
@@ -299,6 +299,7 @@
       rate(:,325) = 5e-13_r8 * exp_fac(:)
       rate(:,351) = 5e-13_r8 * exp_fac(:)
       rate(:,361) = 5e-13_r8 * exp_fac(:)
+      rate(:,245) = 6.8e-12_r8 * exp( -830._r8 * itemp(:) )
       rate(:,247) = 1.46e-11_r8 * exp( -1040._r8 * itemp(:) )
       rate(:,248) = 1.42e-12_r8 * exp( -1150._r8 * itemp(:) )
       exp_fac(:) = exp( -1520._r8 * itemp(:) )
@@ -333,15 +334,14 @@
       rate(:,352) = 8e-13_r8 * exp_fac(:)
       rate(:,362) = 8e-13_r8 * exp_fac(:)
       rate(:,281) = 2.6e-12_r8 * exp( 365._r8 * itemp(:) )
-      rate(:,282) = 6.9e-12_r8 * exp( -230._r8 * itemp(:) )
       rate(:,284) = 7.2e-11_r8 * exp( -70._r8 * itemp(:) )
       rate(:,285) = 7.66e-12_r8 * exp( -1020._r8 * itemp(:) )
       exp_fac(:) = exp( -1900._r8 * itemp(:) )
       rate(:,286) = 1.4e-12_r8 * exp_fac(:)
       rate(:,305) = 6.5e-15_r8 * exp_fac(:)
       rate(:,287) = 4.63e-12_r8 * exp( 350._r8 * itemp(:) )
+      rate(:,288) = 2.55e-12_r8 * exp( 535._r8 * itemp(:) )
       exp_fac(:) = exp( 500._r8 * itemp(:) )
-      rate(:,288) = 2.9e-12_r8 * exp_fac(:)
       rate(:,289) = 2e-12_r8 * exp_fac(:)
       rate(:,318) = 7.1e-13_r8 * exp_fac(:)
       rate(:,334) = 2e-12_r8 * exp_fac(:)
@@ -360,28 +360,29 @@
       rate(:,331) = 9.6e-12_r8 * exp_fac(:)
       rate(:,337) = 5.3e-12_r8 * exp_fac(:)
       rate(:,348) = 2.7e-12_r8 * exp_fac(:)
+      rate(:,356) = 3e-11_r8 * exp_fac(:)
       rate(:,363) = 2.7e-12_r8 * exp_fac(:)
       rate(:,310) = 9.19e-12_r8 * exp( -630._r8 * itemp(:) )
       exp_fac(:) = exp( -1860._r8 * itemp(:) )
       rate(:,311) = 1.4e-12_r8 * exp_fac(:)
       rate(:,358) = 1.4e-12_r8 * exp_fac(:)
       rate(:,312) = 8.4e-13_r8 * exp( 830._r8 * itemp(:) )
-      rate(:,330) = 1.5e-15_r8 * exp( -2100._r8 * itemp(:) )
+      rate(:,330) = 1.5e-15_r8 * exp( -2110._r8 * itemp(:) )
       exp_fac(:) = exp( 530._r8 * itemp(:) )
       rate(:,333) = 4.6e-12_r8 * exp_fac(:)
       rate(:,336) = 2.3e-12_r8 * exp_fac(:)
-      rate(:,341) = 4.13e-12_r8 * exp( 452._r8 * itemp(:) )
+      rate(:,369) = 1.9e-13_r8 * exp_fac(:)
+      rate(:,341) = 2.7e-12_r8 * exp( 580._r8 * itemp(:) )
       rate(:,345) = 1.86e-11_r8 * exp( 175._r8 * itemp(:) )
       rate(:,346) = 3.03e-12_r8 * exp( -446._r8 * itemp(:) )
-      rate(:,356) = 2.54e-11_r8 * exp( 410._r8 * itemp(:) )
       rate(:,360) = 1.3e-12_r8 * exp( 640._r8 * itemp(:) )
       rate(:,366) = 1.2e-12_r8 * exp( 490._r8 * itemp(:) )
       rate(:,367) = 6.3e-16_r8 * exp( -580._r8 * itemp(:) )
       rate(:,368) = 1.2e-11_r8 * exp( 440._r8 * itemp(:) )
-      rate(:,369) = 1.9e-13_r8 * exp( 520._r8 * itemp(:) )
       rate(:,370) = 1.1e-11_r8 * exp( -280._r8 * itemp(:) )
       rate(:,371) = 2.1e-11_r8 * exp( -2200._r8 * itemp(:) )
       rate(:,372) = 7.2e-14_r8 * exp( -1070._r8 * itemp(:) )
+      rate(:,373) = 1.6e-12_r8 * exp( 100._r8 * itemp(:) )
       rate(:,380) = 1.6e-13_r8 * exp( -2280._r8 * itemp(:) )
       rate(:,381) = 3.4e-12_r8 * exp( -1100._r8 * itemp(:) )
       rate(:,383) = 2.6e-11_r8 * exp( 330._r8 * itemp(:) )
@@ -399,11 +400,11 @@
       kinf(:) = 2.6e-11_r8
       call jpl( rate(:,150), m, 0.6_r8, ko, kinf, n )
 
-      ko(:) = 2.5e-31_r8 * itemp(:)**1.8_r8
-      kinf(:) = 2.2e-11_r8 * itemp(:)**0.7_r8
+      ko(:) = 3.4e-31_r8 * itemp(:)**1.6_r8
+      kinf(:) = 2.3e-11_r8 * itemp(:)**0.2_r8
       call jpl( rate(:,162), m, 0.6_r8, ko, kinf, n )
 
-      ko(:) = 9e-32_r8 * itemp(:)**1.5_r8
+      ko(:) = 9.1e-32_r8 * itemp(:)**1.5_r8
       kinf(:) = 3e-11_r8
       call jpl( rate(:,170), m, 0.6_r8, ko, kinf, n )
 
@@ -427,29 +428,29 @@
       kinf(:) = 3.7e-12_r8 * itemp(:)**1.6_r8
       call jpl( rate(:,216), m, 0.6_r8, ko, kinf, n )
 
-      ko(:) = 5.2e-31_r8 * itemp(:)**3.2_r8
-      kinf(:) = 6.9e-12_r8 * itemp(:)**2.9_r8
+      ko(:) = 5.5e-31_r8 * itemp(:)**3.1_r8
+      kinf(:) = 6.6e-12_r8 * itemp(:)**2.9_r8
       call jpl( rate(:,227), m, 0.6_r8, ko, kinf, n )
 
       ko(:) = 1.6e-29_r8 * itemp(:)**3.3_r8
       kinf(:) = 3.1e-10_r8 * itemp(:)
       call jpl( rate(:,276), m, 0.6_r8, ko, kinf, n )
 
-      ko(:) = 8.6e-29_r8 * itemp(:)**3.1_r8
-      kinf(:) = 9e-12_r8 * itemp(:)**0.85_r8
-      call jpl( rate(:,301), m, 0.48_r8, ko, kinf, n )
+      ko(:) = 1.1e-28_r8 * itemp(:)**3.5_r8
+      kinf(:) = 8.5e-12_r8 * itemp(:)**1.75_r8
+      call jpl( rate(:,301), m, 0.6_r8, ko, kinf, n )
 
       ko(:) = 7.3e-29_r8 * itemp(:)**4.1_r8
       kinf(:) = 9.5e-12_r8 * itemp(:)**1.6_r8
       call jpl( rate(:,302), m, 0.6_r8, ko, kinf, n )
 
-      ko(:) = 8e-27_r8 * itemp(:)**3.5_r8
-      kinf(:) = 3e-11_r8
-      call jpl( rate(:,322), m, 0.5_r8, ko, kinf, n )
+      ko(:) = 4.7e-27_r8 * itemp(:)**4._r8
+      kinf(:) = 2.6e-11_r8 * itemp(:)**1.3_r8
+      call jpl( rate(:,322), m, 0.6_r8, ko, kinf, n )
 
       ko(:) = 8e-27_r8 * itemp(:)**3.5_r8
       kinf(:) = 3e-11_r8
-      call jpl( rate(:,339), m, 0.5_r8, ko, kinf, n )
+      call jpl( rate(:,339), m, 0.6_r8, ko, kinf, n )
 
       ko(:) = 9.7e-29_r8 * itemp(:)**5.6_r8
       kinf(:) = 9.3e-12_r8 * itemp(:)**1.5_r8
@@ -532,14 +533,15 @@
       rate(:n,128) = 1.8e-15_r8 * exp( 45._r8 * itemp(:) )
       rate(:n,131) = 3.5e-11_r8 * exp( -135._r8 * itemp(:) )
       rate(:n,132) = 8e-12_r8 * exp( -2060._r8 * itemp(:) )
-      rate(:n,141) = 3e-11_r8 * exp( 200._r8 * itemp(:) )
+      exp_fac(:) = exp( 200._r8 * itemp(:) )
+      rate(:n,141) = 3e-11_r8 * exp_fac(:)
+      rate(:n,160) = 5.3e-12_r8 * exp_fac(:)
       rate(:n,142) = 1e-14_r8 * exp( -490._r8 * itemp(:) )
       rate(:n,143) = 1.4e-10_r8 * exp( -470._r8 * itemp(:) )
       rate(:n,146) = 4.8e-11_r8 * exp( 250._r8 * itemp(:) )
       rate(:n,147) = 1.8e-11_r8 * exp( 180._r8 * itemp(:) )
       rate(:n,148) = 1.7e-12_r8 * exp( -940._r8 * itemp(:) )
-      rate(:n,156) = 2.1e-11_r8 * exp( 100._r8 * itemp(:) )
-      rate(:n,160) = 5.1e-12_r8 * exp( 210._r8 * itemp(:) )
+      rate(:n,156) = 2e-11_r8 * exp( 165._r8 * itemp(:) )
       rate(:n,168) = 3.44e-12_r8 * exp( 260._r8 * itemp(:) )
       rate(:n,169) = 3e-12_r8 * exp( -1500._r8 * itemp(:) )
 

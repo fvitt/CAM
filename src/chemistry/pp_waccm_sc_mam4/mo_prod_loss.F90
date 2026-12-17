@@ -1,96 +1,107 @@
       module mo_prod_loss
       use shr_kind_mod, only : r8 => shr_kind_r8
+      use chem_mods, only : veclen
       private
       public :: exp_prod_loss
       public :: imp_prod_loss
       contains
-      subroutine exp_prod_loss( prod, loss, y, rxt, het_rates )
-      use ppgrid, only : pver
+      subroutine exp_prod_loss( ofl, ofu, prod, loss, y, &
+                                rxt, het_rates, chnkpnts )
+      use chem_mods, only : gas_pcnst,rxntot,clscnt1
       implicit none
 !--------------------------------------------------------------------
 ! ... dummy args
 !--------------------------------------------------------------------
-      real(r8), dimension(:,:,:), intent(out) :: &
+      integer, intent(in) :: ofl, ofu, chnkpnts
+      real(r8), dimension(chnkpnts,max(1,clscnt1)), intent(out) :: &
             prod, &
             loss
-      real(r8), intent(in) :: y(:,:,:)
-      real(r8), intent(in) :: rxt(:,:,:)
-      real(r8), intent(in) :: het_rates(:,:,:)
+      real(r8), intent(in) :: y(chnkpnts,gas_pcnst)
+      real(r8), intent(in) :: rxt(chnkpnts,rxntot)
+      real(r8), intent(in) :: het_rates(chnkpnts,gas_pcnst)
       end subroutine exp_prod_loss
-      subroutine imp_prod_loss( prod, loss, y, rxt, het_rates )
-      use ppgrid, only : pver
+      subroutine imp_prod_loss( avec_len, prod, loss, y, &
+                                rxt, het_rates )
+      use chem_mods, only : gas_pcnst,rxntot,clscnt4
       implicit none
 !--------------------------------------------------------------------
 ! ... dummy args
 !--------------------------------------------------------------------
-      real(r8), dimension(:), intent(out) :: &
+      integer, intent(in) :: avec_len
+      real(r8), dimension(veclen,clscnt4), intent(out) :: &
             prod, &
             loss
-      real(r8), intent(in) :: y(:)
-      real(r8), intent(in) :: rxt(:)
-      real(r8), intent(in) :: het_rates(:)
+      real(r8), intent(in) :: y(veclen,gas_pcnst)
+      real(r8), intent(in) :: rxt(veclen,rxntot)
+      real(r8), intent(in) :: het_rates(veclen,gas_pcnst)
+!--------------------------------------------------------------------
+! ... local variables
+!--------------------------------------------------------------------
+      integer :: k
 !--------------------------------------------------------------------
 ! ... loss and production for Implicit method
 !--------------------------------------------------------------------
-         loss(1) = ( + het_rates(1))* y(1)
-         prod(1) = 0._r8
-         loss(2) = ( + het_rates(2))* y(2)
-         prod(2) = 0._r8
-         loss(3) = ( + rxt(8) + het_rates(3))* y(3)
-         prod(3) = 0._r8
-         loss(4) = ( + rxt(9) + het_rates(4))* y(4)
-         prod(4) = 0._r8
-         loss(5) = ( + rxt(10) + het_rates(5))* y(5)
-         prod(5) = 0._r8
-         loss(6) = ( + rxt(11) + rxt(12) + rxt(14) + het_rates(6))* y(6)
-         prod(6) = 0._r8
-         loss(7) = ( + het_rates(7))* y(7)
-         prod(7) = 0._r8
-         loss(8) = ( + het_rates(8))* y(8)
-         prod(8) = 0._r8
-         loss(9) = ( + het_rates(9))* y(9)
-         prod(9) = 0._r8
-         loss(10) = ( + rxt(1) + rxt(5) + het_rates(10))* y(10)
-         prod(10) = 0._r8
-         loss(11) = ( + het_rates(11))* y(11)
-         prod(11) =rxt(13)*y(22)
-         loss(12) = ( + rxt(7) + het_rates(12))* y(12)
-         prod(12) = 0._r8
-         loss(13) = ( + het_rates(13))* y(13)
-         prod(13) = 0._r8
-         loss(14) = ( + het_rates(14))* y(14)
-         prod(14) = 0._r8
-         loss(15) = ( + het_rates(15))* y(15)
-         prod(15) = 0._r8
-         loss(16) = ( + het_rates(16))* y(16)
-         prod(16) = 0._r8
-         loss(17) = ( + het_rates(17))* y(17)
-         prod(17) = 0._r8
-         loss(18) = ( + het_rates(18))* y(18)
-         prod(18) = 0._r8
-         loss(19) = ( + het_rates(19))* y(19)
-         prod(19) = 0._r8
-         loss(20) = ( + het_rates(20))* y(20)
-         prod(20) = 0._r8
-         loss(21) = ( + het_rates(21))* y(21)
-         prod(21) = 0._r8
-         loss(22) = ( + rxt(13) + het_rates(22))* y(22)
-         prod(22) = (rxt(11) +rxt(12) +.500_r8*rxt(14))*y(6)
-         loss(23) = ( + het_rates(23))* y(23)
-         prod(23) = 0._r8
-         loss(24) = ( + het_rates(24))* y(24)
-         prod(24) = 0._r8
-         loss(25) = ( + het_rates(25))* y(25)
-         prod(25) = 0._r8
-         loss(26) = ( + rxt(2) + het_rates(26))* y(26)
-         prod(26) = 0._r8
-         loss(27) = ( + rxt(3) + het_rates(27))* y(27)
-         prod(27) = 0._r8
-         loss(28) = ( + rxt(15) + het_rates(28))* y(28)
-         prod(28) = 0._r8
-         loss(29) = ( + het_rates(29))* y(29)
-         prod(29) =rxt(15)*y(28)
-         loss(30) = ( + rxt(4) + het_rates(30))* y(30)
-         prod(30) =2.000_r8*rxt(10)*y(5) +rxt(5)*y(10)
+      do k = 1,avec_len
+         loss(k,1) = ( + het_rates(k,1))* y(k,1)
+         prod(k,1) = 0._r8
+         loss(k,2) = ( + het_rates(k,2))* y(k,2)
+         prod(k,2) = 0._r8
+         loss(k,3) = ( + rxt(k,8) + het_rates(k,3))* y(k,3)
+         prod(k,3) = 0._r8
+         loss(k,4) = ( + rxt(k,9) + het_rates(k,4))* y(k,4)
+         prod(k,4) = 0._r8
+         loss(k,5) = ( + rxt(k,10) + het_rates(k,5))* y(k,5)
+         prod(k,5) = 0._r8
+         loss(k,6) = ( + rxt(k,11) + rxt(k,12) + rxt(k,14) + het_rates(k,6))* y(k,6)
+         prod(k,6) = 0._r8
+         loss(k,7) = ( + het_rates(k,7))* y(k,7)
+         prod(k,7) = 0._r8
+         loss(k,8) = ( + het_rates(k,8))* y(k,8)
+         prod(k,8) = 0._r8
+         loss(k,9) = ( + het_rates(k,9))* y(k,9)
+         prod(k,9) = 0._r8
+         loss(k,10) = ( + rxt(k,1) + rxt(k,5) + het_rates(k,10))* y(k,10)
+         prod(k,10) = 0._r8
+         loss(k,11) = ( + het_rates(k,11))* y(k,11)
+         prod(k,11) =rxt(k,13)*y(k,22)
+         loss(k,12) = ( + rxt(k,7) + het_rates(k,12))* y(k,12)
+         prod(k,12) = 0._r8
+         loss(k,13) = ( + het_rates(k,13))* y(k,13)
+         prod(k,13) = 0._r8
+         loss(k,14) = ( + het_rates(k,14))* y(k,14)
+         prod(k,14) = 0._r8
+         loss(k,15) = ( + het_rates(k,15))* y(k,15)
+         prod(k,15) = 0._r8
+         loss(k,16) = ( + het_rates(k,16))* y(k,16)
+         prod(k,16) = 0._r8
+         loss(k,17) = ( + het_rates(k,17))* y(k,17)
+         prod(k,17) = 0._r8
+         loss(k,18) = ( + het_rates(k,18))* y(k,18)
+         prod(k,18) = 0._r8
+         loss(k,19) = ( + het_rates(k,19))* y(k,19)
+         prod(k,19) = 0._r8
+         loss(k,20) = ( + het_rates(k,20))* y(k,20)
+         prod(k,20) = 0._r8
+         loss(k,21) = ( + het_rates(k,21))* y(k,21)
+         prod(k,21) = 0._r8
+         loss(k,22) = ( + rxt(k,13) + het_rates(k,22))* y(k,22)
+         prod(k,22) = (rxt(k,11) +rxt(k,12) +.500_r8*rxt(k,14))*y(k,6)
+         loss(k,23) = ( + het_rates(k,23))* y(k,23)
+         prod(k,23) = 0._r8
+         loss(k,24) = ( + het_rates(k,24))* y(k,24)
+         prod(k,24) = 0._r8
+         loss(k,25) = ( + het_rates(k,25))* y(k,25)
+         prod(k,25) = 0._r8
+         loss(k,26) = ( + rxt(k,2) + het_rates(k,26))* y(k,26)
+         prod(k,26) = 0._r8
+         loss(k,27) = ( + rxt(k,3) + het_rates(k,27))* y(k,27)
+         prod(k,27) = 0._r8
+         loss(k,28) = ( + rxt(k,15) + het_rates(k,28))* y(k,28)
+         prod(k,28) = 0._r8
+         loss(k,29) = ( + het_rates(k,29))* y(k,29)
+         prod(k,29) =rxt(k,15)*y(k,28)
+         loss(k,30) = ( + rxt(k,4) + het_rates(k,30))* y(k,30)
+         prod(k,30) =2.000_r8*rxt(k,10)*y(k,5) +rxt(k,5)*y(k,10)
+      end do
       end subroutine imp_prod_loss
       end module mo_prod_loss
