@@ -2146,7 +2146,7 @@ subroutine gw_drag_cam_tend(state, pbuf, dt, ptend, cam_in, flx_heat)
 
   ! adjust wind tendencies to include the extended cospectra forcings
   if (gw_cospectra_active) then
-     call gw_cospectra_adj_tends(ncol, lchnk, ptend%u, ptend%v)
+     call gw_cospectra_adj_tends(ncol, lchnk, state1%exner, ptend%u, ptend%v, ptend%s)
   end if
 
   ! Write totals to history file.
