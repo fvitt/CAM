@@ -1493,7 +1493,10 @@ contains
         gsdiags(icol, :, igas, GSDIAGS_WT) = wtpct(:)
 
         ! Store the values needed for substepping in the physics buffer.
-        gc_ptr(icol,:)    = newstate(:)
+        ! Clip negative gas concentrations, as qneg3 does for state%q, so
+        ! that a failed CARMA step does not carry a negative "previous" gas
+        ! concentration into the next time step.
+        gc_ptr(icol,:)    = max(newstate(:), 0._r8)
         sati_ptr(icol, :) = satice(:)
         satl_ptr(icol, :) = satliq(:)
       end do
