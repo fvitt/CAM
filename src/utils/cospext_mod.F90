@@ -6,13 +6,13 @@
 !  call cospext(cspr,wvlong,wvlxbeg,wvlxend,ntime,mflxyup,mflxyun)
 !
 !  !! Calculate vertical divergence to get zonal mean zonal and meridonal forcing
+!  !! ( u = unresolved scale , x = zonal direction, y = meridianal)
+!  !! Flux-form divergence on isobaric surfaces (no density weighting):
 !
-!  !! rbar is the zonal mean mass density ( u = unresolved scale , x = zonal direction, y = meridianal)
-!
-!  fzonal(:,k) = -((mflxxup(:,k-1)+mfluxxun(:,k-1))*rbar(:,k-1)-(mflxxup(:,k+1)+mflxxun(:,k+1))*rbar(:,k+1))/
-!                 (pmid(k-1)-pmid(k+1))/rbar(:,k)
-!  fmerid(:,k) = -((mflxyup(:,k-1)+mfluxyun(:,k-1))*rbar(:,k-1)-(mflxyup(:,k+1)+mflxyun(:,k+1))*rbar(:,k+1))/
-!                 (pmid(k-1)-pmid(k+1))/rbar(:,k)
+!  fzonal(:,k) = -((mflxxup(:,k-1)+mflxxun(:,k-1))-(mflxxup(:,k+1)+mflxxun(:,k+1)))/
+!                 (pmid(k-1)-pmid(k+1))
+!  fmerid(:,k) = -((mflxyup(:,k-1)+mflxyun(:,k-1))-(mflxyup(:,k+1)+mflxyun(:,k+1)))/
+!                 (pmid(k-1)-pmid(k+1))
 !
 !  !! Check to make sure it's pmid
 !
@@ -44,7 +44,7 @@ contains
   !! restart runs, including short (less one day) runs. The daily forcing should also be made optional for the IC file.
   !! The run can still start without the forcing.
   !=============================================================================
-  subroutine cospext(nftnum,lat_beg,lat_end,pver,ntime,latrad,cspr,wvlxbeg,wvlxend,press,rhozm,mflxup,mflxun,mflxrp,mflxrn,force_r,force_u,slpp,slpn,ioldest)
+  subroutine cospext(nftnum,lat_beg,lat_end,pver,ntime,latrad,cspr,wvlxbeg,wvlxend,press,mflxup,mflxun,mflxrp,mflxrn,force_r,force_u,slpp,slpn,ioldest)
 
     integer, intent(in) :: nftnum,lat_beg,lat_end,pver,ntime
     real(r8), intent(in) :: latrad(lat_beg:lat_end)
@@ -57,7 +57,6 @@ contains
     real(r8), intent(in) :: wvlxbeg
     real(r8), intent(in) :: wvlxend(lat_beg:lat_end,pver)
     real(r8), intent(in) :: press(pver)
-    real(r8), intent(in) :: rhozm(lat_beg:lat_end,pver)
 
     ! resolved and unresolved forces
     real(r8), optional, intent(out) :: force_r(lat_beg:lat_end,pver), force_u(lat_beg:lat_end,pver)
@@ -146,8 +145,8 @@ contains
     if (present(force_r) .and. present(force_u)) then
        ! Calculate the vertical divergence of the resolved and unresolved fluxes (tendencies or forces)
        do j = lat_beg,lat_end
-          force_r(j,:) = -vertdiv( press(:), rhozm(j,:)*(mflxrp(j,:) + mflxrn(j,:)) )/rhozm(j,:)
-          force_u(j,:) = -vertdiv( press(:), rhozm(j,:)*(mflxup(j,:) + mflxun(j,:)) )/rhozm(j,:)
+          force_r(j,:) = -vertdiv( press(:), (mflxrp(j,:) + mflxrn(j,:)) )
+          force_u(j,:) = -vertdiv( press(:), (mflxup(j,:) + mflxun(j,:)) )
        end do
     end if
 

@@ -2123,6 +2123,14 @@ subroutine gw_drag_cam_tend(state, pbuf, dt, ptend, cam_in, flx_heat)
     call outfld('TAUARDGGAMMAY', tauardgy, ncol, lchnk)
   end if
 
+  ! adjust wind, temperature (DSE) and constituent tendencies to include the
+  ! extended cospectra forcings and effective eddy diffusion
+  if (gw_cospectra_active) then
+     call gw_cospectra_adj_tends(ncol, lchnk, dt, p, rhoi, &
+                                 state1%pmid, state1%q, &
+                                 ptend%u, ptend%v, ptend%s, ptend%q)
+  end if
+
   ! Call the CCPPized subroutine to clean up
   call gravity_wave_drag_prepare_profiles_timestep_final( &
     p      = p, &
@@ -2143,11 +2151,6 @@ subroutine gw_drag_cam_tend(state, pbuf, dt, ptend, cam_in, flx_heat)
         end do
      end if
   end do
-
-  ! adjust wind tendencies to include the extended cospectra forcings
-  if (gw_cospectra_active) then
-     call gw_cospectra_adj_tends(ncol, lchnk, state1%exner, ptend%u, ptend%v, ptend%s)
-  end if
 
   ! Write totals to history file.
   call outfld('EKGW', egwdffi_tot , pcols, lchnk)

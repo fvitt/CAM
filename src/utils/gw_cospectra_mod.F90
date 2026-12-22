@@ -39,6 +39,17 @@ module gw_cospectra_mod
   real(r8), pointer :: frcyu_phys(:,:,:) => null() !(pcols,pver,begchunk:endchunk)
   real(r8), pointer :: frcxyu_phys(:,:,:) => null() !(pcols,pver,begchunk:endchunk)
   real(r8), pointer :: frctu_phys(:,:,:) => null() !(pcols,pver,begchunk:endchunk)
+  real(r8), pointer :: frcpwu_phys(:,:,:) => null() !(pcols,pver,begchunk:endchunk)
+  real(r8), pointer :: frcpvu_phys(:,:,:) => null() !(pcols,pver,begchunk:endchunk)
+  ! Effective eddy diffusion coefficient on the physics grid, exposed so other
+  ! physics modules can use it.
+  real(r8), pointer, public :: efdif_phys(:,:,:) => null() !(pcols,pver,begchunk:endchunk)
+
+  ! Limits on the effective eddy diffusion: K is capped at efdif_max, and the
+  ! diffusion only acts at pressures <= efdif_pbot (levels 1:efdif_kbot).
+  real(r8), parameter :: efdif_max  = 1000._r8   ! m2/s
+  real(r8), parameter :: efdif_pbot = 100.e2_r8  ! Pa (100 hPa)
+  integer :: efdif_kbot = 0
 
   integer :: nftnum = 0
   integer :: ntime = 0
@@ -47,6 +58,8 @@ module gw_cospectra_mod
   real(r8), allocatable :: accum_cospectra_v(:,:,:,:)
   real(r8), allocatable :: accum_cospectra_uv(:,:,:,:)
   real(r8), allocatable :: accum_cospectra_tw(:,:,:,:)
+  real(r8), allocatable :: accum_cospectra_pw(:,:,:,:)
+  real(r8), allocatable :: accum_cospectra_pv(:,:,:,:)
 
   ! The accum_cospectra_* arrays are ring buffers over their time dimension:
   ! islot_newest is the slot holding the most recent cospectra, and the oldest
@@ -135,6 +148,10 @@ contains
     accum_cospectra_uv = 0._r8
     allocate(accum_cospectra_tw( nftnum, lat_beg:lat_end, pver, ntime ))
     accum_cospectra_tw = 0._r8
+    allocate(accum_cospectra_pw( nftnum, lat_beg:lat_end, pver, ntime ))
+    accum_cospectra_pw = 0._r8
+    allocate(accum_cospectra_pv( nftnum, lat_beg:lat_end, pver, ntime ))
+    accum_cospectra_pv = 0._r8
     islot_newest = ntime
 
   end subroutine gw_cospectra_reg
@@ -143,8 +160,21 @@ contains
   ! -----------------------------------------------------------------------------
   subroutine gw_cospectra_init()
     use cam_history, only: addfld
+    use ref_pres,    only: pref_mid
+
+    integer :: k
 
     if (.not.gw_cospectra_active) return
+
+    ! lowest model level (largest index) at or above efdif_pbot
+    efdif_kbot = 0
+    do k = 1, pver
+       if (pref_mid(k) <= efdif_pbot) efdif_kbot = k
+    end do
+    if (masterproc) then
+       write(iulog,*) 'gw_cospectra_init: efdif_max (m2/s), efdif_pbot (Pa), efdif_kbot = ', &
+            efdif_max, efdif_pbot, efdif_kbot
+    end if
 
     call esmf_zonal_fft_init()
 
@@ -158,6 +188,8 @@ contains
     call addfld('OMEGA_FFT_imag', (/'fft_num','lev    '/), 'I', '1', 'Imaginary part of FT omega', gridname='ctem_zm')
     call addfld('THETA_FFT_real', (/'fft_num','lev    '/), 'I', '1', 'Real part of FT theta', gridname='ctem_zm')
     call addfld('THETA_FFT_imag', (/'fft_num','lev    '/), 'I', '1', 'Imaginary part of FT theta', gridname='ctem_zm')
+    call addfld('Z_FFT_real',     (/'fft_num','lev    '/), 'I', '1', 'Real part of FT geopotential height', gridname='ctem_zm')
+    call addfld('Z_FFT_imag',     (/'fft_num','lev    '/), 'I', '1', 'Imaginary part of FT geopotential height', gridname='ctem_zm')
     call addfld('WSTAR_FFT_real', (/'fft_num','lev    '/), 'I', '1', 'Real part of the complex conjugat of FT omega', gridname='ctem_zm')
     call addfld('WSTAR_FFT_imag', (/'fft_num','lev    '/), 'I', '1', 'Imaginary part of the complex conjugat of FT omega', gridname='ctem_zm')
 
@@ -165,6 +197,7 @@ contains
     call addfld('UWSTAR_cosp', (/'fft_num','lev    '/), 'I', '1', 'U*WSTAR cospectra', gridname='ctem_zm')
     call addfld('VWSTAR_cosp', (/'fft_num','lev    '/), 'I', '1', 'V*WSTAR cospectra', gridname='ctem_zm')
     call addfld('TWSTAR_cosp', (/'fft_num','lev    '/), 'I', '1', 'THETA*WSTAR cospectra', gridname='ctem_zm')
+    call addfld('PWSTAR_cosp', (/'fft_num','lev    '/), 'I', '1', 'Z*WSTAR cospectra', gridname='ctem_zm')
 
     call addfld('RHOBAR',  (/'lev'/), 'I', 'kg/m3', 'Zonal mean air density', gridname='ctem_zm')
 
@@ -174,6 +207,10 @@ contains
     call addfld('MFLXYUN', (/'lev'/), 'I', '1', 'Negative unresolved meridianal momentum flux', gridname='ctem_zm')
     call addfld('MFLXTUP', (/'lev'/), 'I', '1', 'Positive unresolved vertical flux of potential temperature', gridname='ctem_zm')
     call addfld('MFLXTUN', (/'lev'/), 'I', '1', 'Negative unresolved vertical flux of potential temperature', gridname='ctem_zm')
+    call addfld('MFLXPWUP', (/'lev'/), 'I', '1', 'Positive unresolved vertical flux of geopotential height', gridname='ctem_zm')
+    call addfld('MFLXPWUN', (/'lev'/), 'I', '1', 'Negative unresolved vertical flux of geopotential height', gridname='ctem_zm')
+    call addfld('MFLXPVUP', (/'lev'/), 'I', '1', 'Positive unresolved meridianal flux of geopotential height', gridname='ctem_zm')
+    call addfld('MFLXPVUN', (/'lev'/), 'I', '1', 'Negative unresolved meridianal flux of geopotential height', gridname='ctem_zm')
 
     call addfld('FRCXR', (/'lev'/), 'I', '1', 'Resolved zonal forcing', gridname='ctem_zm')
     call addfld('FRCXU', (/'lev'/), 'I', '1', 'Unresolved zonal forcing', gridname='ctem_zm')
@@ -181,6 +218,8 @@ contains
     call addfld('FRCYU', (/'lev'/), 'I', '1', 'Unresolved meridianal forcing', gridname='ctem_zm')
     call addfld('FRCTR', (/'lev'/), 'I', '1', 'Resolved potential temperature forcing (vert flux div)', gridname='ctem_zm')
     call addfld('FRCTU', (/'lev'/), 'I', '1', 'Unresolved potential temperature forcing (vert flux div)', gridname='ctem_zm')
+    call addfld('FRCPWR', (/'lev'/), 'I', '1', 'Resolved geopotential-height forcing (vert flux div of z*w)', gridname='ctem_zm')
+    call addfld('FRCPWU', (/'lev'/), 'I', '1', 'Unresolved geopotential-height forcing (vert flux div of z*w)', gridname='ctem_zm')
 
     call addfld('SFRCXR', (/'lev'/), 'I', '1', 'Smoothed Resolved zonal forcing', gridname='ctem_zm')
     call addfld('SFRCXU', (/'lev'/), 'I', '1', 'Smoothed Unresolved zonal forcing', gridname='ctem_zm')
@@ -188,13 +227,16 @@ contains
     call addfld('SFRCYU', (/'lev'/), 'I', '1', 'Smoothed Unresolved meridianal forcing', gridname='ctem_zm')
     call addfld('SFRCXYR', (/'lev'/), 'I', '1', 'Smoothed Resolved zonal forcing by uv', gridname='ctem_zm')
     call addfld('SFRCXYU', (/'lev'/), 'I', '1', 'Smoothed Unresolved zonal forcing by uv', gridname='ctem_zm')
-    call addfld('SFRCTR', (/'lev'/), 'I', '1', 'Smoothed Resolved potential temperature forcing (vert flux div)', gridname='ctem_zm')
-    call addfld('SFRCTU', (/'lev'/), 'I', '1', 'Smoothed Unresolved potential temperature forcing (vert flux div)', gridname='ctem_zm')
 
     call addfld('SFRCXU_phys', (/'lev'/), 'I', 'meters/sec2', 'Smoothed Unresolved zonal forcing', gridname='physgrid')
     call addfld('SFRCYU_phys', (/'lev'/), 'I', 'meters/sec2', 'Smoothed Unresolved meridianal zonal forcing', gridname='physgrid')
     call addfld('SFRCXYU_phys', (/'lev'/), 'I', 'meters/sec2', 'Smoothed Unresolved zonal forcing by uv', gridname='physgrid')
-    call addfld('SFRCTU_phys', (/'lev'/), 'I', 'K/sec', 'Smoothed Unresolved potential temperature forcing (vert flux div)', gridname='physgrid')
+    call addfld('SFRCTU_phys', (/'lev'/), 'I', 'K/sec', 'Unresolved temperature tendency from theta-flux divergence', gridname='physgrid')
+    call addfld('SFRCPWU_phys', (/'lev'/), 'I', 'K/sec', 'Unresolved temperature tendency from vert flux div of z*w', gridname='physgrid')
+    call addfld('SFRCPVU_phys', (/'lev'/), 'I', 'K/sec', 'Unresolved temperature tendency from merid flux div of z*v', gridname='physgrid')
+
+    call addfld('EFDIF',      (/'lev'/), 'I', 'm2/s', 'Effective eddy diffusion coefficient (zonal mean)', gridname='ctem_zm')
+    call addfld('EFDIF_phys', (/'lev'/), 'I', 'm2/s', 'Effective eddy diffusion coefficient', gridname='physgrid')
 
     call esmf_lonlat2phys_init()
 
@@ -206,6 +248,12 @@ contains
     frcxyu_phys = 0._r8
     allocate(frctu_phys(pcols,pver,begchunk:endchunk))
     frctu_phys = 0._r8
+    allocate(frcpwu_phys(pcols,pver,begchunk:endchunk))
+    frcpwu_phys = 0._r8
+    allocate(frcpvu_phys(pcols,pver,begchunk:endchunk))
+    frcpvu_phys = 0._r8
+    allocate(efdif_phys(pcols,pver,begchunk:endchunk))
+    efdif_phys = 0._r8
 
   end subroutine gw_cospectra_init
 
@@ -215,11 +263,11 @@ contains
     use cam_history, only: outfld
     use perf_mod, only: t_startf, t_stopf
     use cospext_mod, only: cospext, NOTSET, kxmin
-    use air_composition, only: rairv  ! composition dependent gas constant (J/K/kg)
+    use air_composition, only: rairv, cpairv  ! composition dependent gas constant and specific heat
     use ref_pres, only: pref_mid, do_molec_diff, nbot_molec
     use esmf_phys2lonlat_mod, only: p2l_bdl=>fields_bundle_t, phys2lonlat_nflds=>nflds
     use esmf_lonlat2phys_mod, only: l2p_bdl=>fields_bundle_t, lonlat2phys_nflds=>nflds, esmf_lonlat2phys_regrid
-    use physconst, only: cpair, gravit, rair
+    use physconst, only: cpair, gravit, rair, rga, pref
     use molec_diff, only: km_fac, km_pwr=>pwr  ! molecular viscosity constants (non-WACCM-X)
 
     type(physics_state), intent(in) :: phys_state(begchunk:endchunk)
@@ -229,6 +277,7 @@ contains
     complex(C_DOUBLE_COMPLEX) :: v_fft(nftnum, lat_beg:lat_end, pver)
     complex(C_DOUBLE_COMPLEX) :: w_fft(nftnum, lat_beg:lat_end, pver)
     complex(C_DOUBLE_COMPLEX) :: t_fft(nftnum, lat_beg:lat_end, pver)
+    complex(C_DOUBLE_COMPLEX) :: z_fft(nftnum, lat_beg:lat_end, pver)
 
     complex(C_DOUBLE_COMPLEX) :: wstar(nftnum, lat_beg:lat_end, pver)
 
@@ -236,6 +285,7 @@ contains
     real(r8),target :: vfld(pver,pcols,begchunk:endchunk)
     real(r8),target :: wfld(pver,pcols,begchunk:endchunk)
     real(r8),target :: tfld(pver,pcols,begchunk:endchunk)
+    real(r8),target :: zfld(pver,pcols,begchunk:endchunk) ! geopotential height at midpoints
     real(r8),target :: kvmfld(pver,pcols,begchunk:endchunk) ! kvm at midpoints
     real(r8),target :: nmfld(pver,pcols,begchunk:endchunk)  ! Brunt-Vaisala frequency at midpoints
     integer :: lchnk, ncol, icol
@@ -245,6 +295,7 @@ contains
     real(r8),target :: v_lonlat(lon_beg:lon_end,lat_beg:lat_end,pver)
     real(r8),target :: w_lonlat(lon_beg:lon_end,lat_beg:lat_end,pver)
     real(r8),target :: t_lonlat(lon_beg:lon_end,lat_beg:lat_end,pver)
+    real(r8),target :: z_lonlat(lon_beg:lon_end,lat_beg:lat_end,pver)
     real(r8),target :: kvm_lonlat(lon_beg:lon_end,lat_beg:lat_end,pver)
     real(r8),target :: nm_lonlat(lon_beg:lon_end,lat_beg:lat_end,pver)
 
@@ -267,18 +318,22 @@ contains
     complex(C_DOUBLE_COMPLEX) :: v_fft_f(nftnum, lat_beg:lat_end, pver)
     complex(C_DOUBLE_COMPLEX) :: w_fft_f(nftnum, lat_beg:lat_end, pver)
     complex(C_DOUBLE_COMPLEX) :: t_fft_f(nftnum, lat_beg:lat_end, pver)
+    complex(C_DOUBLE_COMPLEX) :: z_fft_f(nftnum, lat_beg:lat_end, pver)
 
     ! filtered fields in physical (lon,lat) space
     real(r8) :: u_filt(lon_beg:lon_end,lat_beg:lat_end,pver)
     real(r8) :: v_filt(lon_beg:lon_end,lat_beg:lat_end,pver)
     real(r8) :: w_filt(lon_beg:lon_end,lat_beg:lat_end,pver)
     real(r8) :: t_filt(lon_beg:lon_end,lat_beg:lat_end,pver)
+    real(r8) :: z_filt(lon_beg:lon_end,lat_beg:lat_end,pver)
 
     ! element-wise products of filtered fields
     real(r8) :: uw_filt(lon_beg:lon_end,lat_beg:lat_end,pver)
     real(r8) :: vw_filt(lon_beg:lon_end,lat_beg:lat_end,pver)
     real(r8) :: uv_filt(lon_beg:lon_end,lat_beg:lat_end,pver)
     real(r8) :: tw_filt(lon_beg:lon_end,lat_beg:lat_end,pver)
+    real(r8) :: pw_filt(lon_beg:lon_end,lat_beg:lat_end,pver)
+    real(r8) :: pv_filt(lon_beg:lon_end,lat_beg:lat_end,pver)
 
     ! wavenumber-band edges and scaling factors (positive/negative branches)
     integer :: kxbeg(lat_beg:lat_end), kxl(lat_beg:lat_end), kx
@@ -292,6 +347,8 @@ contains
     real(r8) :: vw_abs_sum(lat_beg:lat_end,pver)
     real(r8) :: uv_abs_sum(lat_beg:lat_end,pver)
     real(r8) :: tw_abs_sum(lat_beg:lat_end,pver)
+    real(r8) :: pw_abs_sum(lat_beg:lat_end,pver)
+    real(r8) :: pv_abs_sum(lat_beg:lat_end,pver)
     real(r8), parameter :: sum_tiny = 1.e-30_r8
     real(r8), parameter :: rearth = 6.371e6_r8
     real(r8), parameter :: krat = 1.6_r8
@@ -317,14 +374,20 @@ contains
     real(r8) :: mflxyrp(lat_beg:lat_end,pver), mflxyrn(lat_beg:lat_end,pver)
     real(r8) :: mflxxyrp(lat_beg:lat_end,pver), mflxxyrn(lat_beg:lat_end,pver)
     real(r8) :: mflxtrp(lat_beg:lat_end,pver),  mflxtrn(lat_beg:lat_end,pver)
+    real(r8) :: mflxpwrp(lat_beg:lat_end,pver), mflxpwrn(lat_beg:lat_end,pver)
+    real(r8) :: mflxpvrp(lat_beg:lat_end,pver), mflxpvrn(lat_beg:lat_end,pver)
     real(r8) :: mflxxup(lat_beg:lat_end,pver), mflxxun(lat_beg:lat_end,pver)
     real(r8) :: mflxyup(lat_beg:lat_end,pver), mflxyun(lat_beg:lat_end,pver)
     real(r8) :: mflxxyup(lat_beg:lat_end,pver), mflxxyun(lat_beg:lat_end,pver)
     real(r8) :: mflxtup(lat_beg:lat_end,pver),  mflxtun(lat_beg:lat_end,pver)
+    real(r8) :: mflxpwup(lat_beg:lat_end,pver), mflxpwun(lat_beg:lat_end,pver)
+    real(r8) :: mflxpvup(lat_beg:lat_end,pver), mflxpvun(lat_beg:lat_end,pver)
     real(r8) :: frcxr(lat_beg:lat_end,pver), frcxu(lat_beg:lat_end,pver)
     real(r8) :: frcyr(lat_beg:lat_end,pver), frcyu(lat_beg:lat_end,pver)
     real(r8) :: frcxyr(lat_beg:lat_end,pver), frcxyu(lat_beg:lat_end,pver)
     real(r8) :: frctr(lat_beg:lat_end,pver),  frctu(lat_beg:lat_end,pver)
+    real(r8) :: frcpwr(lat_beg:lat_end,pver), frcpwu(lat_beg:lat_end,pver)
+    real(r8) :: frcpvr(lat_beg:lat_end,pver), frcpvu(lat_beg:lat_end,pver)
 
     ! spectral slopes for positive and negative branches (zonal, meridional, uv and vv components)
     real(r8) :: slppx(lat_beg:lat_end,pver),  slpnx(lat_beg:lat_end,pver)
@@ -336,20 +399,36 @@ contains
     real(r8),target :: frcyu_lonlat(lon_beg:lon_end,lat_beg:lat_end,pver)
     real(r8),target :: frcxyu_lonlat(lon_beg:lon_end,lat_beg:lat_end,pver)
     real(r8),target :: frctu_lonlat(lon_beg:lon_end,lat_beg:lat_end,pver)
+    real(r8),target :: frcpwu_lonlat(lon_beg:lon_end,lat_beg:lat_end,pver)
+    real(r8),target :: frcpvu_lonlat(lon_beg:lon_end,lat_beg:lat_end,pver)
+    real(r8),target :: efdif_lonlat(lon_beg:lon_end,lat_beg:lat_end,pver)
+
+    ! Zonal-mean potential temperature, its vertical derivative dtheta/dp, and
+    ! the resulting effective eddy diffusion coefficient.
+    real(r8) :: t_zm(lat_beg:lat_end,pver)
+    real(r8) :: dthdp(lat_beg:lat_end,pver)
+    real(r8) :: efdif(lat_beg:lat_end,pver)
+    real(r8) :: efdif_denom
+
+    real(r8) :: ttnd_phys(pcols,pver) ! T tendency on physics grid for diagnostic output
 
     real(r8) :: wvlxbeg
     ! fields gathered over all latitudes (merid_comm) in a single allreduce
-    integer, parameter :: nglb = 11
-    integer, parameter :: ig_xyup=1, ig_xyun=2, ig_xyrp=3, ig_xyrn=4, ig_rho=5, &
-                          ig_frcxr=6, ig_frcxu=7, ig_frcyr=8, ig_frcyu=9, &
-                          ig_frctr=10, ig_frctu=11
+    integer, parameter :: nglb = 16
+    integer, parameter :: ig_xyup=1, ig_xyun=2, ig_xyrp=3, ig_xyrn=4, &
+                          ig_frcxr=5, ig_frcxu=6, ig_frcyr=7, ig_frcyu=8, &
+                          ig_frctr=9, ig_frctu=10, &
+                          ig_pvup=11, ig_pvun=12, ig_pvrp=13, ig_pvrn=14, &
+                          ig_frcpwr=15, ig_frcpwu=16
     real(r8) :: flds_loc(lat_beg:lat_end,pver,nglb)
     real(r8) :: flds_glb(nlat,pver,nglb)
     real(r8) :: frcxyu_glb(nlat,pver), frcxyr_glb(nlat,pver)
+    real(r8) :: frcpvu_glb(nlat,pver), frcpvr_glb(nlat,pver)
     integer :: kk
 
     real(r8), parameter :: pi = 4._r8*atan(1._r8)
     real(r8), parameter :: deg2rad = pi/180._r8
+    integer,  parameter :: cospwr1 = 1
     integer,  parameter :: cospwr2 = 2
     character(len=*), parameter :: subname  = 'gw_cospectra_calc'
 
@@ -378,7 +457,10 @@ contains
           ufld(:pver,icol,lchnk) = phys_state(lchnk)%u(icol,:pver)
           vfld(:pver,icol,lchnk) = phys_state(lchnk)%v(icol,:pver)
           wfld(:pver,icol,lchnk) = phys_state(lchnk)%omega(icol,:pver)
-          tfld(:pver,icol,lchnk) = phys_state(lchnk)%t(icol,:pver) * phys_state(lchnk)%exner(icol,:pver)
+          tfld(:pver,icol,lchnk) = phys_state(lchnk)%t(icol,:pver) &
+                                 * (pref/phys_state(lchnk)%pmid(icol,:pver)) &
+                                   ** (rairv(icol,:pver,lchnk)/cpairv(icol,:pver,lchnk))
+          zfld(:pver,icol,lchnk) = phys_state(lchnk)%zm(icol,:pver) + phys_state(lchnk)%phis(icol)*rga
           rho (:pver,icol,lchnk) = phys_state(lchnk)%pmid(icol,:pver)/(rairv(icol,:pver,lchnk)*phys_state(lchnk)%t(icol,:pver)) ! kg/m3
 
           ! Brunt-Vaisala frequency on midpoints (same formulation as
@@ -426,6 +508,7 @@ contains
     physflds(5)%fld => rho
     physflds(6)%fld => kvmfld
     physflds(7)%fld => nmfld
+    physflds(8)%fld => zfld
 
     lonlatflds(1)%fld => u_lonlat
     lonlatflds(2)%fld => v_lonlat
@@ -434,6 +517,7 @@ contains
     lonlatflds(5)%fld => rho_lonlat
     lonlatflds(6)%fld => kvm_lonlat
     lonlatflds(7)%fld => nm_lonlat
+    lonlatflds(8)%fld => z_lonlat
 
     call esmf_phys2lonlat_regrid(physflds, lonlatflds)
 
@@ -469,6 +553,9 @@ contains
     t_fft = esmf_zonal_fft_3d(t_lonlat)
     call output_fld(t_fft, name='THETA')
 
+    z_fft = esmf_zonal_fft_3d(z_lonlat)
+    call output_fld(z_fft, name='Z')
+
     ! zonal band-pass filter: keep only wavenumbers in [kxbeg,kxend] per latitude
     ! and level, then inverse FFT back to physical space.
     ! kxl matches cospext's scale-invariant lower bound (kxbeg/krat/krat).
@@ -486,6 +573,7 @@ contains
     v_fft_f = v_fft
     w_fft_f = w_fft
     t_fft_f = t_fft
+    z_fft_f = z_fft
     do k = 1, pver
        do j = lat_beg, lat_end
           do i = 1, nftnum
@@ -495,6 +583,7 @@ contains
                 v_fft_f(i,j,k) = (0._r8, 0._r8)
                 w_fft_f(i,j,k) = (0._r8, 0._r8)
                 t_fft_f(i,j,k) = (0._r8, 0._r8)
+                z_fft_f(i,j,k) = (0._r8, 0._r8)
              end if
           end do
        end do
@@ -504,12 +593,15 @@ contains
     v_filt = esmf_zonal_ifft_3d(v_fft_f)
     w_filt = esmf_zonal_ifft_3d(w_fft_f)
     t_filt = esmf_zonal_ifft_3d(t_fft_f)
+    z_filt = esmf_zonal_ifft_3d(z_fft_f)
 
     ! element-wise products of the filtered fields
     uw_filt = u_filt * w_filt
     vw_filt = v_filt * w_filt
     uv_filt = u_filt * v_filt
     tw_filt = t_filt * w_filt
+    pw_filt = z_filt * w_filt
+    pv_filt = z_filt * v_filt
 
     ! Latitude band lat0:lat1 (|lat| < lat_scl_max, matching cospext) where the
     ! unresolved forcing is distributed in longitude. The filtered products are
@@ -531,6 +623,8 @@ contains
     call lon_smooth_3d(vw_filt, wvlxbeg)
     call lon_smooth_3d(uv_filt, wvlxbeg)
     call lon_smooth_3d(tw_filt, wvlxbeg)
+    call lon_smooth_3d(pw_filt, wvlxbeg)
+    call lon_smooth_3d(pv_filt, wvlxbeg)
 
     wstar = conjg(w_fft)
     call output_fld(wstar, name='WSTAR')
@@ -565,7 +659,30 @@ contains
 
     accum_cospectra_tw(:,:,:,islot_newest) = cospectra(:,:,:)
 
+    ! z'*omega' cospectra -- vertical flux of geopotential height
+    tmpfld = z_fft * wstar
+    cospectra = tmpfld%re
+    cospectra(2:,:,:) = 2._r8 * cospectra(2:,:,:)
+    call output_cosp(cospectra,'P')
+
+    accum_cospectra_pw(:,:,:,islot_newest) = cospectra(:,:,:)
+
+    ! z'*v' cospectra -- meridional flux of geopotential height
+    tmpfld = z_fft * conjg(v_fft)
+    cospectra = tmpfld%re
+    cospectra(2:,:,:) = 2._r8 * cospectra(2:,:,:)
+
+    accum_cospectra_pv(:,:,:,islot_newest) = cospectra(:,:,:)
+
     call esmf_zonal_mean_calc(rho_lonlat, rhobar)
+
+    ! Zonal mean of potential temperature (t_lonlat is theta = T*(pref/p)^(R/cp)) and its
+    ! vertical derivative dtheta/dp on reference pressure midpoints, used below
+    ! to form the effective eddy diffusion coefficient.
+    call esmf_zonal_mean_calc(t_lonlat, t_zm)
+    do icol = lat_beg, lat_end
+       dthdp(icol,:) = vertdiv(pref_mid(1:pver), t_zm(icol,1:pver))
+    end do
 
     do icol = lat_beg, lat_end
        call outfld('RHOBAR', rhobar(icol,:),1,icol)
@@ -576,21 +693,55 @@ contains
     ioldest = mod(islot_newest, ntime) + 1
 
     ! zonal component
-    call cospext(nftnum, lat_beg,lat_end, pver,ntime, latrad, accum_cospectra_u, wvlxbeg,wvlxend, pref_mid, rhobar, &
+    call cospext(nftnum, lat_beg,lat_end, pver,ntime, latrad, accum_cospectra_u, wvlxbeg,wvlxend, pref_mid, &
          mflxxup,mflxxun,mflxxrp,mflxxrn,force_r=frcxr,force_u=frcxu,ioldest=ioldest)
 
     ! meridional component
-    call cospext(nftnum, lat_beg,lat_end, pver,ntime, latrad, accum_cospectra_v, wvlxbeg,wvlxend, pref_mid, rhobar, &
+    call cospext(nftnum, lat_beg,lat_end, pver,ntime, latrad, accum_cospectra_v, wvlxbeg,wvlxend, pref_mid, &
          mflxyup,mflxyun,mflxyrp,mflxyrn,force_r=frcyr,force_u=frcyu,ioldest=ioldest)
 
     ! meridional flux of zonal momentum
-    call cospext(nftnum, lat_beg,lat_end, pver,ntime, latrad, accum_cospectra_uv, wvlxbeg,wvlxend, pref_mid, rhobar, &
+    call cospext(nftnum, lat_beg,lat_end, pver,ntime, latrad, accum_cospectra_uv, wvlxbeg,wvlxend, pref_mid, &
          mflxxyup,mflxxyun,mflxxyrp,mflxxyrn,ioldest=ioldest)
 
     ! vertical flux of potential temperature -- force_r/_u is the vertical
     ! divergence of the resolved/unresolved flux (theta tendency)
-    call cospext(nftnum, lat_beg,lat_end, pver,ntime, latrad, accum_cospectra_tw, wvlxbeg,wvlxend, pref_mid, rhobar, &
+    call cospext(nftnum, lat_beg,lat_end, pver,ntime, latrad, accum_cospectra_tw, wvlxbeg,wvlxend, pref_mid, &
          mflxtup,mflxtun,mflxtrp,mflxtrn,force_r=frctr,force_u=frctu,ioldest=ioldest)
+
+    ! Effective eddy diffusion coefficient: K-theory inversion of the unresolved
+    ! theta-omega flux (mflxtup+mflxtun). In pressure coordinates the flux is
+    ! <theta'*omega'> = -rho^2*g^2*Kh*dtheta/dp, so
+    !     Kh = -(mflxtup+mflxtun) / (dtheta/dp) / (rhobar*gravit)**2 .
+    ! Clamped to [0, efdif_max] (negative values are unphysical / counter-gradient
+    ! fluxes), and set to zero below efdif_pbot (k > efdif_kbot) and where the
+    ! viscous horizontal scale exceeds wvlxbeg (the unresolved window collapses,
+    ! as for the unresolved forcings below).
+    efdif = 0._r8
+    do k = 1, efdif_kbot
+       do j = lat_beg, lat_end
+          if (wvlx_visc(j,k) > wvlxbeg) cycle
+          efdif_denom = dthdp(j,k) * (rhobar(j,k)*gravit)**2
+          if (efdif_denom /= 0._r8) then
+             efdif(j,k) = -(mflxtup(j,k) + mflxtun(j,k)) / efdif_denom
+          end if
+          efdif(j,k) = min(max(efdif(j,k), 0._r8), efdif_max)
+       end do
+    end do
+
+    do icol = lat_beg, lat_end
+       call outfld('EFDIF', efdif(icol,:),1,icol)
+    end do
+
+    ! vertical flux of geopotential height (z'*w') -- force_r/_u is the
+    ! vertical divergence of the resolved/unresolved flux
+    call cospext(nftnum, lat_beg,lat_end, pver,ntime, latrad, accum_cospectra_pw, wvlxbeg,wvlxend, pref_mid, &
+         mflxpwup,mflxpwun,mflxpwrp,mflxpwrn,force_r=frcpwr,force_u=frcpwu,ioldest=ioldest)
+
+    ! meridional flux of geopotential height (z'*v') -- latitudinal divergence
+    ! is formed below via latderiv_glb with cospwr1 (same as vv, not uv).
+    call cospext(nftnum, lat_beg,lat_end, pver,ntime, latrad, accum_cospectra_pv, wvlxbeg,wvlxend, pref_mid, &
+         mflxpvup,mflxpvun,mflxpvrp,mflxpvrn,ioldest=ioldest)
 
     ! Gather, over all latitudes, every field needed for the meridional
     ! derivative and the latitude smoothing in one allreduce (previously
@@ -599,17 +750,25 @@ contains
     flds_loc(:,:,ig_xyun)  = mflxxyun
     flds_loc(:,:,ig_xyrp)  = mflxxyrp
     flds_loc(:,:,ig_xyrn)  = mflxxyrn
-    flds_loc(:,:,ig_rho)   = rhobar
     flds_loc(:,:,ig_frcxr) = frcxr
     flds_loc(:,:,ig_frcxu) = frcxu
     flds_loc(:,:,ig_frcyr) = frcyr
     flds_loc(:,:,ig_frcyu) = frcyu
     flds_loc(:,:,ig_frctr) = frctr
     flds_loc(:,:,ig_frctu) = frctu
+    flds_loc(:,:,ig_pvup)  = mflxpvup
+    flds_loc(:,:,ig_pvun)  = mflxpvun
+    flds_loc(:,:,ig_pvrp)  = mflxpvrp
+    flds_loc(:,:,ig_pvrn)  = mflxpvrn
+    flds_loc(:,:,ig_frcpwr) = frcpwr
+    flds_loc(:,:,ig_frcpwu) = frcpwu
     call gather_lat_fields(flds_loc, flds_glb)
 
-    frcxyu_glb = latderiv_glb(flds_glb(:,:,ig_xyup), flds_glb(:,:,ig_xyun), flds_glb(:,:,ig_rho), cospwr2, latrad_glb)
-    frcxyr_glb = latderiv_glb(flds_glb(:,:,ig_xyrp), flds_glb(:,:,ig_xyrn), flds_glb(:,:,ig_rho), cospwr2, latrad_glb)
+    frcxyu_glb = latderiv_glb(flds_glb(:,:,ig_xyup), flds_glb(:,:,ig_xyun), cospwr2, latrad_glb)
+    frcxyr_glb = latderiv_glb(flds_glb(:,:,ig_xyrp), flds_glb(:,:,ig_xyrn), cospwr2, latrad_glb)
+    ! pv latitudinal derivative uses cospwr1 (same formulation as vv), not cospwr2
+    frcpvu_glb = latderiv_glb(flds_glb(:,:,ig_pvup), flds_glb(:,:,ig_pvun), cospwr1, latrad_glb)
+    frcpvr_glb = latderiv_glb(flds_glb(:,:,ig_pvrp), flds_glb(:,:,ig_pvrn), cospwr1, latrad_glb)
 
     do icol = lat_beg, lat_end
        call outfld('MFLXXUP', mflxxup(icol,:),1,icol)
@@ -618,6 +777,10 @@ contains
        call outfld('MFLXYUN', mflxyun(icol,:),1,icol)
        call outfld('MFLXTUP', mflxtup(icol,:),1,icol)
        call outfld('MFLXTUN', mflxtun(icol,:),1,icol)
+       call outfld('MFLXPWUP', mflxpwup(icol,:),1,icol)
+       call outfld('MFLXPWUN', mflxpwun(icol,:),1,icol)
+       call outfld('MFLXPVUP', mflxpvup(icol,:),1,icol)
+       call outfld('MFLXPVUN', mflxpvun(icol,:),1,icol)
 
        call outfld('FRCXR', frcxr(icol,:),1,icol)
        call outfld('FRCXU', frcxu(icol,:),1,icol)
@@ -625,6 +788,8 @@ contains
        call outfld('FRCYU', frcyu(icol,:),1,icol)
        call outfld('FRCTR', frctr(icol,:),1,icol)
        call outfld('FRCTU', frctu(icol,:),1,icol)
+       call outfld('FRCPWR', frcpwr(icol,:),1,icol)
+       call outfld('FRCPWU', frcpwu(icol,:),1,icol)
 
     end do
 
@@ -638,6 +803,12 @@ contains
     frcxyu = smooth_glb(frcxyu_glb)
     frctr  = smooth_glb(flds_glb(:,:,ig_frctr))
     frctu  = smooth_glb(flds_glb(:,:,ig_frctu))
+    ! pw: vertical divergence of z'*w' (gathered above)
+    frcpwr = smooth_glb(flds_glb(:,:,ig_frcpwr))
+    frcpwu = smooth_glb(flds_glb(:,:,ig_frcpwu))
+    ! pv: latitudinal divergence of z'*v'
+    frcpvr = smooth_glb(frcpvr_glb)
+    frcpvu = smooth_glb(frcpvu_glb)
 
     ! Where the viscous horizontal scale exceeds wvlxbeg the unresolved window
     ! collapses, so the unresolved forcings are set to zero.
@@ -648,6 +819,8 @@ contains
              frcyu(j,k)  = 0._r8
              frcxyu(j,k) = 0._r8
              frctu(j,k)  = 0._r8
+             frcpwu(j,k) = 0._r8
+             frcpvu(j,k) = 0._r8
           end if
        end do
     end do
@@ -660,8 +833,6 @@ contains
        call outfld('SFRCYU', frcyu(icol,:),1,icol)
        call outfld('SFRCXYR', frcxyr(icol,:),1,icol)
        call outfld('SFRCXYU', frcxyu(icol,:),1,icol)
-       call outfld('SFRCTR', frctr(icol,:),1,icol)
-       call outfld('SFRCTU', frctu(icol,:),1,icol)
 
     end do
 
@@ -677,11 +848,16 @@ contains
     vw_abs_sum = esmf_zonal_mean_wsums(abs(vw_filt))
     uv_abs_sum = esmf_zonal_mean_wsums(abs(uv_filt))
     tw_abs_sum = esmf_zonal_mean_wsums(abs(tw_filt))
+    pw_abs_sum = esmf_zonal_mean_wsums(abs(pw_filt))
+    pv_abs_sum = esmf_zonal_mean_wsums(abs(pv_filt))
 
     frcxu_lonlat  = 0._r8
     frcyu_lonlat  = 0._r8
     frcxyu_lonlat = 0._r8
     frctu_lonlat  = 0._r8
+    frcpwu_lonlat = 0._r8
+    frcpvu_lonlat = 0._r8
+    efdif_lonlat  = 0._r8
 
     do k = 1, pver
        do j = lat0, lat1
@@ -704,24 +880,44 @@ contains
           if (tw_abs_sum(j,k) > sum_tiny) then
              do i = lon_beg, lon_end
                 frctu_lonlat(i,j,k) = frctu(j,k) * real(nlon,r8) * abs(tw_filt(i,j,k)) / tw_abs_sum(j,k)
+                efdif_lonlat(i,j,k) = efdif(j,k) * real(nlon,r8) * abs(tw_filt(i,j,k)) / tw_abs_sum(j,k)
+             end do
+          end if
+          if (pw_abs_sum(j,k) > sum_tiny) then
+             do i = lon_beg, lon_end
+                frcpwu_lonlat(i,j,k) = frcpwu(j,k) * real(nlon,r8) * abs(pw_filt(i,j,k)) / pw_abs_sum(j,k)
+             end do
+          end if
+          if (pv_abs_sum(j,k) > sum_tiny) then
+             do i = lon_beg, lon_end
+                frcpvu_lonlat(i,j,k) = frcpvu(j,k) * real(nlon,r8) * abs(pv_filt(i,j,k)) / pv_abs_sum(j,k)
              end do
           end if
        end do
     end do
 
-    frcxu_phys = -huge(1._r8)
-    frcyu_phys = -huge(1._r8)
+    frcxu_phys  = -huge(1._r8)
+    frcyu_phys  = -huge(1._r8)
     frcxyu_phys = -huge(1._r8)
-    frctu_phys = -huge(1._r8)
+    frctu_phys  = -huge(1._r8)
+    frcpwu_phys = -huge(1._r8)
+    frcpvu_phys = -huge(1._r8)
+    efdif_phys  = -huge(1._r8)
 
     lonlatfrcs(1)%fld => frcxu_lonlat
     lonlatfrcs(2)%fld => frcyu_lonlat
     lonlatfrcs(3)%fld => frcxyu_lonlat
     lonlatfrcs(4)%fld => frctu_lonlat
+    lonlatfrcs(5)%fld => frcpwu_lonlat
+    lonlatfrcs(6)%fld => frcpvu_lonlat
+    lonlatfrcs(7)%fld => efdif_lonlat
     physfrcs(1)%fld => frcxu_phys
     physfrcs(2)%fld => frcyu_phys
     physfrcs(3)%fld => frcxyu_phys
     physfrcs(4)%fld => frctu_phys
+    physfrcs(5)%fld => frcpwu_phys
+    physfrcs(6)%fld => frcpvu_phys
+    physfrcs(7)%fld => efdif_phys
 
     ! map forcings to physics grid
     call esmf_lonlat2phys_regrid( lonlatfrcs, physfrcs )
@@ -731,7 +927,30 @@ contains
        call outfld('SFRCXU_phys',frcxu_phys(:,:,lchnk), pcols, lchnk)
        call outfld('SFRCYU_phys',frcyu_phys(:,:,lchnk), pcols, lchnk)
        call outfld('SFRCXYU_phys',frcxyu_phys(:,:,lchnk), pcols, lchnk)
-       call outfld('SFRCTU_phys',frctu_phys(:,:,lchnk), pcols, lchnk)
+       ! Convert the three _phys outputs to temperature tendencies (K/s).
+       ! frctu_phys is theta tendency -> T tendency = theta_tend * (p/pref)^(R/cp).
+       ! frcpwu_phys / frcpvu_phys are z-flux divergences (m/s) -> T tendency
+       ! = flux_div * gravit / cpairv.
+       do icol = 1, ncol
+          ttnd_phys(icol,:) = frctu_phys(icol,:,lchnk) &
+                            * (phys_state(lchnk)%pmid(icol,:)/pref) &
+                              ** (rairv(icol,:,lchnk)/cpairv(icol,:,lchnk))
+       end do
+       call outfld('SFRCTU_phys', ttnd_phys, pcols, lchnk)
+       do icol = 1, ncol
+          ttnd_phys(icol,:) = frcpwu_phys(icol,:,lchnk) * gravit / cpairv(icol,:,lchnk)
+       end do
+       call outfld('SFRCPWU_phys', ttnd_phys, pcols, lchnk)
+       do icol = 1, ncol
+          ttnd_phys(icol,:) = frcpvu_phys(icol,:,lchnk) * gravit / cpairv(icol,:,lchnk)
+       end do
+       call outfld('SFRCPVU_phys', ttnd_phys, pcols, lchnk)
+       ! Re-apply the [0, efdif_max] bounds on the physics grid: the longitudinal
+       ! redistribution (nlon*|tw|/sum) can push local values well above the
+       ! zonal mean, and bilinear regrid can produce small negative values.
+       efdif_phys(:ncol,:,lchnk) = min(max(efdif_phys(:ncol,:,lchnk), 0._r8), efdif_max)
+       efdif_phys(:ncol,efdif_kbot+1:pver,lchnk) = 0._r8
+       call outfld('EFDIF_phys', efdif_phys(:,:,lchnk), pcols, lchnk)
     end do
 
     call t_stopf ('gw_cospectra_calc')
@@ -821,10 +1040,12 @@ contains
     end function smooth_glb
 
     !==========================================================================
-    ! Forcing from the meridional derivative of rho*(fluxp+fluxn), all given on
-    ! all latitudes; result on all latitudes (zero at the end points).
-    function latderiv_glb( flxglb1, flxglb2, rhoglb, cospwr, latrad ) result (frcglb)
-      real(r8),intent(in) :: flxglb1(nlat,pver), flxglb2(nlat,pver), rhoglb(nlat,pver)
+    ! Forcing from the meridional flux divergence of (fluxp+fluxn) on isobaric
+    ! surfaces: -1/cos^n * d(flux*cos^n)/dy, with n = cospwr (2 for u'v',
+    ! 1 for a scalar flux such as z'v'). Inputs given on all latitudes; result
+    ! on all latitudes (zero at the end points).
+    function latderiv_glb( flxglb1, flxglb2, cospwr, latrad ) result (frcglb)
+      real(r8),intent(in) :: flxglb1(nlat,pver), flxglb2(nlat,pver)
       integer, intent(in) :: cospwr
       real(r8),intent(in) :: latrad(nlat)
       real(r8) :: frcglb(nlat,pver)
@@ -840,9 +1061,11 @@ contains
 
       do k = 1,pver
          do j = 2,nlat-1
-            frcglb(j,k) = -((flxglb1(j+1,k)+flxglb2(j+1,k))*rhoglb(j+1,k)*cos(latrad(j+1))**cospwr &
-                           -(flxglb1(j-1,k)+flxglb2(j-1,k))*rhoglb(j-1,k)*cos(latrad(j-1))**cospwr) &
-                          /2._r8/dy/rhoglb(j,k)/cos(latrad(j))**cospwr
+            ! flux-form divergence on isobaric surfaces (no density weighting,
+            ! consistent with the -d(flux)/dp vertical divergence in cospext)
+            frcglb(j,k) = -((flxglb1(j+1,k)+flxglb2(j+1,k))*cos(latrad(j+1))**cospwr &
+                           -(flxglb1(j-1,k)+flxglb2(j-1,k))*cos(latrad(j-1))**cospwr) &
+                          /2._r8/dy/cos(latrad(j))**cospwr
          end do
          frcglb(1,k) = 0._r8
          frcglb(nlat,k) = 0._r8
@@ -997,22 +1220,44 @@ contains
 
   ! -----------------------------------------------------------------------------
   ! -----------------------------------------------------------------------------
-  subroutine gw_cospectra_adj_tends( ncol, lchnk, exner, utend, vtend, stend )
-    use physconst, only: cpair
+  subroutine gw_cospectra_adj_tends( ncol, lchnk, dt, p, rhoi, &
+                                     pmid, q, utend, vtend, stend, qtend )
+    use physconst,       only: gravit, pref
+    use air_composition, only: cpairv, rairv
+    use coords_1d,       only: Coords1D
+    use linear_1d_operators, only: TriDiagDecomp
+    use gw_diffusion,    only: gw_efdiffq, gw_diff_tend
     integer,  intent(in)    :: ncol, lchnk
-    real(r8), intent(in)    :: exner(:,:)   ! (pcols,pver) = (ps/p)^(R/cp)
+    real(r8), intent(in)    :: dt                      ! time step
+    type(Coords1D), intent(in) :: p                    ! pressure coordinates
+    real(r8), intent(in)    :: rhoi(:,:)               ! (pcols,pverp) density at interfaces
+    real(r8), intent(in)    :: pmid(:,:)    ! (pcols,pver) midpoint pressure (Pa)
+    real(r8), intent(in)    :: q(:,:,:)                ! (pcols,pver,pcnst) constituents
     real(r8), intent(inout) :: utend(:,:)
     real(r8), intent(inout) :: vtend(:,:)
     real(r8), intent(inout) :: stend(:,:)   ! dry static energy tendency
+    real(r8), intent(inout) :: qtend(:,:,:) ! (pcols,pver,pcnst) constituent tendencies
 
-    integer :: i,k
+    integer :: i,k,m
+    integer :: ktop, kbot
+    integer :: tend_level(ncol)
     real(r8) :: utgw_cosp   ! temporary array for deduced unresolved forcing
     real(r8) :: vtgw_cosp
     real(r8) :: thtgw_cosp  ! vertically-smoothed potential temperature tendency
-    real(r8) :: ttgw_cosp   ! temperature tendency (K/s)
-    real(r8) :: stgw_cosp   ! dry static energy tendency (J/kg/s)
+    real(r8) :: ttgw_cosp   ! total temperature tendency (K/s) from theta and z-flux terms
+    real(r8) :: qtgw(ncol, pver)     ! per-constituent tendency from gw_diff_tend
+    real(r8) :: pexner(ncol, pver)   ! Exner function (p/pref)^(R/cp): T = theta*pexner
+    type(TriDiagDecomp) :: decomp
     real(r8), parameter :: gwtnd_cosp_max = 400._r8/86400._r8    ! m/s^2 (wind)
-    real(r8), parameter :: tgwtnd_cosp_max = 100._r8/86400._r8   ! K/s  (temperature)
+    real(r8), parameter :: tgwtnd_cosp_max = 80._r8/86400._r8   ! K/s  (temperature)
+
+    ! Exner function referenced to pref, consistent with the theta used to
+    ! form frctu_phys in gw_cospectra_calc (NOT state%exner, which is (ps/p)^(R/cp))
+    do k = 1, pver
+       do i = 1, ncol
+          pexner(i,k) = (pmid(i,k)/pref)**(rairv(i,k,lchnk)/cpairv(i,k,lchnk))
+       end do
+    end do
 
     ! apply vertical smoothing
     do k = 2, pver-1
@@ -1025,12 +1270,14 @@ contains
           vtgw_cosp = vtend(i,k) + vtgw_cosp
           vtend(i,k) = SIGN(MIN(ABS(vtgw_cosp),gwtnd_cosp_max),vtgw_cosp)
 
-          ! Total potential temperature tendency -> temperature tendency -> DSE
+          ! Total temperature tendency = theta-flux term (*pexner) + z-flux term (gravit/cp),
+          ! capped together, then converted to DSE via cpairv.
           thtgw_cosp = sum(frctu_phys(i,k-1:k+1,lchnk))/3._r8
-          ttgw_cosp  = thtgw_cosp / exner(i,k)
+          ttgw_cosp  = thtgw_cosp * pexner(i,k) &
+                     + sum(frcpwu_phys(i,k-1:k+1,lchnk)+frcpvu_phys(i,k-1:k+1,lchnk))/3._r8 &
+                       * gravit/cpairv(i,k,lchnk)
           ttgw_cosp  = SIGN(MIN(ABS(ttgw_cosp),tgwtnd_cosp_max),ttgw_cosp)
-          stgw_cosp  = cpair * ttgw_cosp
-          stend(i,k) = stend(i,k) + stgw_cosp
+          stend(i,k) = stend(i,k) + cpairv(i,k,lchnk) * ttgw_cosp
        end do
     end do
     do i = 1, ncol
@@ -1043,10 +1290,11 @@ contains
        vtend(i,1) = SIGN(MIN(ABS(vtgw_cosp),gwtnd_cosp_max),vtgw_cosp)
 
        thtgw_cosp = frctu_phys(i,1,lchnk)
-       ttgw_cosp  = thtgw_cosp / exner(i,1)
+       ttgw_cosp  = thtgw_cosp * pexner(i,1) &
+                  + (frcpwu_phys(i,1,lchnk)+frcpvu_phys(i,1,lchnk)) &
+                    * gravit/cpairv(i,1,lchnk)
        ttgw_cosp  = SIGN(MIN(ABS(ttgw_cosp),tgwtnd_cosp_max),ttgw_cosp)
-       stgw_cosp  = cpair * ttgw_cosp
-       stend(i,1) = stend(i,1) + stgw_cosp
+       stend(i,1) = stend(i,1) + cpairv(i,1,lchnk) * ttgw_cosp
     end do
 
     do i = 1, ncol
@@ -1059,11 +1307,32 @@ contains
        vtend(i,pver) = SIGN(MIN(ABS(vtgw_cosp),gwtnd_cosp_max),vtgw_cosp)
 
        thtgw_cosp = frctu_phys(i,pver,lchnk)
-       ttgw_cosp  = thtgw_cosp / exner(i,pver)
+       ttgw_cosp  = thtgw_cosp * pexner(i,pver) &
+                  + (frcpwu_phys(i,pver,lchnk)+frcpvu_phys(i,pver,lchnk)) &
+                    * gravit/cpairv(i,pver,lchnk)
        ttgw_cosp  = SIGN(MIN(ABS(ttgw_cosp),tgwtnd_cosp_max),ttgw_cosp)
-       stgw_cosp  = cpair * ttgw_cosp
-       stend(i,pver) = stend(i,pver) + stgw_cosp
+       stend(i,pver) = stend(i,pver) + cpairv(i,pver,lchnk) * ttgw_cosp
     end do
+
+    ! Apply the effective eddy diffusivity (efdif_phys) to constituents,
+    ! only at pressures <= efdif_pbot (levels 1:efdif_kbot). The interface
+    ! below efdif_kbot gets zero diffusivity, i.e. a no-flux lower boundary.
+    if (efdif_kbot < 2) return
+    ktop = 1
+    kbot = efdif_kbot
+    tend_level(:) = efdif_kbot
+
+    call gw_efdiffq(ncol, pver, pver+1, kbot, ktop, tend_level, &
+                    efdif_phys(:ncol,:pver,lchnk), rhoi(:ncol,:pver+1), &
+                    dt, gravit, p, decomp)
+
+    do m = 1, size(q, 3)
+       call gw_diff_tend(ncol, pver, kbot, ktop, q(:ncol,:pver,m), &
+                         dt, decomp, qtgw)
+       qtend(:ncol,:pver,m) = qtend(:ncol,:pver,m) + qtgw(:ncol,:pver)
+    end do
+
+    call decomp%finalize()
 
   end subroutine gw_cospectra_adj_tends
 
@@ -1078,6 +1347,8 @@ contains
     deallocate(accum_cospectra_v)
     deallocate(accum_cospectra_uv)
     deallocate(accum_cospectra_tw)
+    deallocate(accum_cospectra_pw)
+    deallocate(accum_cospectra_pv)
     deallocate(frcxu_phys)
     nullify(frcxu_phys)
     deallocate(frcyu_phys)
@@ -1086,6 +1357,12 @@ contains
     nullify(frcxyu_phys)
     deallocate(frctu_phys)
     nullify(frctu_phys)
+    deallocate(frcpwu_phys)
+    nullify(frcpwu_phys)
+    deallocate(frcpvu_phys)
+    nullify(frcpvu_phys)
+    deallocate(efdif_phys)
+    nullify(efdif_phys)
   end subroutine gw_cospectra_final
 
   ! -----------------------------------------------------------------------------
@@ -1097,7 +1374,7 @@ contains
     integer :: ierr, t
     integer :: nftnum_dimid, nlat_dimid, nlev_dimid
     type(var_desc_t) :: rest_accum_u_desc, rest_accum_v_desc, rest_accum_uv_desc
-    type(var_desc_t) :: rest_accum_tw_desc
+    type(var_desc_t) :: rest_accum_tw_desc, rest_accum_pw_desc, rest_accum_pv_desc
     character(len=2) :: numstr
 
     if (.not.gw_cospectra_active) return
@@ -1116,6 +1393,10 @@ contains
             (/nftnum_dimid, nlat_dimid, nlev_dimid/),rest_accum_uv_desc)
        ierr = pio_def_var(file, 'gw_csp_accum_tw_t'//numstr, pio_double, &
             (/nftnum_dimid, nlat_dimid, nlev_dimid/),rest_accum_tw_desc)
+       ierr = pio_def_var(file, 'gw_csp_accum_pw_t'//numstr, pio_double, &
+            (/nftnum_dimid, nlat_dimid, nlev_dimid/),rest_accum_pw_desc)
+       ierr = pio_def_var(file, 'gw_csp_accum_pv_t'//numstr, pio_double, &
+            (/nftnum_dimid, nlat_dimid, nlev_dimid/),rest_accum_pv_desc)
     end do
 
   end subroutine gw_cospectra_restart_init
@@ -1131,7 +1412,7 @@ contains
     type(io_desc_t) :: iodesc
     integer(PIO_OFFSET_KIND), pointer :: ldof(:)
     character(len=2) :: numstr
-    type(var_desc_t) :: u_desc, v_desc, uv_desc, tw_desc
+    type(var_desc_t) :: u_desc, v_desc, uv_desc, tw_desc, pw_desc, pv_desc
 
     if (.not.gw_cospectra_active) return
 
@@ -1145,6 +1426,8 @@ contains
        ierr = pio_inq_varid(file, 'gw_csp_accum_v_t'//numstr, v_desc)
        ierr = pio_inq_varid(file, 'gw_csp_accum_uv_t'//numstr, uv_desc)
        ierr = pio_inq_varid(file, 'gw_csp_accum_tw_t'//numstr, tw_desc)
+       ierr = pio_inq_varid(file, 'gw_csp_accum_pw_t'//numstr, pw_desc)
+       ierr = pio_inq_varid(file, 'gw_csp_accum_pv_t'//numstr, pv_desc)
 
        ! write in chronological order (t=1 oldest, t=ntime newest)
        islot = mod(islot_newest + t - 1, ntime) + 1
@@ -1153,6 +1436,8 @@ contains
        call pio_write_darray(file, v_desc, iodesc, accum_cospectra_v(:,:,:,islot), ierr)
        call pio_write_darray(file, uv_desc, iodesc, accum_cospectra_uv(:,:,:,islot), ierr)
        call pio_write_darray(file, tw_desc, iodesc, accum_cospectra_tw(:,:,:,islot), ierr)
+       call pio_write_darray(file, pw_desc, iodesc, accum_cospectra_pw(:,:,:,islot), ierr)
+       call pio_write_darray(file, pv_desc, iodesc, accum_cospectra_pv(:,:,:,islot), ierr)
     end do
 
     call pio_freedecomp(file, iodesc)
@@ -1170,7 +1455,7 @@ contains
     type(io_desc_t) :: iodesc
     integer(PIO_OFFSET_KIND), pointer :: ldof(:)
     character(len=2) :: numstr
-    type(var_desc_t) :: u_desc, v_desc, uv_desc, tw_desc
+    type(var_desc_t) :: u_desc, v_desc, uv_desc, tw_desc, pw_desc, pv_desc
 
     if (.not.gw_cospectra_active) return
 
@@ -1184,11 +1469,15 @@ contains
        ierr = pio_inq_varid(file, 'gw_csp_accum_v_t'//numstr, v_desc)
        ierr = pio_inq_varid(file, 'gw_csp_accum_uv_t'//numstr, uv_desc)
        ierr = pio_inq_varid(file, 'gw_csp_accum_tw_t'//numstr, tw_desc)
+       ierr = pio_inq_varid(file, 'gw_csp_accum_pw_t'//numstr, pw_desc)
+       ierr = pio_inq_varid(file, 'gw_csp_accum_pv_t'//numstr, pv_desc)
 
        call pio_read_darray(file, u_desc, iodesc, accum_cospectra_u(:,:,:,t), ierr)
        call pio_read_darray(file, v_desc, iodesc, accum_cospectra_v(:,:,:,t), ierr)
        call pio_read_darray(file, uv_desc, iodesc, accum_cospectra_uv(:,:,:,t), ierr)
        call pio_read_darray(file, tw_desc, iodesc, accum_cospectra_tw(:,:,:,t), ierr)
+       call pio_read_darray(file, pw_desc, iodesc, accum_cospectra_pw(:,:,:,t), ierr)
+       call pio_read_darray(file, pv_desc, iodesc, accum_cospectra_pv(:,:,:,t), ierr)
     end do
 
     ! restart data are stored in chronological order (newest in slot ntime)

@@ -37,7 +37,7 @@ module esmf_lonlat2phys_mod
      real(r8), pointer :: fld(:,:,:) => null()
   end type fields_bundle_t
 
-  integer, parameter :: nflds = 4      ! frcx, frcy, frcxy, frct
+  integer, parameter :: nflds = 7      ! frcx, frcy, frcxy, frct, frcpw, frcpv, efdif
 
 contains
 
