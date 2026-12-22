@@ -21,6 +21,8 @@ module gw_drag_cam
                             use_gw_convect_dp, use_gw_convect_sh,       &
                             use_simple_phys, use_gw_movmtn, phys_getopts
 
+  use gw_cospectra_mod, only: gw_cospectra_active, gw_cospectra_adj_tends
+
   implicit none
   private
 
@@ -2204,6 +2206,14 @@ subroutine gw_drag_cam_tend(state, pbuf, dt, ptend, cam_in, flx_heat)
 
     call outfld('TAUARDGGAMMAX', tauardgx, ncol, lchnk)
     call outfld('TAUARDGGAMMAY', tauardgy, ncol, lchnk)
+  end if
+
+  ! adjust wind, temperature (DSE) and constituent tendencies to include the
+  ! extended cospectra forcings and effective eddy diffusion
+  if (gw_cospectra_active) then
+     call gw_cospectra_adj_tends(ncol, lchnk, dt, p, rhoi, &
+                                 state1%pmid, state1%q, &
+                                 ptend%u, ptend%v, ptend%s, ptend%q)
   end if
 
   ! Call the CCPPized subroutine to clean up
